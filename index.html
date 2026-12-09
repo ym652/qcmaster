@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathéon – Cartes de maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&family=STIX+Two+Text:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f3ee; --bg2:#ebe7de; --surface:#ffffff; --text:#1c1b22; --muted:#6a6878; --line:#d9d4c8; --accent:#5b4bdb;
+  --glow:rgba(91,75,219,.18);
+  --font:"Space Grotesk",system-ui,sans-serif; --serif:"Fraunces",Georgia,serif; --math:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); }
+}
+:root[data-theme="dark"] { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); }
+html { height:100%; scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; min-height:100%; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.5; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg); }
+a { color:inherit; text-decoration:none; }
+button,input,select { font:inherit; color:inherit; }
+
+/* En-tête */
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px clamp(16px,4vw,48px); background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.brand { font-family:var(--serif); font-weight:800; font-size:1.35rem; display:flex; align-items:center; gap:10px; }
+.brand i { font-family:var(--math); font-style:normal; display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:var(--accent); color:#fff; font-size:1.1rem; }
+nav { display:flex; gap:6px; overflow-x:auto; }
+nav a { white-space:nowrap; }
+nav a { position:relative; padding:8px 16px; border-radius:999px; font-weight:500; color:var(--muted); transition:color .2s,background .2s; }
+nav a:hover { color:var(--text); }
+nav a[aria-current="page"] { color:var(--text); background:var(--bg2); }
+nav a[aria-current="page"]::after { content:""; position:absolute; left:16px; right:16px; bottom:2px; height:2px; border-radius:2px; background:var(--accent); animation:grow .35s ease; }
+@keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+main { max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,48px) 80px; }
+.view { display:none; }
+.view.on { display:block; animation:fade .45s ease both; }
+@keyframes fade { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+/* Accueil */
+.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:64px 0 48px; }
+.eyebrow { display:inline-block; padding:5px 12px; border-radius:999px; background:var(--glow); color:var(--accent); font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+h1 { font-family:var(--serif); font-weight:800; font-size:clamp(2.4rem,6vw,4.4rem); line-height:1.02; margin:18px 0; letter-spacing:-.02em; }
+h1 em { font-style:normal; background:linear-gradient(100deg,#0ea5a4,#8b7bff,#f59e0b); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { font-size:1.15rem; color:var(--muted); max-width:34em; margin:0 0 28px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:12px; border:0; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; transition:transform .2s,box-shadow .2s; box-shadow:0 8px 24px var(--glow); }
+.btn:hover { transform:translateY(-2px); box-shadow:0 12px 32px var(--glow); }
+.btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); box-shadow:none; padding:9px 16px; }
+.fan { position:relative; height:420px; }
+.fan .card { position:absolute; left:50%; top:50%; width:230px; margin:-155px 0 0 -115px; animation:float 6s ease-in-out infinite; pointer-events:none; }
+.fan .card:nth-child(1) { --rot:-14deg; --dx:-95px; animation-delay:-1s; }
+.fan .card:nth-child(2) { --rot:0deg; --dx:0px; z-index:2; animation-delay:-3s; }
+.fan .card:nth-child(3) { --rot:14deg; --dx:95px; animation-delay:-5s; }
+@keyframes float { 0%,100% { transform:translateX(var(--dx)) rotate(var(--rot)) translateY(0); } 50% { transform:translateX(var(--dx)) rotate(var(--rot)) translateY(-14px); } }
+h2 { font-family:var(--serif); font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 8px; }
+section.block { padding:40px 0; border-top:1px solid var(--line); }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+.step { padding:24px; border-radius:18px; background:var(--surface); border:1px solid var(--line); transition:transform .25s; }
+.step:hover { transform:translateY(-4px); }
+.step b { font-family:var(--math); font-size:2.2rem; color:var(--accent); }
+.step h3 { margin:6px 0; }
+.step p { margin:0; color:var(--muted); }
+.rar { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px; }
+.rar div { padding:18px; border-radius:14px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--r); }
+.rar strong { color:var(--r); letter-spacing:.06em; }
+.rar p { margin:4px 0 0; color:var(--muted); font-size:.9rem; }
+
+/* Booster */
+.bar { position:sticky; top:calc(env(safe-area-inset-top,0px) + 62px); z-index:10; display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:16px 0; background:var(--bg); }
+.bar input,.bar select { height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); outline:none; transition:border-color .2s,box-shadow .2s; }
+.bar input:focus,.bar select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--glow); }
+.bar input { flex:1 1 240px; }
+.count { margin-left:auto; color:var(--muted); font-size:.9rem; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; padding-top:8px; }
+.empty { grid-column:1/-1; text-align:center; padding:60px 0; color:var(--muted); }
+
+/* Carte */
+.card { --r:#8b95a7; --u:#0ea5a4; position:relative; display:flex; flex-direction:column; aspect-ratio:5/7.4; padding:10px; border-radius:18px; background:linear-gradient(160deg,var(--r),color-mix(in srgb,var(--r) 35%,#000)); box-shadow:0 10px 28px rgba(0,0,0,.2); cursor:pointer; user-select:none; overflow:hidden; transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .15s ease-out,box-shadow .25s; animation:deal .5s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i,0)*40ms); }
+.card:hover { box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 24px color-mix(in srgb,var(--r) 55%,transparent); }
+@keyframes deal { from { opacity:0; transform:translateY(30px) scale(.94); } }
+.card[data-r="EXPERT"]::after,.card[data-r="GENIE"]::after { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%); transform:translateX(-120%); animation:shine 3.6s ease-in-out infinite; pointer-events:none; }
+@keyframes shine { 60%,100% { transform:translateX(120%); } }
+.in { flex:1; display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:11px; background:var(--surface); color:var(--text); min-height:0; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.top h3 { margin:0; font-family:var(--serif); font-size:1rem; line-height:1.2; }
+.qi { flex:none; padding:3px 8px; border-radius:8px; background:var(--bg2); font-size:.72rem; font-weight:700; white-space:nowrap; }
+.qi b { color:var(--r); font-size:.95rem; }
+.art { flex:none; height:34%; display:grid; place-items:center; border-radius:9px; background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--u) 38%,transparent),color-mix(in srgb,var(--u) 8%,transparent) 70%); border:1px solid color-mix(in srgb,var(--u) 40%,transparent); color:var(--u); font-family:var(--math); font-weight:700; font-size:2.6rem; text-shadow:0 0 18px color-mix(in srgb,var(--u) 60%,transparent); }
+.meta { display:flex; justify-content:space-between; font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.meta span:first-child { color:var(--r); }
+.meta span:last-child { color:var(--u); }
+.desc { margin:0; font-size:.8rem; line-height:1.4; color:var(--muted); overflow:hidden; }
+
+[hidden] { display:none !important; }
+.prog { height:12px; border-radius:99px; background:var(--bg2); overflow:hidden; margin:14px 0; }
+.prog span { display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#0ea5a4,#8b7bff,#f59e0b); transition:width .8s cubic-bezier(.2,.8,.2,1); }
+.toast { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 24px); transform:translate(-50%,30px); opacity:0; padding:12px 20px; border-radius:12px; background:var(--text); color:var(--bg); font-weight:500; z-index:60; pointer-events:none; transition:.35s; }
+.toast.on { opacity:1; transform:translate(-50%,0); }
+
+/* Spin */
+.spin { text-align:center; padding:16px 0 0; }
+.spin-stage { position:relative; height:360px; max-width:760px; margin:4px auto; display:grid; place-items:center; }
+.deck i { position:absolute; left:50%; top:50%; width:170px; height:250px; margin:-125px 0 0 -85px; border-radius:14px; background:repeating-linear-gradient(45deg,#2a2550 0 10px,#231f45 10px 20px); border:6px solid #3a3470; opacity:.55; transform:translateX(var(--x)) rotate(var(--a)); transition:opacity .5s; }
+.deck i:nth-child(1) { --x:-70px; --a:-12deg; } .deck i:nth-child(2) { --x:70px; --a:12deg; } .deck i:nth-child(3) { --x:0px; --a:0deg; }
+.pack { position:relative; width:190px; height:290px; border:0; background:none; padding:0; cursor:pointer; animation:bob 3.5s ease-in-out infinite; filter:drop-shadow(0 18px 30px rgba(0,0,0,.4)); }
+.pack:hover { filter:drop-shadow(0 18px 30px rgba(0,0,0,.4)) brightness(1.12); }
+@keyframes bob { 50% { transform:translateY(-12px) rotate(1.5deg); } }
+.pk-top,.pk-body { position:absolute; left:0; right:0; background:linear-gradient(135deg,#6d5df5,#0ea5a4 55%,#f59e0b); transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .6s; }
+.pk-top { top:0; height:44px; border-radius:10px 10px 0 0; transform-origin:0 100%; }
+.pk-body { top:40px; bottom:0; display:grid; place-content:center; gap:4px; color:#fff; border-radius:0 0 10px 10px; }
+.pk-top::after,.pk-body::after { content:""; position:absolute; left:0; right:0; height:14px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 3px,rgba(0,0,0,.18) 3px 6px); }
+.pk-top::after { top:0; } .pk-body::after { bottom:0; }
+.pk-body i { font:700 4.4rem var(--math); font-style:normal; text-shadow:0 4px 18px rgba(0,0,0,.35); }
+.pk-body b { letter-spacing:.3em; font-size:.9rem; } .pk-body small { opacity:.85; letter-spacing:.2em; font-size:.7rem; text-transform:uppercase; }
+.shake .pack { animation:shk .12s linear 6; }
+@keyframes shk { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+.tear .pack { animation:none; }
+.tear .pk-top { transform:rotate(-38deg) translate(-26px,-70px); opacity:0; }
+.tear .pk-body { transform:translateY(60px); opacity:0; }
+.reveal { position:absolute; inset:0; display:none; place-items:center; overflow:hidden; }
+.opened .reveal { display:grid; } .opened .pack { display:none; } .opened .deck i { opacity:.2; }
+.reveal .stage { width:min(250px,70vw); }
+.spin-actions { min-height:52px; }
+.odds { color:var(--muted); font-size:.85rem; margin:6px 0; }
+
+.card.locked .in { filter:grayscale(.9) brightness(.85); }
+.card.locked .art { opacity:.6; }
+.card.locked::after { content:none !important; }
+.card[data-s="locked"] { background:linear-gradient(160deg,#6b7280,#374151); }
+.card[data-s="ready"] { background:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 40%,#000)); animation:deal .5s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*40ms) both,ready 2s ease-in-out .6s infinite; }
+@keyframes ready { 50% { box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 70%,transparent),0 0 34px var(--accent); } }
+.card[data-s="none"] { background:repeating-linear-gradient(45deg,#4b5563 0 6px,#374151 6px 12px); opacity:.55; }
+.card[data-s="none"] .in { filter:grayscale(1) brightness(.7); }
+.lk { position:absolute; left:50%; top:31%; transform:translate(-50%,-50%); z-index:2; font-size:2.4rem; filter:drop-shadow(0 3px 8px rgba(0,0,0,.6)); pointer-events:none; }
+.cp { position:absolute; top:0; right:14px; z-index:3; padding:2px 9px 3px; border-radius:0 0 9px 9px; background:#fff; color:#111; font-size:.72rem; font-weight:800; }
+.chip { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.75rem; font-weight:700; background:var(--bg2); }
+.chip.s-open { background:#16a34a33; color:#16a34a; } .chip.s-ready { background:var(--glow); color:var(--accent); } .chip.s-locked { background:#6b728033; } .chip.s-none { opacity:.7; }
+.note { color:#dc2626; font-weight:700; margin:0 0 12px; }
+#tree { cursor:grab; } #tree.drag { cursor:grabbing; user-select:none; } #tree.drag .node { cursor:grabbing; }
+.l-locked { background:#6b728055; border-color:#6b7280 !important; }
+.card[data-s="ready"]::before,.card[data-s="locked"]::before,.card[data-s="none"]::before { position:absolute; top:0; left:50%; transform:translateX(-50%); z-index:3; padding:2px 10px 3px; border-radius:0 0 9px 9px; background:#111d; color:#fff; font-size:.6rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+.card[data-s="ready"]::before { content:"🔑 QUIZ DISPONIBLE"; }
+.card[data-s="locked"]::before { content:"🔒 VERROUILLÉE"; }
+.card[data-s="none"]::before { content:"NON OBTENUE"; }
+
+/* Progression */
+.legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin:10px 0 18px; font-size:.85rem; color:var(--muted); }
+.legend i { display:inline-block; width:14px; height:14px; border-radius:5px; margin-right:6px; vertical-align:-2px; border:2px solid var(--line); }
+.l-open { background:color-mix(in srgb,var(--accent) 30%,transparent); border-color:var(--accent) !important; } .l-ready { border-color:var(--accent) !important; } .l-none { border-style:dashed !important; opacity:.5; }
+#tree { overflow:auto; border:1px solid var(--line); border-radius:18px; background:radial-gradient(circle,var(--line) 1px,transparent 1.5px) 0 0/22px 22px,var(--surface); }
+#tree svg { display:block; }
+.edge { fill:none; stroke:var(--line); stroke-width:2; stroke-dasharray:4 6; transition:opacity .25s; }
+.edge.on { stroke:var(--u); stroke-width:2.5; stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1s ease forwards; }
+@keyframes draw { to { stroke-dashoffset:0; } }
+.node { cursor:pointer; transition:opacity .25s; outline:none; }
+.node rect { fill:var(--surface); stroke:var(--line); stroke-width:1.5; transition:stroke .2s,fill .2s,stroke-width .2s; }
+.node .ic { fill:color-mix(in srgb,var(--u) 16%,transparent); stroke:var(--u); stroke-width:1.5; }
+.node .ico { fill:var(--u); font-family:var(--math); font-weight:700; text-anchor:middle; dominant-baseline:central; }
+.node .nm { fill:var(--text); font:700 12.5px var(--font); }
+.node .st { fill:var(--muted); font:500 10.5px var(--font); }
+.node.s-open rect { fill:color-mix(in srgb,var(--u) 14%,var(--surface)); stroke:var(--u); stroke-width:2; }
+.node.s-ready rect { stroke:var(--accent); stroke-width:2.5; animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { stroke-opacity:.3; } }
+.node.s-locked { opacity:.85; } .node.s-none { opacity:.45; } .node.s-none rect { stroke-dasharray:5 4; }
+.node:hover rect,.node:focus-visible rect { stroke-width:3; }
+.focus .node:not(.rel) { opacity:.18; } .focus .edge:not(.rel) { opacity:.06; } .focus .edge.rel { stroke-width:3.5; }
+
+/* Panneau de carte */
+.x { position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:16px; z-index:2; color:#fff; border-color:#fff5; }
+.sheet { display:flex; flex-wrap:wrap; gap:28px; align-items:center; justify-content:center; max-height:100%; overflow:hidden; padding:28px; }
+.sheet.settled { overflow:auto; }
+.modal > .burst { --bs:min(90vmin,640px); width:var(--bs); height:var(--bs); aspect-ratio:auto; margin:calc(var(--bs) / -2) 0 0 calc(var(--bs) / -2); }
+.side { width:min(400px,90vw); padding:22px; border-radius:18px; background:var(--surface); color:var(--text); border:1px solid var(--line); }
+.side:empty { display:none; }
+.side h3 { font-family:var(--serif); margin:0 0 2px; font-size:1.4rem; } .side h4 { margin:18px 0 8px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.mut { color:var(--muted); font-size:.88rem; margin:4px 0; } .act { margin-top:18px; }
+.pre { display:flex; gap:10px; align-items:center; width:100%; text-align:left; padding:9px 12px; margin-bottom:6px; border-radius:10px; border:1px solid var(--line); background:var(--bg); cursor:pointer; }
+.pre:hover { border-color:var(--accent); } .pre.ok span { color:#16a34a; } .pre.ko span { color:#dc2626; } .pre small { margin-left:auto; color:var(--muted); }
+.qbar { height:6px; border-radius:9px; background:var(--bg2); overflow:hidden; margin:8px 0 16px; } .qbar span { display:block; height:100%; background:var(--accent); transition:width .4s; }
+.qt { font-size:1.05rem; font-weight:500; margin:0 0 14px; }
+.opts button { display:block; width:100%; text-align:left; padding:12px 14px; margin-bottom:8px; border-radius:10px; border:1px solid var(--line); background:var(--bg); cursor:pointer; transition:border-color .2s,background .2s; }
+.opts button:hover:not(:disabled) { border-color:var(--accent); }
+.opts button:disabled { cursor:default; color:var(--text); }
+.opts button.good { background:#16a34a33; border-color:#16a34a; } .opts button.bad { background:#dc262633; border-color:#dc2626; }
+.side mjx-container svg { vertical-align:middle; }
+.flipper .card.locked { filter:none; opacity:1; } .flipper .card.locked .in { filter:grayscale(.8); }
+
+.trio { display:flex; gap:clamp(8px,2vw,20px); justify-content:center; align-items:flex-start; }
+.trio .stage { width:min(200px,27vw); }
+.slot .flipper { transition-delay:var(--d,0s); }
+.go .slot .burst { animation-delay:calc(var(--d,0s) + var(--rv,.17s) - .05s); }
+.tag { margin:10px 0 0; font-size:.82rem; font-weight:700; color:var(--muted); } .tag.new { color:var(--accent); }
+
+#snd { padding:8px 12px; flex:none; }
+.slot { position:relative; }
+.slot.isnew .card { animation:pulseNew 1.4s ease-in-out calc(var(--d,0s) + var(--rv,.17s) + .25s) 2; }
+@keyframes pulseNew { 50% { box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 56px var(--r); } }
+.newtag { position:absolute; top:-12px; left:50%; z-index:7; transform:translateX(-50%) scale(0); padding:3px 12px; border-radius:99px; background:linear-gradient(90deg,#f59e0b,#ec4899); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.1em; animation:pop .5s cubic-bezier(.2,1.6,.4,1) calc(var(--d,0s) + var(--rv,.17s) + .05s) forwards; }
+@keyframes pop { to { transform:translateX(-50%) scale(1); } }
+.sp { position:absolute; left:50%; top:45%; width:var(--sz,8px); height:var(--sz,8px); border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c); opacity:0; pointer-events:none; z-index:6; animation:spark 1.1s ease-out var(--dl) forwards; }
+@keyframes spark { 0% { opacity:1; transform:translate(-50%,-50%) rotate(var(--ang)) translateX(0) scale(1); } 100% { opacity:0; transform:translate(-50%,-50%) rotate(var(--ang)) translateX(var(--dist)) scale(.2); } }
+
+.uni { position:relative; display:flex; align-items:center; gap:16px; padding:18px 20px; margin-bottom:12px; border-radius:16px; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--u); cursor:pointer; transition:opacity .2s; }
+.uni.off { opacity:.55; }
+.uni input { position:absolute; opacity:0; }
+.sw { flex:none; width:46px; height:26px; border-radius:99px; background:var(--line); position:relative; transition:background .2s; }
+.sw::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s; }
+.uni input:checked + .sw { background:var(--u); } .uni input:checked + .sw::after { transform:translateX(20px); }
+.uni input:disabled + .sw { opacity:.6; } .uni input:disabled ~ span { cursor:default; }
+.uni input:focus-visible + .sw { outline:2px solid var(--accent); outline-offset:2px; }
+.uni h3 { margin:0; font-family:var(--serif); } .uni p { margin:2px 0 0; color:var(--muted); font-size:.9rem; }
+
+.card { container-type:inline-size; }
+.art { overflow:hidden; white-space:nowrap; font-size:2.2rem; }
+.art.l1 { font-size:24cqw; } .art.l2 { font-size:20cqw; } .art.l3 { font-size:15cqw; } .art.l4 { font-size:12cqw; }
+.reveal .flipper .card { cursor:pointer; }
+.grid.last { grid-template-columns:repeat(3,minmax(0,200px)); justify-content:center; gap:12px; }
+.exo { background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--u); border-radius:16px; padding:18px 20px; margin-bottom:16px; }
+.exo header { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.exo h3 { margin:0; font-family:var(--serif); } .exo .src { color:var(--muted); font-size:.8rem; }
+.exo .chips { margin:8px 0; } .exo .txt { margin:10px 0; line-height:1.7; }
+.exo summary { cursor:pointer; font-weight:700; color:var(--accent); }
+.chk { display:flex; align-items:center; gap:8px; }
+
+/* Fenêtre de révélation */
+.modal { position:fixed; inset:0; z-index:50; display:none; place-items:center; padding:20px; background:rgba(8,7,16,.78); backdrop-filter:blur(8px); }
+.modal.on { display:grid; animation:fade .3s both; }
+.stage { position:relative; width:min(340px,80vw); perspective:1200px; }
+.burst { position:absolute; left:50%; top:50%; width:140%; aspect-ratio:1; margin:-70% 0 0 -70%; border-radius:50%; background:radial-gradient(circle,var(--r) 0%,transparent 65%); opacity:0; pointer-events:none; }
+.go .burst { animation:burst 1s ease-out .45s; }
+@keyframes burst { 0% { opacity:0; transform:scale(.3); } 35% { opacity:.7; } 100% { opacity:0; transform:scale(1.2); } }
+.flipper { position:relative; transform-style:preserve-3d; transform:rotateY(180deg) scale(.9); transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+.go .flipper { transform:none; }
+.flipper .card { transform:none; animation:none; cursor:default; box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--r) 60%,transparent); backface-visibility:hidden; }
+.flipper .card .desc { font-size:.9rem; }
+.back { position:absolute; inset:0; border-radius:18px; transform:rotateY(180deg); backface-visibility:hidden; display:grid; place-items:center; background:repeating-linear-gradient(45deg,#2a2550 0 10px,#231f45 10px 20px); border:8px solid #3a3470; color:#8b7bff; font:700 5rem var(--math); }
+.close { margin-top:18px; width:100%; }
+
+@media (max-width:1000px) { .grid { grid-template-columns:repeat(3,1fr); } .hero { grid-template-columns:1fr; } .fan { height:360px; } }
+@media (max-width:720px) { .grid { grid-template-columns:repeat(2,1fr); gap:12px; } .steps,.rar { grid-template-columns:1fr 1fr; } .card { padding:7px; } .in { padding:9px; } .desc { font-size:.7rem; } }
+@media (max-width:480px) { .steps,.rar { grid-template-columns:1fr; } .brand span { display:none; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+</style>
+<script>window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, options: { enableMenu: false } };</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#accueil"><i>Ω</i><span>Mathéon</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil" data-tab="accueil">Accueil</a>
+    <a href="#inventaire" data-tab="inventaire">Inventaire</a>
+    <a href="#catalogue" data-tab="catalogue">Catalogue</a>
+    <a href="#progression" data-tab="progression">Progression</a>
+    <a href="#spin" data-tab="spin">Spin</a>
+    <a href="#examen" data-tab="examen">Examen</a>
+    <a href="#univers" data-tab="univers">Univers</a>
+  </nav>
+  <button class="btn ghost" id="snd" type="button" aria-label="Son" title="Activer ou couper le son">🔊</button>
+</header>
+
+<main>
+  <div class="view" id="accueil">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Jeu de cartes éducatif</span>
+        <h1>Collectionne les <em>maths</em>, une notion à la fois.</h1>
+        <p class="lead">Chaque carte est un concept mathématique. Des ensembles à l’intégrale de Lebesgue, avance dans l’arbre des notions, prouve que tu as compris et fais grandir ta collection.</p>
+        <a class="btn" href="#inventaire">Voir mon inventaire →</a> <a class="btn ghost" href="#catalogue">Catalogue</a>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true"></div>
+    </div>
+    <section class="block">
+      <h2>Comment ça marche</h2>
+      <div class="steps">
+        <div class="step"><b>∈</b><h3>Apprends</h3><p>Chaque carte résume une notion et s’appuie sur d’autres cartes, comme en vrai.</p></div>
+        <div class="step"><b>?</b><h3>Prouve</h3><p>Remplis les prérequis, puis réussis un quiz de 5 questions sans aucune erreur pour débloquer la carte. Les plus rares sont les plus exigeantes.</p></div>
+        <div class="step"><b>Σ</b><h3>Collectionne</h3><p>Les cartes gagnées rejoignent ton inventaire, sauvegardé automatiquement. Le catalogue montre tout ce qu’il reste à découvrir.</p></div>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Ta collection</h2>
+      <p class="lead" id="progTxt"></p>
+      <div class="prog"><span id="progBar"></span></div>
+      <p class="lead">QI total : <b id="qiTot"></b></p>
+      <a class="btn" href="#inventaire">Ouvrir mon inventaire</a> <a class="btn ghost" href="#progression">Voir ma progression</a>
+    </section>
+    <section class="block">
+      <h2>Quatre raretés</h2>
+      <div class="rar" id="rarLegend"></div>
+    </section>
+    <section class="block">
+      <h2>Les univers</h2>
+      <div class="rar" id="uniList"></div>
+      <p style="margin-top:20px"><a class="btn ghost" href="#catalogue">Parcourir le catalogue</a></p>
+    </section>
+  </div>
+
+  <div class="view" id="inventaire">
+    <div class="bar"></div>
+    <div class="grid"></div>
+  </div>
+
+  <div class="view" id="catalogue">
+    <div class="bar"></div>
+    <div class="grid"></div>
+  </div>
+
+  <div class="view" id="progression">
+    <div style="padding-top:36px">
+      <h2>Progression</h2>
+      <p class="lead" id="treeInfo" style="margin-bottom:6px"></p>
+      <div class="legend">
+        <span><i class="l-open"></i>Débloquée</span><span><i class="l-ready"></i>Verrouillée · quiz disponible</span>
+        <span><i class="l-locked"></i>Verrouillée · prérequis manquants</span><span><i class="l-none"></i>Non obtenue</span>
+        <span>Survole une carte pour voir son chemin, clique pour l’ouvrir.</span>
+      </div>
+    </div>
+    <div id="tree"></div>
+  </div>
+
+  <div class="view" id="spin">
+    <div class="spin">
+      <h2>Spin</h2>
+      <p class="lead" style="margin:0 auto">Ouvre un sachet pour recevoir 3 cartes au hasard. Mode test : illimité, pour vérifier que la sauvegarde fonctionne.</p>
+      <div class="spin-stage" id="spinStage">
+        <div class="deck" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="pack" id="pack" type="button" aria-label="Ouvrir le sachet">
+          <span class="pk-top"></span>
+          <span class="pk-body"><i>Ω</i><b>MATHÉON</b><small>Booster</small></span>
+        </button>
+        <div class="reveal" id="reveal"></div>
+      </div>
+      <div class="spin-actions"><p id="revealInfo" class="mut" hidden></p><button class="btn" id="claim" type="button" hidden>Récupérer les 3 cartes</button></div>
+      <div id="lastWrap" hidden><h3 style="font-family:var(--serif);margin:14px 0 4px">Dernier sachet</h3><p class="mut">Clique sur une carte pour la voir en grand ou passer son quiz.</p><div class="grid last" id="lastPack"></div></div>
+      <p class="odds" id="odds"></p>
+      <p class="odds" id="saveInfo"></p>
+      <button class="btn ghost" id="wipe" type="button">Réinitialiser ma collection (test)</button>
+    </div>
+  </div>
+  <div class="view" id="examen">
+    <div style="padding-top:36px">
+      <h2>Examen</h2>
+      <p class="lead">Exercices corrigés tirés de tes TD (séances 3 à 8). Par défaut, seuls ceux dont toutes les notions sont débloquées s’affichent ; coche « Tout le deck » pour tout voir.</p>
+    </div>
+    <div class="bar" id="exoBar">
+      <select id="exoU" aria-label="Univers"></select>
+      <select id="exoS" aria-label="Séance de TD"></select>
+      <label class="chk"><input type="checkbox" id="exoAll"> Tout le deck (même les cartes non débloquées)</label>
+      <span class="count" id="exoCount"></span>
+    </div>
+    <div id="exoList"></div>
+  </div>
+
+  <div class="view" id="univers">
+    <div style="padding-top:36px">
+      <h2>Univers</h2>
+      <p class="lead">Choisis les univers à réviser. Les cartes d’un univers désactivé disparaissent du Spin, de l’inventaire, du catalogue, de la progression et des totaux ; tes cartes restent sauvegardées.</p>
+    </div>
+    <div id="uniTab"></div>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Détail de la carte">
+  <button class="btn ghost x" id="close" type="button">✕ Fermer</button>
+  <div class="burst" id="mburst"></div>
+  <div class="sheet">
+    <div class="stage" id="stage"></div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Données ---------- */
+const RARETES = {
+  BASIQUE: { label: "BASIQUE", color: "#8b95a7", p: 50, info: "Les fondations. Faciles à obtenir." },
+  AVANCE:  { label: "AVANCÉ",  color: "#3b82f6", p: 33, info: "Les outils du métier." },
+  EXPERT:  { label: "EXPERT",  color: "#a855f7", p: 13, info: "Les résultats avancés. Aura animée." },
+  GENIE:   { label: "GÉNIE",   color: "#f59e0b", p: 4, info: "Le sommet : les grands théorèmes de la théorie." }
+};
+const UNIVERS = {
+  globales: { nom: "Maths globales", color: "#ec4899", desc: "Les bases : ensembles, fonctions, suites, réels, dérivée, primitive…" },
+  mesure: { nom: "Théorie de la mesure", color: "#0ea5a4", desc: "Tribus, mesures, intégrale de Lebesgue, espaces Lᵖ, grands théorèmes" },
+  proba: { nom: "Probabilités", color: "#22c55e", desc: "Mesures de probabilité, variables aléatoires, espérance, lois usuelles" },
+  edo: { nom: "Équations différentielles", color: "#f97316", desc: "EDO et EDP, de Cauchy–Lipschitz aux distributions" }
+  // Pour ajouter un univers : une ligne ici + des cartes avec u: "cle"
+};
+const c = (n, i, r, qi, d, u = "mesure") => ({ nom: n, icone: i, r, qi, desc: d, u });
+const CARTES = [
+  c("Ensemble", "∈", "BASIQUE", 10, "Collection d’objets distincts appelés éléments. C’est la brique de base : tout le reste se construit dessus.", "globales"),
+  c("Entiers naturels", "ℕ", "BASIQUE", 10, "0, 1, 2, 3… Les nombres qui servent à compter, et à numéroter les termes d’une suite.", "globales"),
+  c("Fonction", "f(x)", "BASIQUE", 15, "Règle qui associe à chaque élément d’un ensemble de départ exactement un élément d’un ensemble d’arrivée.", "globales"),
+  c("Suite", "uₙ", "BASIQUE", 20, "Liste infinie de nombres indexée par les entiers naturels : u₀, u₁, u₂… On s’intéresse surtout à sa limite.", "globales"),
+  c("Univers", "Ω", "BASIQUE", 25, "L’ensemble de tous les points possibles dont on parle. C’est le décor sur lequel on définit tribus et mesures."),
+  c("Nombres réels", "ℝ", "BASIQUE", 30, "La droite continue des nombres : entiers, fractions et irrationnels comme √2 ou π, sans aucun trou.", "globales"),
+  c("Borne supérieure", "sup", "BASIQUE", 35, "Le plus petit des majorants d’une partie de ℝ. Toute partie non vide majorée en possède une : c’est ce qui distingue ℝ de ℚ.", "globales"),
+  c("Dérivée", "f′", "BASIQUE", 40, "Taux de variation instantané d’une fonction : la pente de sa tangente. f′(x) est la limite de (f(x+h) − f(x)) / h quand h tend vers 0.", "globales"),
+  c("Primitive", "∫f", "BASIQUE", 45, "Fonction F dont la dérivée est f. Deux primitives de f sur un intervalle diffèrent d’une constante.", "globales"),
+  c("Ensemble ouvert", "]a,b[", "AVANCE", 50, "Ensemble dont chaque point a un petit voisinage entièrement contenu dedans. Exemple : l’intervalle ]0, 1[."),
+  c("Tribu", "σ", "AVANCE", 60, "Famille de parties de l’univers stable par complémentaire et par réunion dénombrable : les ensembles qu’on a le droit de mesurer."),
+  c("Mesure", "μ", "AVANCE", 70, "Fonction qui attribue une taille positive (longueur, aire, masse…) aux ensembles d’une tribu, additive sur les réunions dénombrables disjointes."),
+  c("Mesure de comptage", "|A|", "AVANCE", 65, "La mesure qui compte les éléments : μ(A) est le nombre d’éléments de A (+∞ s’il est infini). Intégrer pour elle revient à sommer une série."),
+  c("Mesure σ-finie", "σ-fin", "AVANCE", 80, "Mesure pour laquelle l’univers est une réunion dénombrable d’ensembles de mesure finie. Hypothèse clé de Fubini, Carathéodory et Radon–Nikodym."),
+  c("Fonction mesurable", "f⁻¹", "AVANCE", 75, "Fonction dont l’image réciproque de tout ensemble mesurable est mesurable : elle respecte la structure de tribu."),
+  c("Tribu borélienne", "ℬ", "AVANCE", 85, "Plus petite tribu contenant tous les ouverts de l’univers. C’est celle qu’on utilise par défaut sur ℝ."),
+  c("Fonction borélienne", "f∈ℬ", "AVANCE", 90, "Fonction mesurable pour les tribus boréliennes. Toute fonction continue en est une."),
+  c("Fonctions étagées", "Σaᵢ", "AVANCE", 95, "Combinaisons finies d’indicatrices d’ensembles mesurables : elles prennent un nombre fini de valeurs et servent à approcher les autres fonctions."),
+  c("Mesure de Lebesgue", "λ", "EXPERT", 140, "La mesure qui généralise longueur, aire et volume à des ensembles très irréguliers. Elle donne à [a, b] la mesure b − a."),
+  c("Espace L¹", "L¹", "EXPERT", 150, "Fonctions mesurables d’intégrale absolue finie, identifiées quand elles sont égales presque partout. C’est un espace de Banach."),
+  c("Espace L∞", "L∞", "EXPERT", 155, "Fonctions essentiellement bornées, c’est-à-dire bornées en dehors d’un ensemble de mesure nulle. La norme est le sup essentiel."),
+  c("Intégrale de Lebesgue", "∫", "EXPERT", 160, "On découpe l’axe des valeurs plutôt que celui des abscisses. Elle intègre bien plus de fonctions que Riemann et passe bien à la limite."),
+  c("Espace L²", "L²", "EXPERT", 165, "Fonctions de carré intégrable. C’est le seul espace Lᵖ de Hilbert : il possède un produit scalaire ⟨f, g⟩ = ∫ fg."),
+  c("Convergence monotone", "fₙ↑f", "EXPERT", 152, "Si 0 ≤ fₙ ↑ f, alors ∫fₙ ↑ ∫f : pour une suite croissante de fonctions positives, on échange limite et intégrale sans aucune domination.", "mesure"),
+  c("Lemme de Fatou", "lim inf", "EXPERT", 158, "Pour fₙ ≥ 0 mesurables : ∫ lim inf fₙ ≤ lim inf ∫fₙ. Sert à prouver la convergence dominée ; l’inégalité peut être stricte.", "mesure"),
+  c("Transformée de Fourier", "ℱ", "EXPERT", 175, "Pour f dans L¹ : ℱ(f)(ξ) = ∫ f(x)·e^(−iξx) dx. Elle est continue, tend vers 0 à l’infini (Riemann–Lebesgue) et transforme la convolution en produit.", "mesure"),
+  c("Transformée de Laplace", "ℒ", "EXPERT", 170, "F(s) = ∫₀^∞ f(t)·e^(−st) dt. Elle transforme la dérivation en multiplication par s : un outil classique pour résoudre des équations différentielles.", "mesure"),
+  c("Espaces de Banach", "‖·‖", "AVANCE", 110, "Espace vectoriel normé complet : toute suite de Cauchy converge. Les espaces Lᵖ en sont les exemples fondamentaux.", "mesure"),
+  c("Mesure produit", "μ⊗ν", "EXPERT", 145, "Sur Ω₁×Ω₂, la mesure qui donne μ(A)·ν(B) à chaque rectangle A×B. Elle généralise « aire = base × hauteur »."),
+  c("Convergence dominée", "fₙ→f", "EXPERT", 170, "Pour des fₙ mesurables, si fₙ → f presque partout et |fₙ| ≤ g intégrable, alors ∫fₙ → ∫f. Permet d’échanger limite et intégrale."),
+  c("Fubini–Tonelli", "∬", "EXPERT", 175, "Calcule une intégrale double comme deux intégrales successives, dans l’ordre voulu, si la fonction est positive (Tonelli) ou intégrable (Fubini)."),
+  c("Ensemble de Vitali", "V", "GENIE", 190, "Avec l’axiome du choix, on construit une partie de ℝ non mesurable au sens de Lebesgue : on ne peut pas tout mesurer."),
+  c("Carathéodory", "μ*", "GENIE", 200, "Une prémesure σ-additive sur une algèbre s’étend en une mesure sur la tribu engendrée. C’est ainsi qu’on construit la mesure de Lebesgue."),
+  c("Radon–Nikodym", "dν/dμ", "GENIE", 220, "Si ν est absolument continue par rapport à μ (σ-finies), alors ν a une densité f : ν(A) est l’intégrale de f sur A pour μ."),
+  c("Mesure de probabilité", "P(Ω)=1", "BASIQUE", 35, "Mesure P de masse totale 1 : P(Ω) = 1. P(A) est la probabilité de l’événement A, toujours comprise entre 0 et 1.", "proba"),
+  c("Variable aléatoire", "X", "BASIQUE", 45, "Fonction mesurable X de l’espace probabilisé (Ω, A, P) vers ℝ. Elle transforme un résultat aléatoire en nombre.", "proba"),
+  c("Loi d’une VA", "P∘X⁻¹", "AVANCE", 70, "Mesure image de P par X : P_X(B) = P(X ∈ B). Elle résume tout ce qu’on peut dire de X sans revenir à Ω.", "proba"),
+  c("Mesure discrète", "Σpδ", "AVANCE", 65, "Mesure portée par un ensemble dénombrable de points : μ = Σ pᵢ·δ(xᵢ). Exemple : la loi du résultat d’un dé.", "proba"),
+  c("Mesure continue", "μ{x}=0", "AVANCE", 90, "Mesure sans atome : μ({x}) = 0 pour tout point x. Les mesures à densité par rapport à Lebesgue en sont l’exemple type.", "proba"),
+  c("Densité", "f≥0", "AVANCE", 85, "Fonction f ≥ 0 d’intégrale 1 telle que P(a ≤ X ≤ b) est l’intégrale de f sur [a, b]. La loi de X est alors continue, de densité f.", "proba"),
+  c("Fonction de répartition", "F(x)", "AVANCE", 85, "F(x) = P(X ≤ x). Croissante, continue à droite, de limites 0 en −∞ et 1 en +∞ ; elle caractérise la loi de X.", "proba"),
+  c("Espérance", "E[X]", "AVANCE", 90, "E[X] = ∫X dP : la moyenne de X pour la probabilité P. Linéaire et croissante, définie quand X est intégrable.", "proba"),
+  c("Variance", "σ²", "AVANCE", 100, "Var(X) = E[(X − E[X])²] = E[X²] − E[X]². Mesure l’écart quadratique moyen à l’espérance ; définie pour X dans L².", "proba"),
+  c("Loi exponentielle", "E(λ)", "AVANCE", 95, "Densité λ·e^(−λx) sur ℝ₊. Temps d’attente sans mémoire, d’espérance 1/λ et de variance 1/λ².", "proba"),
+  c("Loi gaussienne", "N(m,σ²)", "EXPERT", 130, "Densité e^(−(x−m)²/2σ²) / (σ√(2π)). Déterminée par m et σ² ; c’est la loi limite du théorème central limite.", "proba"),
+  c("Théorème de transfert", "E[g(X)]", "EXPERT", 135, "E[g(X)] = ∫ g dP_X : on calcule l’espérance de g(X) directement avec la loi de X, sans revenir à Ω.", "proba"),
+  c("Moment d’une VA", "E[X^k]", "EXPERT", 125, "Le moment d’ordre k de X est E[Xᵏ], défini si E[|X|ᵏ] est fini. Les moments d’ordre 1 et 2 donnent espérance et variance.", "proba"),
+  c("Inégalité de Markov", "P≥a", "EXPERT", 120, "Pour X ≥ 0 et a > 0 : P(X ≥ a) ≤ E[X] / a. Majore la probabilité d’une grande valeur avec la seule espérance.", "proba"),
+  c("Covariance", "Cov", "AVANCE", 110, "Cov(X, Y) = E[XY] − E[X]E[Y]. Mesure la dépendance linéaire entre X et Y ; elle vaut 0 si X et Y sont indépendantes (réciproque fausse).", "proba"),
+  c("Indépendance des VA", "X⊥Y", "EXPERT", 140, "X et Y sont indépendantes si P(X ∈ A, Y ∈ B) = P(X ∈ A)·P(Y ∈ B) : la loi du couple est la mesure produit des deux lois.", "proba"),
+  c("Bienaymé–Tchebychev", "σ²/a²", "EXPERT", 135, "P(|X − E[X]| ≥ a) ≤ Var(X)/a². Se déduit de Markov appliquée à (X − E[X])² ; contrôle l’écart à l’espérance.", "proba"),
+  c("Théorème central limite", "→N(0,1)", "GENIE", 250, "La moyenne centrée-réduite de variables i.i.d. de variance finie converge en loi vers N(0,1) : la gaussienne est la loi universelle des fluctuations.", "proba"),
+  c("Équation différentielle", "y′", "BASIQUE", 40, "Équation dont l’inconnue est une fonction y et qui relie y à ses dérivées, comme y′ = 2y. Sa solution est une fonction, pas un nombre.", "edo"),
+  c("Dérivée partielle", "∂", "BASIQUE", 45, "Dérivée d’une fonction de plusieurs variables par rapport à une seule, les autres étant figées : ∂f/∂x.", "edo"),
+  c("Problème de Cauchy", "y(0)", "BASIQUE", 50, "Équation différentielle accompagnée d’une condition initiale y(x₀) = y₀. Sous de bonnes hypothèses, une seule solution convient.", "edo"),
+  c("EDP", "∂u", "BASIQUE", 60, "Équation aux dérivées partielles : elle relie une fonction inconnue de plusieurs variables à ses dérivées partielles, comme ∂u/∂t = ∂²u/∂x².", "edo"),
+  c("ED linéaire d’ordre 1", "y′+ay", "AVANCE", 75, "Équation y′ + a(x)y = b(x). Se résout avec un facteur intégrant ; solution générale = solution homogène + solution particulière.", "edo"),
+  c("Gradient et Laplacien", "∇", "AVANCE", 80, "Le gradient ∇u regroupe les dérivées partielles et pointe vers la plus forte croissance. Le laplacien Δu est la somme des dérivées secondes.", "edo"),
+  c("Conditions aux limites", "∂Ω", "AVANCE", 85, "Valeurs imposées au bord du domaine : Dirichlet (u fixée) ou Neumann (dérivée normale fixée). Sans elles, une EDP a trop de solutions.", "edo"),
+  c("Équation de transport", "→c", "AVANCE", 85, "uₜ + c·uₓ = 0 : un profil qui voyage à vitesse c sans se déformer. Se résout par la méthode des caractéristiques.", "edo"),
+  c("Équation de Laplace", "Δu=0", "AVANCE", 95, "Δu = 0. Ses solutions, les fonctions harmoniques, décrivent par exemple un équilibre thermique. Elles sont très régulières.", "edo"),
+  c("Équation de la chaleur", "uₜ=Δu", "AVANCE", 100, "uₜ = Δu : la température se diffuse et se lisse au cours du temps. L’exemple type d’EDP parabolique.", "edo"),
+  c("Équation des ondes", "uₜₜ", "AVANCE", 105, "uₜₜ = c²Δu : décrit une corde qui vibre ou le son. Contrairement à la chaleur, l’information se propage à vitesse finie.", "edo"),
+  c("Cauchy–Lipschitz", "C–L", "EXPERT", 150, "Si f est localement lipschitzienne en y, le problème de Cauchy y′ = f(t, y), y(t₀) = y₀ a une unique solution maximale.", "edo"),
+  c("Lemme de Grönwall", "e^at", "EXPERT", 155, "Si u′ ≤ a·u, alors u(t) ≤ u(0)·e^(at). Il contrôle la croissance des solutions et prouve l’unicité et la stabilité.", "edo"),
+  c("Principe du maximum", "max", "EXPERT", 160, "Une fonction harmonique atteint son maximum au bord du domaine. Il donne l’unicité et la stabilité des solutions.", "edo"),
+  c("Séries de Fourier", "Σsin", "EXPERT", 165, "On décompose une fonction en somme de sinus et de cosinus. Avec la séparation des variables, cela résout la chaleur sur un intervalle.", "edo"),
+  c("Formulation faible", "a(u,v)", "EXPERT", 170, "On multiplie l’EDP par une fonction test v et on intègre par parties : ∫∇u·∇v = ∫fv. On peut alors chercher des solutions peu régulières.", "edo"),
+  c("Espaces de Sobolev H¹", "H¹", "EXPERT", 180, "Fonctions de L² dont les dérivées faibles sont aussi dans L². H¹ est un espace de Hilbert, cadre naturel des EDP elliptiques.", "edo"),
+  c("Lax–Milgram", "ℓ(v)", "GENIE", 230, "Sur un espace de Hilbert, une forme bilinéaire continue et coercive a(u,v) = ℓ(v) admet une unique solution u. Garantit l’existence pour de nombreuses EDP.", "edo"),
+  c("Distributions", "D′", "GENIE", 240, "Fonctions généralisées, définies par leur action sur des fonctions test : la masse de Dirac en est une. Permettent de dériver n’importe quelle fonction.", "edo")
+];
+
+/* ---------- Prérequis (arbre de compétences) ---------- */
+const PRE = {
+  "Univers": ["Ensemble"],
+  "Tribu": ["Ensemble", "Univers"],
+  "Mesure": ["Fonction", "Tribu"],
+  "Mesure de comptage": ["Mesure"],
+  "Mesure σ-finie": ["Mesure"],
+  "Fonction mesurable": ["Fonction", "Tribu"],
+  "Ensemble ouvert": ["Nombres réels"],
+  "Tribu borélienne": ["Tribu", "Ensemble ouvert"],
+  "Fonction borélienne": ["Fonction mesurable", "Tribu borélienne"],
+  "Fonctions étagées": ["Fonction mesurable", "Nombres réels"],
+  "Mesure de Lebesgue": ["Mesure", "Tribu borélienne"],
+  "Intégrale de Lebesgue": ["Mesure de Lebesgue", "Fonctions étagées", "Suite", "Borne supérieure"],
+  "Espace L¹": ["Intégrale de Lebesgue", "Espaces de Banach"],
+  "Espace L²": ["Espace L¹"],
+  "Espace L∞": ["Espace L¹", "Fonction borélienne", "Borne supérieure"],
+  "Mesure produit": ["Mesure σ-finie"],
+  "Convergence dominée": ["Espace L¹", "Lemme de Fatou"],
+  "Fubini–Tonelli": ["Mesure produit", "Intégrale de Lebesgue"],
+  "Ensemble de Vitali": ["Mesure de Lebesgue"],
+  "Carathéodory": ["Mesure σ-finie", "Tribu borélienne"],
+  "Radon–Nikodym": ["Espace L²", "Mesure σ-finie", "Mesure de comptage"],
+  "Espaces de Banach": ["Suite", "Nombres réels"],
+  "Convergence monotone": ["Intégrale de Lebesgue"],
+  "Lemme de Fatou": ["Convergence monotone"],
+  "Mesure de probabilité": ["Mesure"],
+  "Variable aléatoire": ["Mesure de probabilité", "Fonction mesurable"],
+  "Loi d’une VA": ["Variable aléatoire"],
+  "Mesure discrète": ["Mesure de comptage"],
+  "Mesure continue": ["Mesure de Lebesgue"],
+  "Densité": ["Mesure continue", "Loi d’une VA"],
+  "Fonction de répartition": ["Loi d’une VA"],
+  "Espérance": ["Variable aléatoire", "Intégrale de Lebesgue"],
+  "Variance": ["Espérance"],
+  "Loi exponentielle": ["Densité"],
+  "Loi gaussienne": ["Densité", "Variance"],
+  "Théorème de transfert": ["Espérance", "Loi d’une VA"],
+  "Moment d’une VA": ["Théorème de transfert"],
+  "Inégalité de Markov": ["Espérance"],
+  "Covariance": ["Variance"],
+  "Indépendance des VA": ["Loi d’une VA", "Mesure produit"],
+  "Bienaymé–Tchebychev": ["Inégalité de Markov", "Variance"],
+  "Théorème central limite": ["Loi gaussienne", "Indépendance des VA", "Transformée de Fourier"],
+  "Transformée de Fourier": ["Convergence dominée"],
+  "Transformée de Laplace": ["Convergence dominée"],
+  "Équation différentielle": ["Fonction", "Dérivée"],
+  "Dérivée partielle": ["Dérivée"],
+  "Problème de Cauchy": ["Équation différentielle"],
+  "EDP": ["Dérivée partielle", "Équation différentielle"],
+  "ED linéaire d’ordre 1": ["Équation différentielle", "Primitive"],
+  "Gradient et Laplacien": ["Dérivée partielle"],
+  "Conditions aux limites": ["EDP"],
+  "Équation de transport": ["EDP", "Problème de Cauchy"],
+  "Équation de Laplace": ["Gradient et Laplacien", "EDP"],
+  "Équation de la chaleur": ["Gradient et Laplacien", "Conditions aux limites"],
+  "Équation des ondes": ["EDP", "ED linéaire d’ordre 1"],
+  "Cauchy–Lipschitz": ["Problème de Cauchy", "ED linéaire d’ordre 1"],
+  "Lemme de Grönwall": ["Problème de Cauchy"],
+  "Principe du maximum": ["Équation de Laplace"],
+  "Séries de Fourier": ["Équation de la chaleur", "Espace L²"],
+  "Formulation faible": ["Gradient et Laplacien", "Intégrale de Lebesgue"],
+  "Espaces de Sobolev H¹": ["Formulation faible", "Espace L²"],
+  "Lax–Milgram": ["Espaces de Sobolev H¹"],
+  "Distributions": ["Espaces de Sobolev H¹"]
+};
+CARTES.forEach(k => k.pre = PRE[k.nom] || []);
+const BY = Object.fromEntries(CARTES.map(k => [k.nom, k]));
+const KIDS = {};
+CARTES.forEach(k => k.pre.forEach(p => (KIDS[p] ||= []).push(k.nom)));
+const DEPS = {};   /* univers -> univers dont il dépend (hors Maths globales) */
+CARTES.forEach(k => k.pre.forEach(p => { const a = k.u, b = BY[p].u; if (a !== b && b !== "globales") (DEPS[a] ||= new Set()).add(b); }));
+
+/* ---------- Stockage : navigateur + compte Claude ---------- */
+/* owned = cartes obtenues (au spin) ; unlocked = cartes débloquées (prérequis + quiz réussi) */
+const LS_KEY = "matheon:collection:v1";
+const DEFAUT = CARTES.filter(k => k.u === "globales").map(k => k.nom);
+const owned = new Set(DEFAUT), unlocked = new Set(DEFAUT);
+const copies = Object.fromEntries(DEFAUT.map(n => [n, 1]));
+const off = new Set(["edo"]); let offStamp = -1;   /* univers désactivés (Équations différentielles : désactivé par défaut) */
+const active = k => !off.has(k.u), ACT = () => CARTES.filter(active);   /* nombre d’exemplaires par carte */
+const valid = n => n in BY;
+const merge = d => {
+  if (Array.isArray(d?.off) && (d.updated || 0) >= offStamp) { off.clear(); d.off.filter(k => k in UNIVERS && k !== "globales").forEach(k => off.add(k)); offStamp = d.updated || 0; }
+  const add = (n, c) => { owned.add(n); copies[n] = Math.max(copies[n] || 0, c); };
+  (d?.owned || []).filter(valid).forEach(n => add(n, 1));
+  (d?.unlocked || []).filter(valid).forEach(n => { unlocked.add(n); add(n, 1); });
+  Object.entries(d?.copies || {}).filter(([n]) => valid(n)).forEach(([n, c]) => add(n, c | 0));
+};
+const stateOf = k => unlocked.has(k.nom) ? "open" : owned.has(k.nom) ? (k.pre.every(n => unlocked.has(n)) ? "ready" : "locked") : "none";
+const storage = {
+  remote: null, status: "navigateur",
+  save() {
+    const data = { owned: [...owned], unlocked: [...unlocked], copies, off: [...off], updated: Date.now() };
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch {}
+    this.remote?.set(data).catch(() => {});
+  },
+  async connect() {
+    try {
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      const id = db && user && await user.id();
+      if (!id) return;
+      this.remote = db.doc(`data/users/${id}/collection`);
+      merge((await this.remote.get()).data());
+      this.status = "compte"; this.save(); refreshAll();
+    } catch { this.remote = null; }
+  }
+};
+try { merge(JSON.parse(localStorage.getItem(LS_KEY))); } catch {}
+
+/* ---------- Utilitaires ---------- */
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const cardHTML = (k, i = 0, show = false) => {
+  const r = RARETES[k.r], u = UNIVERS[k.u];
+  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">${stateOf(k) === "ready" ? "🔑" : "🔒"}</span>`}${!show && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
+    <div class="in">
+      <div class="top"><h3>${k.nom}</h3><span class="qi"><b>${k.qi}</b> QI</span></div>
+      <div class="art l${k.icone.length <= 2 ? 1 : k.icone.length <= 3 ? 2 : k.icone.length <= 5 ? 3 : 4}">${k.icone}</div>
+      <div class="meta"><span>${r.label}</span><span>${u.nom}</span></div>
+      <p class="desc">${k.desc}</p>
+    </div></article>`;
+};
+
+/* ---------- Accueil ---------- */
+$("#fan").innerHTML = ["Univers", "Intégrale de Lebesgue", "Mesure"].map(n => cardHTML(CARTES.find(k => k.nom === n), 0, true)).join("");
+$("#rarLegend").innerHTML = Object.values(RARETES).map(r => `<div style="--r:${r.color}"><strong>${r.label}</strong><p>${r.info}</p></div>`).join("");
+
+/* ---------- Questions du quiz (une carte = 5 questions ; 1re réponse = bonne, mélangées au tirage) ---------- */
+const QUIZ_RAW = String.raw`
+# Univers
+Dans la théorie de la mesure, que représente l’univers $\Omega$ ? ;; L’ensemble ambiant dont on mesure des parties ;; Une mesure particulière ;; Une fonction à valeurs réelles ;; Une suite de nombres
+Pour un lancer de dé à six faces, un univers naturel est : ;; $\{1,2,3,4,5,6\}$ ;; $\{1,2,3\}$ ;; $\mathbb{R}$ ;; $\{0,1\}$
+Pour mesurer des longueurs de parties de toute la droite réelle, quel univers choisit-on ? ;; $\mathbb{R}$ ;; $[0,1]$ ;; $\{0,1\}$ ;; $\varnothing$
+Dans un triplet $(\Omega,\mathcal{A},\mu)$, que contient $\mathcal{A}$ ? ;; Des parties de $\Omega$ ;; Des nombres complexes ;; Des fonctions ;; Des suites réelles
+Pour un univers $\Omega$ quelconque, laquelle de ces affirmations est vraie ? ;; $\Omega$ est un ensemble ;; $\Omega$ est forcément fini ;; $\Omega$ est forcément dénombrable ;; $\Omega$ est forcément inclus dans $\mathbb{R}$
+# Tribu
+Une tribu $\mathcal{A}$ sur $\Omega$ est stable par : ;; complémentaire et réunion dénombrable ;; intersection finie uniquement ;; somme et produit ;; passage à l’inverse
+Une tribu contient toujours : ;; $\Omega$ et $\varnothing$ ;; seulement $\varnothing$ ;; tous les singletons ;; tous les intervalles
+La plus petite tribu sur $\Omega$ est : ;; $\{\varnothing,\Omega\}$ ;; $\{\varnothing\}$ ;; $\{\Omega\}$ ;; $\mathcal{P}(\Omega)$ privée de $\varnothing$
+Si $A,B\in\mathcal{A}$, alors $A\cap B$ : ;; est dans $\mathcal{A}$ ;; n’est pas nécessairement dans $\mathcal{A}$ ;; est toujours vide ;; est toujours un singleton
+Combien y a-t-il de tribus sur un ensemble à deux éléments $\{a,b\}$ ? ;; 2 ;; 1 ;; 3 ;; 4
+# Mesure
+Une mesure $\mu$ vérifie $\mu(\varnothing)=$ ;; $0$ ;; $1$ ;; $+\infty$ ;; $\mu(\Omega)$
+La $\sigma$-additivité signifie que pour des $A_n$ deux à deux disjoints : ;; $\mu\left(\bigcup A_n\right)=\sum \mu(A_n)$ ;; $\mu\left(\bigcup A_n\right)=\max \mu(A_n)$ ;; $\mu\left(\bigcup A_n\right)=\prod \mu(A_n)$ ;; $\mu\left(\bigcup A_n\right)=\mu(A_1)$
+Si $A\subset B$ sont mesurables, alors : ;; $\mu(A)\le\mu(B)$ ;; $\mu(A)\ge\mu(B)$ ;; $\mu(A)=\mu(B)$ ;; $\mu(A)=0$
+Si $\mu$ est une mesure, $B\subset A$ mesurables et $\mu(A)\lt\infty$, alors $\mu(A\setminus B)$ vaut : ;; $\mu(A)-\mu(B)$ ;; $\mu(A)+\mu(B)$ ;; $\mu(B)-\mu(A)$ ;; $\mu(A)\,\mu(B)$
+Une mesure est à valeurs dans : ;; $[0,+\infty]$ ;; $\mathbb{R}$ ;; $[-1,1]$ ;; $\mathbb{N}$ uniquement
+# Fonction mesurable
+Soit $f:\Omega\to\mathbb{R}$ mesurable et $\varphi:\mathbb{R}\to\mathbb{R}$ continue. Alors $\varphi\circ f$ est : ;; mesurable ;; continue ;; bornée ;; constante
+Soit $f:\Omega\to\mathbb{R}$ (tribu borélienne au but). Pour montrer que $f$ est mesurable, il suffit de vérifier que $\{f>a\}\in\mathcal{A}$ pour : ;; tout réel $a$ ;; $a=0$ seulement ;; tout entier $a$ ;; aucune valeur de $a$
+L’indicatrice $\mathbf{1}_A$ est mesurable si et seulement si : ;; $A\in\mathcal{A}$ ;; $A=\Omega$ ;; $A$ est fini ;; $A$ est ouvert
+La somme de deux fonctions mesurables à valeurs réelles est : ;; mesurable ;; toujours continue ;; jamais mesurable ;; toujours constante
+Pour la tribu $\{\varnothing,\Omega\}$, les fonctions mesurables à valeurs réelles sont : ;; les fonctions constantes ;; toutes les fonctions ;; les fonctions croissantes ;; seulement la fonction nulle
+# Ensemble ouvert
+Dans $\mathbb{R}$, lequel de ces ensembles est ouvert ? ;; $]0,1[$ ;; $[0,1]$ ;; $[0,1[$ ;; $\{0\}$
+Un ensemble $U$ est ouvert si : ;; chaque point de $U$ est centre d’une boule ouverte incluse dans $U$ ;; $U$ contient ses bornes ;; $U$ est fini ;; $U$ est borné
+Une réunion quelconque d’ouverts est : ;; ouverte ;; fermée ;; finie ;; vide
+Une intersection de deux ouverts est : ;; ouverte ;; nécessairement fermée ;; vide ;; un singleton
+Le complémentaire d’un ouvert est : ;; un fermé ;; un ouvert ;; un singleton ;; toujours vide
+# Tribu borélienne
+La tribu borélienne de $\mathbb{R}$ est la plus petite tribu contenant : ;; tous les ouverts ;; tous les singletons ;; toutes les parties finies ;; toutes les parties dénombrables
+Un fermé de $\mathbb{R}$ est-il borélien ? ;; Oui, car c’est le complémentaire d’un ouvert ;; Non, jamais ;; Seulement s’il est borné ;; Seulement s’il est fini
+Laquelle de ces familles engendre la tribu borélienne de $\mathbb{R}$ ? ;; Les intervalles $]-\infty,a]$ avec $a\in\mathbb{R}$ ;; Les singletons ;; Les parties finies ;; Les parties dénombrables
+$\mathbb{Q}$ est-il un borélien de $\mathbb{R}$ ? ;; Oui, c’est une réunion dénombrable de singletons ;; Non, il n’est ni ouvert ni fermé ;; Non, il est dense ;; Seulement dans $[0,1]$
+Les boréliens de $\mathbb{R}$ sont-ils toutes les parties de $\mathbb{R}$ ? ;; Non ;; Oui ;; Oui, sauf $\mathbb{Q}$ ;; Seulement les parties bornées
+# Fonction borélienne
+Une fonction borélienne $f:\mathbb{R}\to\mathbb{R}$ vérifie : ;; $f^{-1}(B)$ est borélien pour tout borélien $B$ ;; $f$ est dérivable ;; $f$ est bornée ;; $f$ est croissante
+Toute fonction continue de $\mathbb{R}$ dans $\mathbb{R}$ est : ;; borélienne ;; non mesurable ;; constante ;; une indicatrice
+La composée de deux fonctions boréliennes est : ;; borélienne ;; continue ;; non nécessairement mesurable ;; constante
+Une fonction monotone de $\mathbb{R}$ dans $\mathbb{R}$ est : ;; borélienne ;; continue ;; dérivable ;; bornée
+La fonction $\mathbf{1}_{\mathbb{Q}}$ est : ;; borélienne ;; continue en tout point ;; non mesurable ;; croissante
+# Fonctions étagées
+Une fonction étagée est : ;; une combinaison linéaire finie d’indicatrices d’ensembles mesurables ;; une fonction continue ;; une fonction prenant une infinité de valeurs ;; une fonction croissante
+Combien de valeurs prend une fonction étagée ? ;; Un nombre fini ;; Une infinité dénombrable ;; Une infinité non dénombrable ;; Exactement deux
+Soit $f=3\,\mathbf{1}_A+5\,\mathbf{1}_B$ avec $A,B$ mesurables disjoints. Toutes les valeurs de $f$ sont dans : ;; $\{0,3,5\}$ ;; $\{3,5,8\}$ ;; $\{0,8\}$ ;; $\{3,5\}$
+L’intégrale de $\sum_i a_i\,\mathbf{1}_{A_i}$ (avec $a_i\ge 0$) vaut : ;; $\sum_i a_i\,\mu(A_i)$ ;; $\sum_i a_i$ ;; $\max_i a_i$ ;; $\prod_i a_i\,\mu(A_i)$
+Toute fonction mesurable positive est la limite : ;; croissante de fonctions étagées positives ;; décroissante de polynômes ;; de fonctions continues bornées uniquement ;; de suites constantes
+# Mesure de Lebesgue
+Pour $a\le b$, la mesure de Lebesgue $\lambda([a,b])$ vaut : ;; $b-a$ ;; $a+b$ ;; $1$ ;; $+\infty$
+La mesure de Lebesgue d’un singleton $\{x\}$ vaut : ;; $0$ ;; $1$ ;; $x$ ;; $+\infty$
+La mesure de Lebesgue de $\mathbb{Q}$ vaut : ;; $0$ ;; $1$ ;; $+\infty$ ;; $\pi$
+La mesure de Lebesgue est invariante par : ;; translation ;; dilatation uniquement ;; aucune transformation ;; passage au complémentaire
+La mesure de Lebesgue de $\mathbb{R}$ vaut : ;; $+\infty$ ;; $0$ ;; $1$ ;; elle n’est pas définie
+# Intégrale de Lebesgue
+Pour $f\ge 0$ mesurable, $\int f\,d\mu$ est définie comme : ;; le supremum des intégrales des fonctions étagées $0\le s\le f$ ;; la limite des sommes de Riemann ;; la valeur de $f$ en $0$ ;; la dérivée de $f$
+Pour $f,g\ge 0$ mesurables et $a\ge 0$, laquelle de ces égalités est vraie ? ;; $\int(f+ag)\,d\mu=\int f\,d\mu+a\int g\,d\mu$ ;; $\int fg\,d\mu=\int f\,d\mu\int g\,d\mu$ ;; $\int\max(f,g)\,d\mu=\int f\,d\mu+\int g\,d\mu$ ;; $\int f^2\,d\mu=\left(\int f\,d\mu\right)^2$
+Si $f=g$ presque partout, alors : ;; $\int f=\int g$ ;; $\int f=0$ ;; $f$ et $g$ ont le même supremum ;; $f=g$ partout
+Que vaut $\int_{[0,2]} x\,d\lambda(x)$ ? ;; $2$ ;; $1$ ;; $4$ ;; $+\infty$
+Si $f\ge 0$ est mesurable et $\int f\,d\mu=0$, alors : ;; $f=0$ presque partout ;; $f=0$ partout ;; $f$ est constante non nulle ;; $\mu(\Omega)=0$
+# Espace L¹
+On dit que $f\in L^1(\mu)$ si : ;; $f$ est mesurable et $\int|f|\,d\mu\lt\infty$ ;; $f$ est continue ;; $f$ est bornée ;; $\int f^2\,d\mu\lt\infty$
+La norme de $L^1$ est : ;; $\|f\|_1=\int|f|\,d\mu$ ;; $\|f\|_1=\sup|f|$ ;; $\|f\|_1=\int f^2\,d\mu$ ;; $\|f\|_1=f(0)$
+Dans $L^1$, deux fonctions sont identifiées lorsqu’elles sont : ;; égales presque partout ;; égales en un point ;; de même intégrale ;; de même signe
+Pour $f,g\in L^1(\mu)$, l’inégalité triangulaire s’écrit : ;; $\|f+g\|_1\le\|f\|_1+\|g\|_1$ ;; $\|f+g\|_1\ge\|f\|_1+\|g\|_1$ ;; $\|f+g\|_1=\|f\|_1\,\|g\|_1$ ;; $\|fg\|_1\le\|f\|_1+\|g\|_1$
+Si $f\in L^1(\mu)$ et $g$ est mesurable avec $|g|\le|f|$ presque partout, alors : ;; $g\in L^1(\mu)$ ;; $g$ est bornée ;; $g$ est continue ;; $g=0$ presque partout
+# Espace L²
+Le produit scalaire de $L^2$ (cas réel) est : ;; $\langle f,g\rangle=\int fg\,d\mu$ ;; $\langle f,g\rangle=\int (f+g)\,d\mu$ ;; $\langle f,g\rangle=\sup|fg|$ ;; $\langle f,g\rangle=f(0)g(0)$
+L’inégalité de Cauchy–Schwarz s’écrit : ;; $|\langle f,g\rangle|\le\|f\|_2\|g\|_2$ ;; $\|f+g\|_2\ge\|f\|_2+\|g\|_2$ ;; $\|fg\|_2\le\|f\|_2+\|g\|_2$ ;; $\langle f,g\rangle=\|f\|_2\|g\|_2$
+L’espace $L^2(\mu)$ est : ;; un espace de Hilbert ;; un espace normé non complet ;; de dimension $2$ ;; un ensemble fini
+La norme de $L^2$ est : ;; $\left(\int|f|^2\,d\mu\right)^{1/2}$ ;; $\int|f|\,d\mu$ ;; $\sup|f|$ ;; $\int f^2\,d\mu$ (sans racine)
+Sur $[0,1]$ muni de la mesure de Lebesgue, la fonction $x\mapsto x^{-1/2}$ est : ;; dans $L^1$ mais pas dans $L^2$ ;; dans $L^2$ mais pas dans $L^1$ ;; dans $L^1$ et dans $L^2$ ;; dans aucun des deux
+# Espace L∞
+La norme $\|f\|_\infty$ est : ;; le supremum essentiel de $|f|$ ;; $\int|f|\,d\mu$ ;; le supremum de $|f|$ sans ignorer les ensembles négligeables ;; la valeur moyenne de $f$
+Une fonction de $L^\infty$ est bornée : ;; en dehors d’un ensemble de mesure nulle ;; partout ;; uniquement sur $[0,1]$ ;; jamais
+Pour $f(x)=x$ sur $[0,1]$ muni de la mesure de Lebesgue, que vaut $\|f\|_\infty$ ? ;; $1$ ;; $0$ ;; $\frac12$ ;; $+\infty$
+Laquelle de ces fonctions appartient à $L^\infty(\mathbb{R})$ ? ;; $\sin x$ ;; $x$ ;; $e^x$ ;; $x^2$
+Hölder pour $p=1$ et $q=\infty$ donne : ;; $\int|fg|\le\|f\|_1\|g\|_\infty$ ;; $\|fg\|_\infty\le\|f\|_1\|g\|_1$ ;; $\int|fg|\ge\|f\|_1\|g\|_\infty$ ;; $\|f\|_1\le\|f\|_\infty$ toujours
+# Mesure produit
+Soient $(\Omega_1,\mathcal{A}_1,\mu)$ et $(\Omega_2,\mathcal{A}_2,\nu)$ deux espaces mesurés $\sigma$-finis. Pour $A\in\mathcal{A}_1$ et $B\in\mathcal{A}_2$, la mesure produit vérifie : ;; $(\mu\otimes\nu)(A\times B)=\mu(A)\,\nu(B)$ ;; $(\mu\otimes\nu)(A\times B)=\mu(A)+\nu(B)$ ;; $(\mu\otimes\nu)(A\times B)=\max(\mu(A),\nu(B))$ ;; $(\mu\otimes\nu)(A\times B)=\mu(A\cup B)$
+La tribu produit $\mathcal{A}_1\otimes\mathcal{A}_2$ est : ;; la plus petite tribu contenant tous les rectangles $A\times B$ ;; l’ensemble des rectangles $A\times B$ ;; l’intersection de $\mathcal{A}_1$ et $\mathcal{A}_2$ ;; la tribu des parties de $\Omega_1$
+Avec $\lambda$ la mesure de Lebesgue sur $\mathbb{R}$, que vaut $(\lambda\otimes\lambda)([0,2]\times[0,3])$ ? ;; $6$ ;; $5$ ;; $2$ ;; $+\infty$
+Pour un réel $a$, que vaut $(\lambda\otimes\lambda)(\{a\}\times[0,1])$ ? ;; $0$ ;; $1$ ;; $a$ ;; $+\infty$
+Si $\mu$ et $\nu$ sont des mesures de probabilité, alors $\mu\otimes\nu$ est : ;; une mesure de probabilité ;; de masse totale $2$ ;; de masse totale infinie ;; la mesure nulle
+# Convergence dominée
+Soit $(f_n)$ une suite de fonctions mesurables telle que $f_n\to f$ presque partout et $|f_n|\le g$ presque partout, avec $g\in L^1(\mu)$. Alors : ;; $\int f_n\,d\mu\to\int f\,d\mu$ ;; $\int f_n\,d\mu\to 0$ ;; $\int f_n\,d\mu$ diverge ;; $f$ n’est pas intégrable
+Quelle hypothèse est essentielle dans le théorème de convergence dominée ? ;; l’existence d’une fonction intégrable $g$ avec $|f_n|\le g$ ;; la croissance de la suite $(f_n)$ ;; la continuité des $f_n$ ;; la finitude de $\mu$
+Sur $\mathbb{R}$, soit $f_n=\mathbf{1}_{[n,n+1]}$. On a $f_n\to 0$ simplement et $\int f_n\,d\lambda=1$. Pourquoi cela ne contredit-il pas le théorème ? ;; Aucune fonction intégrable $g$ ne domine tous les $f_n$ ;; Les $f_n$ ne sont pas mesurables ;; $\lambda$ n’est pas $\sigma$-finie ;; La suite $(f_n)$ ne converge pas simplement
+Que vaut $\lim_{n\to\infty}\int_0^1 x^n\,dx$ ? ;; $0$ ;; $1$ ;; $\frac12$ ;; $+\infty$
+Parmi ces suites sur $[0,1]$, laquelle est dominée par la fonction constante $g=1$ ? ;; $f_n(x)=x^n$ ;; $f_n(x)=n\,x^n$ ;; $f_n(x)=n\,\mathbf{1}_{[0,1/n]}(x)$ ;; $f_n(x)=n^2x$
+# Fubini–Tonelli
+Le théorème de Tonelli s’applique à une fonction mesurable $f$ : ;; positive ;; bornée uniquement ;; continue uniquement ;; à valeurs entières
+Le théorème de Fubini demande que $f$ soit : ;; intégrable pour la mesure produit ;; positive uniquement ;; continue ;; bornée
+Sous les hypothèses de Fubini, l’intégrale double $\int\!\!\int f(x,y)\,d\mu(x)\,d\nu(y)$ : ;; ne dépend pas de l’ordre d’intégration ;; vaut toujours $0$ ;; dépend de l’ordre d’intégration ;; est toujours infinie
+Pour $f(x,y)=xy$ sur $[0,1]^2$ (mesure de Lebesgue), que vaut $\int\!\!\int f$ ? ;; $\frac14$ ;; $\frac12$ ;; $1$ ;; $\frac13$
+Pourquoi vérifie-t-on l’intégrabilité avant d’appliquer Fubini ? ;; Sans elle, les deux intégrales itérées peuvent exister et différer ;; Sans elle, la fonction n’est plus mesurable ;; Sans elle, l’intégrale vaut forcément $+\infty$ ;; Parce que Fubini n’a de sens que sur $[0,1]$
+# Ensemble de Vitali
+Que montre la construction de Vitali ? ;; Il existe une partie de $\mathbb{R}$ non mesurable au sens de Lebesgue ;; Toute partie de $\mathbb{R}$ est mesurable ;; $\mathbb{Q}$ n’est pas mesurable ;; $\lambda([0,1])\neq 1$
+Quel axiome utilise-t-on dans la construction de Vitali ? ;; L’axiome du choix ;; L’axiome de l’infini uniquement ;; Le principe de récurrence uniquement ;; Aucun axiome supplémentaire
+On choisit un représentant dans chaque classe de $[0,1]$ pour la relation $x\sim y\iff x-y\in\mathbb{Q}$. On obtient : ;; l’ensemble de Vitali $V$ ;; l’ensemble de Cantor ;; l’ensemble $\mathbb{Q}$ ;; un intervalle
+Les translatés $V+q$ avec $q\in\mathbb{Q}\cap[-1,1]$ sont : ;; deux à deux disjoints ;; tous égaux ;; tous inclus dans $V$ ;; tous égaux à $\mathbb{Q}$
+Si $V$ était mesurable, on montrerait que $\lambda(V)$ ne peut être : ;; ni nulle, ni strictement positive ;; ni finie ;; ni invariante par translation ;; ni positive
+# Carathéodory
+Le théorème de Carathéodory permet de construire une mesure à partir : ;; d’une prémesure $\sigma$-additive sur une algèbre ;; d’une fonction continue ;; d’une suite de fonctions ;; d’un ensemble ouvert
+La mesure obtenue est définie sur : ;; la tribu engendrée par l’algèbre ;; seulement l’algèbre de départ ;; toutes les parties de $\Omega$ ;; seulement les ouverts
+L’extension est unique lorsque la prémesure est : ;; $\sigma$-finie ;; strictement positive ;; invariante par translation ;; définie sur un ensemble fini
+Quelle construction intermédiaire utilise-t-on pour étendre une prémesure ? ;; Une mesure extérieure $\mu^*(A)=\inf\sum_i\mu(A_i)$ sur les recouvrements dénombrables ;; Une dérivée ;; Une limite de suites de fonctions ;; Un passage au quotient par $\mathbb{Q}$
+Dans la construction de la mesure de Lebesgue, la prémesure de départ est : ;; la longueur des intervalles (et de leurs réunions finies) ;; la mesure de comptage ;; la masse de Dirac en $0$ ;; l’intégrale de Riemann d’une fonction continue
+# Radon–Nikodym
+Dire que $\nu\ll\mu$ (absolue continuité) signifie : ;; $\mu(A)=0\Rightarrow\nu(A)=0$ ;; $\nu(A)=0\Rightarrow\mu(A)=0$ ;; $\nu=\mu$ ;; $\nu(A)\le\mu(A)$ pour tout $A$
+Pour $\mu,\nu$ $\sigma$-finies avec $\nu\ll\mu$, le théorème affirme qu’il existe $f\ge 0$ mesurable telle que : ;; $\nu(A)=\int_A f\,d\mu$ pour tout $A$ ;; $\nu(A)=\mu(A)+f$ ;; $\nu(A)=f(\mu(A))$ ;; $\mu(A)=\int_A f\,d\nu$ pour tout $A$
+La fonction $f$ est appelée : ;; la densité (ou dérivée de Radon–Nikodym) $\frac{d\nu}{d\mu}$ ;; la fonction de répartition de $\mu$ ;; la mesure image de $\nu$ ;; la tribu engendrée par $\nu$
+Soit $\nu(A)=\int_A 2x\,d\lambda(x)$ sur $[0,1]$. Que vaut $\dfrac{d\nu}{d\lambda}$ ? ;; $2x$ ;; $x^2$ ;; $2$ ;; $\frac{1}{2x}$
+Laquelle de ces mesures sur $\mathbb{R}$ n’est pas absolument continue par rapport à $\lambda$ ? ;; La mesure de Dirac $\delta_0$ ;; La mesure $A\mapsto\int_A e^{-x^2}\,dx$ ;; La mesure $2\lambda$ ;; La mesure nulle
+# Mesure de comptage
+Pour $A\subset\Omega$, la mesure de comptage $\mu(A)$ vaut : ;; le nombre d’éléments de $A$ (et $+\infty$ si $A$ est infini) ;; $1$ si $A$ est non vide, $0$ sinon ;; la longueur de $A$ ;; la somme des éléments de $A$
+Que vaut la mesure de comptage de $\mathbb{N}$ ? ;; $+\infty$ ;; $0$ ;; $1$ ;; elle n’est pas définie
+Soit $\mu$ la mesure de comptage sur $\mathbb{N}$ et $f:\mathbb{N}\to[0,+\infty[$. Alors $\int f\,d\mu$ vaut : ;; $\sum_{n\in\mathbb{N}}f(n)$ ;; $\sup_n f(n)$ ;; $f(0)$ ;; $\int_0^{+\infty}f(x)\,dx$
+Sur $\mathbb{N}$, la mesure de comptage est : ;; $\sigma$-finie mais pas finie ;; finie ;; non $\sigma$-finie ;; nulle
+La mesure de comptage sur $\mathbb{R}$ est-elle $\sigma$-finie ? ;; Non, car $\mathbb{R}$ n’est pas dénombrable ;; Oui, car $\mathbb{R}=\bigcup_n[-n,n]$ ;; Oui, car elle est invariante par translation ;; Oui, car elle est finie
+# Mesure σ-finie
+Dire que $\mu$ est $\sigma$-finie signifie : ;; $\Omega$ est une réunion dénombrable d’ensembles mesurables de mesure finie ;; $\mu(\Omega)\lt\infty$ ;; $\mu$ ne prend que la valeur $0$ ;; $\Omega$ est dénombrable
+Laquelle de ces mesures est $\sigma$-finie ? ;; la mesure de Lebesgue sur $\mathbb{R}$ ;; la mesure valant $+\infty$ sur toute partie non vide de $\mathbb{R}$ ;; la mesure valant $+\infty$ sur toute partie non vide de $[0,1]$ ;; la mesure valant $+\infty$ sur toute partie de mesure de Lebesgue strictement positive
+Pour la mesure de Lebesgue sur $\mathbb{R}$, quelle suite d’ensembles de mesure finie recouvre $\mathbb{R}$ ? ;; $A_n=[-n,n]$ ;; $A_n=\mathbb{Q}\cap[-n,n]$ ;; $A_n=\{n\}$ ;; $A_n=[0,1/n]$
+Toute mesure finie est : ;; $\sigma$-finie ;; nulle ;; invariante par translation ;; une mesure de probabilité
+Pourquoi l’hypothèse de $\sigma$-finitude figure-t-elle dans Fubini–Tonelli et Radon–Nikodym ? ;; Sans elle, les résultats peuvent être faux (contre-exemples avec la mesure de comptage) ;; Elle rend toutes les fonctions continues ;; Elle impose l’invariance par translation ;; Elle garantit que la mesure vaut $1$
+# Équation différentielle
+Laquelle de ces équations est une équation différentielle d’inconnue $y$ ? ;; $y'=2y$ ;; $y^2-2y+1=0$ ;; $2y=x+1$ ;; $y=\sin 3$
+Quelle fonction est solution de $y'=y$ sur $\mathbb{R}$ ? ;; $y(x)=e^x$ ;; $y(x)=x$ ;; $y(x)=\ln x$ ;; $y(x)=x^2$
+L’ordre d’une équation différentielle est : ;; l’ordre de la dérivée la plus élevée qui apparaît ;; le nombre de solutions ;; le degré de $y$ ;; le nombre de termes de l’équation
+Quel est l’ordre de $y''+3y'-y=0$ ? ;; $2$ ;; $1$ ;; $3$ ;; $0$
+Quelles sont les solutions de $y'=0$ sur un intervalle ? ;; les fonctions constantes ;; seulement la fonction nulle ;; les fonctions affines ;; il n’y en a aucune
+# Dérivée partielle
+Pour $f(x,y)=x^2y$, que vaut $\dfrac{\partial f}{\partial x}$ ? ;; $2xy$ ;; $x^2$ ;; $2x$ ;; $x^2+y$
+Pour $f(x,y)=\sin(xy)$, que vaut $\dfrac{\partial f}{\partial y}$ ? ;; $x\cos(xy)$ ;; $y\cos(xy)$ ;; $\cos(xy)$ ;; $-x\sin(xy)$
+Pour calculer $\dfrac{\partial f}{\partial x}$, on traite $y$ comme : ;; une constante ;; une fonction de $x$ ;; une variable nulle ;; une dérivée
+Pour $f(x,y)=x^3+y^3$, que vaut $\dfrac{\partial^2 f}{\partial x\,\partial y}$ ? ;; $0$ ;; $3x^2$ ;; $6xy$ ;; $3y^2$
+Géométriquement, $\dfrac{\partial f}{\partial x}(a,b)$ est : ;; la pente de la courbe obtenue en coupant le graphe par le plan $y=b$ ;; l’aire sous le graphe ;; la valeur de $f$ en $(a,b)$ ;; la pente du graphe dans toutes les directions
+# Problème de Cauchy
+Un problème de Cauchy associe à une équation différentielle : ;; une condition initiale ;; une condition de bord uniquement ;; un changement de variable ;; une famille de solutions
+Quelle est la solution de $y'=y$ avec $y(0)=3$ ? ;; $y(x)=3e^x$ ;; $y(x)=e^{3x}$ ;; $y(x)=e^x+3$ ;; $y(x)=3x$
+Pour $y'=2x$ avec $y(0)=1$, la solution est : ;; $y(x)=x^2+1$ ;; $y(x)=x^2$ ;; $y(x)=2x+1$ ;; $y(x)=x^2-1$
+Pourquoi impose-t-on une condition initiale ? ;; pour sélectionner une solution parmi toutes celles de l’équation ;; pour rendre l’équation linéaire ;; pour supprimer la dérivée ;; pour que la solution soit définie sur $\mathbb{R}$
+Combien de conditions initiales faut-il en général pour une équation d’ordre $2$ ? ;; deux ;; une ;; trois ;; aucune
+# EDP
+Qu’est-ce qui distingue une EDP d’une équation différentielle ordinaire ? ;; l’inconnue dépend de plusieurs variables ;; elle est toujours linéaire ;; elle n’a pas de solution ;; elle ne contient pas de dérivées
+Laquelle de ces équations est une EDP d’inconnue $u(x,t)$ ? ;; $\dfrac{\partial u}{\partial t}=\dfrac{\partial^2 u}{\partial x^2}$ ;; $u''+u=0$ ;; $u(x,t)=x+t$ ;; $u'=3u$
+Quel est l’ordre de $\dfrac{\partial u}{\partial t}=\dfrac{\partial^2 u}{\partial x^2}$ ? ;; $2$ ;; $1$ ;; $3$ ;; $0$
+L’équation $u_t+u\,u_x=0$ est : ;; non linéaire ;; linéaire ;; d’ordre $2$ ;; sans inconnue
+Une EDP est dite linéaire si : ;; l’inconnue et ses dérivées n’apparaissent qu’à la puissance $1$, sans produits entre elles ;; elle ne contient qu’une seule dérivée ;; ses solutions sont des polynômes ;; elle ne dépend que de $t$
+# ED linéaire d’ordre 1
+La solution générale de $y'+y=0$ est : ;; $y(x)=Ce^{-x}$ ;; $y(x)=Ce^{x}$ ;; $y(x)=C-x$ ;; $y(x)=C\sin x$
+Pour $y'+a(x)y=b(x)$, la solution générale s’écrit : ;; solution de l’équation homogène + une solution particulière ;; produit de deux solutions homogènes ;; une solution particulière seule ;; somme de deux solutions particulières quelconques
+Quelles sont les solutions de $y'=2xy$ ? ;; $y(x)=Ce^{x^2}$ ;; $y(x)=Ce^{2x}$ ;; $y(x)=Cx^2$ ;; $y(x)=C+x^2$
+Quelle est la solution de $y'+y=1$ avec $y(0)=0$ ? ;; $y(x)=1-e^{-x}$ ;; $y(x)=1+e^{-x}$ ;; $y(x)=e^{-x}$ ;; $y(x)=1-e^{x}$
+Pour résoudre $y'+a(x)y=b(x)$, un facteur intégrant est : ;; $e^{A(x)}$ avec $A$ une primitive de $a$ ;; $e^{-a(x)}$ ;; $a(x)$ ;; $\int b(x)\,dx$
+# Gradient et Laplacien
+Pour $u(x,y)=x^2+y^2$, que vaut $\nabla u$ ? ;; $(2x,2y)$ ;; $(x,y)$ ;; $2x+2y$ ;; $(2,2)$
+Pour $u(x,y)=x^2+y^2$, que vaut $\Delta u$ ? ;; $4$ ;; $2$ ;; $0$ ;; $2x+2y$
+Le gradient de $u$ en un point pointe vers : ;; la direction de plus forte croissance de $u$ ;; la direction de plus forte décroissance ;; la direction où $u$ est constante ;; l’origine
+Le laplacien $\Delta u$ est : ;; la somme des dérivées partielles secondes $\partial^2_{x_i}u$ ;; le produit des dérivées partielles ;; la norme du gradient ;; la dérivée de $u$ par rapport au temps
+Pour $u(x,y)=x^3$, que vaut $\Delta u$ ? ;; $6x$ ;; $3x^2$ ;; $6$ ;; $0$
+# Conditions aux limites
+Une condition de Dirichlet impose : ;; la valeur de $u$ au bord du domaine ;; la valeur de la dérivée normale au bord ;; la valeur de $u$ à l’instant initial ;; la valeur du laplacien
+Une condition de Neumann impose : ;; la valeur de la dérivée normale $\partial_n u$ au bord ;; la valeur de $u$ au bord ;; la valeur de $u$ à l’intérieur ;; la valeur de $u$ à l’instant initial
+Pour la chaleur dans une barre, $\partial_x u=0$ aux deux extrémités signifie : ;; pas d’échange de chaleur avec l’extérieur (extrémités isolées) ;; extrémités maintenues à $0$ ;; extrémités à température infinie ;; barre à température constante
+Quelle condition au bord pour une corde de longueur $L$ fixée à ses deux extrémités ? ;; $u(0,t)=u(L,t)=0$ ;; $u_x(0,t)=u_x(L,t)=0$ ;; $u(x,0)=0$ ;; $u_t(x,0)=0$
+Une condition de Dirichlet homogène sur $\partial\Omega$ s’écrit : ;; $u=0$ sur $\partial\Omega$ ;; $\partial_n u=0$ sur $\partial\Omega$ ;; $u=0$ dans $\Omega$ ;; $\Delta u=0$ dans $\Omega$
+# Équation de transport
+Les solutions de $u_t+c\,u_x=0$ ($c\neq 0$ constante) sont de la forme : ;; $u(x,t)=g(x-ct)$ ;; $u(x,t)=g(x+ct)$ ;; $u(x,t)=g(x)\,h(t)$ avec $g,h$ quelconques ;; $u(x,t)=g(ct)$
+La solution $g(x-ct)$ décrit : ;; un profil qui se déplace à vitesse $c$ sans se déformer ;; un profil qui s’étale ;; un profil qui oscille sur place ;; un profil qui s’éteint
+Les courbes caractéristiques de $u_t+c\,u_x=0$ sont : ;; les droites $x-ct=\text{constante}$ ;; les droites $x=\text{constante}$ ;; les paraboles $x=ct^2$ ;; les cercles $x^2+t^2=\text{constante}$
+Avec $u(x,0)=\sin x$ et $c=2$, que vaut $u(x,t)$ ? ;; $\sin(x-2t)$ ;; $\sin(x+2t)$ ;; $2\sin x$ ;; $e^{-2t}\sin x$
+Le long d’une courbe caractéristique, $u$ est : ;; constante ;; croissante ;; nulle ;; périodique
+# Équation de Laplace
+Une fonction harmonique $u$ vérifie : ;; $\Delta u=0$ ;; $\nabla u=0$ ;; $u_t=\Delta u$ ;; $u_{tt}=\Delta u$
+Laquelle de ces fonctions est harmonique sur $\mathbb{R}^2$ ? ;; $u(x,y)=x^2-y^2$ ;; $u(x,y)=x^2+y^2$ ;; $u(x,y)=xy^2$ ;; $u(x,y)=e^{x}\cos(2y)$
+Les fonctions harmoniques vérifient la propriété de la moyenne : ;; $u(x_0)$ est la moyenne de $u$ sur toute sphère centrée en $x_0$ (dans le domaine) ;; $u$ est toujours positive ;; $u$ est toujours croissante ;; $u$ est périodique
+Les fonctions harmoniques sont : ;; infiniment dérivables (même analytiques) ;; seulement continues ;; dérivables une seule fois ;; nulles presque partout
+En physique, l’équation de Laplace décrit par exemple : ;; la température d’équilibre (régime stationnaire) ;; une onde qui se propage ;; une température qui évolue dans le temps ;; la chute d’un objet
+# Équation de la chaleur
+L’équation de la chaleur sur $\mathbb{R}$ s’écrit : ;; $u_t=u_{xx}$ ;; $u_{tt}=u_{xx}$ ;; $u_t+u_x=0$ ;; $u_{xx}=0$
+Au cours du temps, la solution de la chaleur : ;; se lisse (les variations s’atténuent) ;; se propage sans se déformer ;; oscille indéfiniment ;; devient discontinue
+Une barre dont les deux extrémités sont maintenues à $0$ finit par : ;; tendre vers la température $0$ ;; osciller ;; exploser ;; garder sa température initiale
+Pour une donnée initiale $u_0\ge 0$ non nulle, la solution de la chaleur sur $\mathbb{R}$ est : ;; strictement positive pour tout $t>0$ ;; négative pour $t$ grand ;; nulle pour $t>0$ ;; discontinue pour $t>0$
+La chaleur est une EDP : ;; parabolique ;; hyperbolique ;; elliptique ;; de transport
+# Équation des ondes
+L’équation des ondes en dimension $1$ s’écrit : ;; $u_{tt}=c^2u_{xx}$ ;; $u_t=c^2u_{xx}$ ;; $u_t+cu_x=0$ ;; $u_{xx}+u_{yy}=0$
+La formule de d’Alembert donne, pour $u_{tt}=c^2u_{xx}$, des solutions de la forme : ;; $f(x-ct)+g(x+ct)$ ;; $f(x)\,g(t)$ ;; $f(x-ct)\,g(x+ct)$ ;; $f(x+t^2)$
+Quelle est la vitesse de propagation pour $u_{tt}=9u_{xx}$ ? ;; $3$ ;; $9$ ;; $\frac13$ ;; $81$
+Une corde de longueur $L$ fixée aux deux bouts oscille avec des modes propres de la forme : ;; $\sin\left(\frac{n\pi x}{L}\right)$ ;; $e^{-nt}$ ;; $x^n$ ;; $\ln(nx)$
+Contrairement à la chaleur, l’équation des ondes : ;; propage l’information à vitesse finie sans lisser les irrégularités ;; lisse instantanément les données ;; n’a jamais de solution ;; ne dépend pas du temps
+# Cauchy–Lipschitz
+Pour $y'=f(t,y)$ avec $f$ localement lipschitzienne en $y$, Cauchy–Lipschitz donne, pour tout problème de Cauchy : ;; existence et unicité d’une solution maximale ;; existence seulement ;; unicité seulement ;; une solution définie sur $\mathbb{R}$ entier
+Quelle hypothèse sur $f$ est cruciale pour l’unicité ? ;; $f$ localement lipschitzienne en $y$ ;; $f$ bornée ;; $f$ polynomiale ;; $f$ strictement positive
+Le problème $y'=\sqrt{|y|}$, $y(0)=0$ admet : ;; plusieurs solutions (par exemple $y=0$ et $y=t^2/4$ pour $t\ge 0$) ;; une unique solution ;; aucune solution ;; seulement $y=t^2/4$
+Que se passe-t-il pour $y'=y^2$ avec $y(0)=1$ ? ;; la solution $y(t)=\frac{1}{1-t}$ explose en temps fini ;; la solution est définie sur $\mathbb{R}$ ;; la solution est constante ;; il n’y a pas de solution
+Deux solutions maximales distinctes de $y'=f(t,y)$ (avec $f$ localement lipschitzienne en $y$) : ;; ne peuvent jamais se croiser ;; se croisent toujours ;; se croisent exactement une fois ;; sont toujours égales
+# Lemme de Grönwall
+Si $u$ est dérivable avec $u'\le a\,u$ ($a$ constante), alors : ;; $u(t)\le u(0)\,e^{at}$ ;; $u(t)\le u(0)+at$ ;; $u(t)\le u(0)\,e^{-at}$ ;; $u(t)\ge u(0)\,e^{at}$
+Si $u\ge 0$, $u(0)=0$ et $u'\le a\,u$, alors : ;; $u\equiv 0$ ;; $u$ croît exponentiellement ;; $u(t)=e^{at}$ ;; $u$ n’est pas définie
+Grönwall permet de montrer l’unicité d’un problème de Cauchy en : ;; majorant la différence de deux solutions ;; calculant explicitement la solution ;; dérivant deux fois ;; passant à la limite sur les conditions initiales
+Si $u(t)\le\alpha+\beta\int_0^t u(s)\,ds$ pour $t\in[0,T]$ avec $\beta\ge 0$, alors : ;; $u(t)\le\alpha\,e^{\beta t}$ ;; $u(t)\le\alpha+\beta t$ ;; $u(t)\le\alpha\,e^{-\beta t}$ ;; $u(t)\le\alpha\beta t$
+Si $f$ est $K$-lipschitzienne en $y$, deux solutions de $y'=f(t,y)$ s’écartent au plus : ;; exponentiellement : $|y_1-y_2|(t)\le|y_1-y_2|(0)\,e^{Kt}$ ;; linéairement ;; pas du tout ;; de façon périodique
+# Principe du maximum
+Pour $u$ harmonique sur un ouvert borné $\Omega$ et continue sur $\overline{\Omega}$, le maximum de $u$ est atteint : ;; sur le bord $\partial\Omega$ ;; forcément à l’intérieur ;; au centre de $\Omega$ ;; nulle part
+Si une fonction harmonique atteint son maximum en un point intérieur d’un ouvert connexe, alors : ;; $u$ est constante ;; $u$ est nulle ;; $u$ est croissante ;; $u$ est linéaire
+Si $\Delta u=0$ dans $\Omega$ borné et $u=0$ sur $\partial\Omega$, alors : ;; $u\equiv 0$ ;; $u$ peut être non nulle ;; $u$ est constante non nulle ;; $u$ n’existe pas
+Le problème de Dirichlet $\Delta u=0$ dans $\Omega$, $u=g$ sur $\partial\Omega$, a au plus : ;; une solution ;; deux solutions ;; une infinité de solutions ;; zéro solution
+Pour la chaleur, le maximum de $u$ sur $[0,T]\times\overline\Omega$ est atteint : ;; au temps initial ou sur le bord latéral ;; au temps final à l’intérieur ;; au centre à tout instant ;; jamais
+# Séries de Fourier
+La série de Fourier d’une fonction $2\pi$-périodique la décompose en : ;; somme de sinus et de cosinus ;; somme de polynômes ;; produit d’exponentielles réelles ;; somme de constantes
+Les fonctions $e^{inx}$, $n\in\mathbb{Z}$, forment dans $L^2(0,2\pi)$ : ;; une famille orthogonale (base hilbertienne) ;; une famille non orthogonale ;; une famille finie ;; une famille de fonctions constantes
+L’égalité de Parseval relie : ;; $\|f\|_{L^2}^2$ et la somme des carrés des coefficients de Fourier ;; $\|f\|_{L^1}$ et $\|f\|_{L^\infty}$ ;; $f$ et sa primitive ;; $f$ et son laplacien
+La séparation des variables cherche des solutions de la forme : ;; $u(x,t)=X(x)\,T(t)$ ;; $u(x,t)=X(x)+T(t)$ ;; $u(x,t)=X(x-t)$ ;; $u(x,t)=\int X$
+Pour $u_t=u_{xx}$ sur $[0,\pi]$ avec $u(0,t)=u(\pi,t)=0$, les solutions séparées de base sont : ;; $e^{-n^2t}\sin(nx)$ ;; $e^{nt}\sin(nx)$ ;; $\cos(nx)\cos(nt)$ ;; $e^{-nt}\cos(nx)$
+# Formulation faible
+Pour $-\Delta u=f$ dans $\Omega$ avec $u=0$ sur $\partial\Omega$, la formulation faible est : ;; $\int_\Omega\nabla u\cdot\nabla v\,dx=\int_\Omega fv\,dx$ pour toute fonction test $v$ ;; $\int_\Omega uv\,dx=f$ ;; $\nabla u=\nabla f$ ;; $\Delta v=fu$
+On passe de l’EDP à la formulation faible en : ;; multipliant par une fonction test et en intégrant par parties ;; dérivant l’équation ;; passant à la limite $t\to\infty$ ;; résolvant par séparation des variables
+Une solution faible est : ;; une solution qui n’est pas forcément deux fois dérivable au sens classique ;; une solution toujours nulle ;; une solution seulement approchée numériquement ;; une solution à valeurs entières
+Pour $v=0$ sur $\partial\Omega$, l’intégration par parties donne : ;; $-\int_\Omega\Delta u\,v\,dx=\int_\Omega\nabla u\cdot\nabla v\,dx$ ;; $\int_\Omega\Delta u\,v\,dx=\int_\Omega\nabla u\cdot\nabla v\,dx$ ;; $\int_\Omega\Delta u\,v\,dx=\int_{\partial\Omega}u\,v\,dx$ ;; $\int_\Omega\nabla u\cdot\nabla v\,dx=0$
+Pourquoi l’intégrale de Lebesgue est-elle utile pour la formulation faible ? ;; elle permet de traiter des fonctions seulement mesurables et de carré intégrable ;; elle rend toutes les fonctions continues ;; elle évite d’utiliser des fonctions test ;; elle supprime les conditions aux limites
+# Espaces de Sobolev H¹
+$H^1(\Omega)$ est l’ensemble des fonctions : ;; $u\in L^2(\Omega)$ dont les dérivées faibles $\partial_iu$ sont dans $L^2(\Omega)$ ;; continues et bornées ;; de classe $C^1$ ;; dérivables à valeurs entières
+La norme de $H^1$ est : ;; $\|u\|_{H^1}^2=\|u\|_{L^2}^2+\|\nabla u\|_{L^2}^2$ ;; $\|u\|_{H^1}=\sup|u|$ ;; $\|u\|_{H^1}=\|\nabla u\|_{L^1}$ ;; $\|u\|_{H^1}=|u(0)|$
+Muni de son produit scalaire, $H^1(\Omega)$ est : ;; un espace de Hilbert ;; un espace normé non complet ;; un espace de dimension finie ;; un espace de Banach qui n’est pas de Hilbert
+La fonction $u(x)=|x|$ sur $]-1,1[$ est dans $H^1$ car : ;; sa dérivée faible $\mathrm{sgn}(x)$ est dans $L^2$ ;; elle est de classe $C^1$ ;; sa dérivée est continue ;; sa dérivée n’existe pas
+En dimension $1$, toute fonction de $H^1(]a,b[)$ est : ;; continue ;; discontinue ;; bornée mais pas continue ;; constante
+# Lax–Milgram
+Lax–Milgram donne l’existence et l’unicité de $u\in H$ (Hilbert) tel que : ;; $a(u,v)=\ell(v)$ pour tout $v\in H$ ;; $a(u,v)=0$ pour tout $v$ ;; $u=\ell$ ;; $a(u,u)=\ell(u)^2$
+Quelles hypothèses sur la forme bilinéaire $a$ ? ;; continue et coercive ;; symétrique uniquement ;; positive uniquement ;; nulle
+La coercivité de $a$ signifie : ;; $a(v,v)\ge\alpha\|v\|^2$ pour tout $v$, avec $\alpha>0$ ;; $a(v,v)\le\alpha\|v\|^2$ ;; $a(u,v)=a(v,u)$ ;; $a(v,v)=0$ pour tout $v$
+Pour le problème de Dirichlet $-\Delta u=f$, on applique Lax–Milgram dans : ;; $H^1_0(\Omega)$ ;; $C^\infty(\Omega)$ ;; $L^1(\Omega)$ ;; $\mathbb{R}^n$
+Si $a$ est symétrique, la solution de Lax–Milgram est aussi : ;; l’unique minimiseur de $\frac12a(v,v)-\ell(v)$ ;; le maximiseur de $a(v,v)$ ;; toujours nulle ;; l’unique zéro de $\ell$
+# Distributions
+Une distribution est : ;; une forme linéaire continue sur l’espace des fonctions test $C_c^\infty$ ;; une fonction continue ;; une mesure de probabilité uniquement ;; un polynôme
+La masse de Dirac $\delta_0$ agit sur une fonction test $\varphi$ par : ;; $\langle\delta_0,\varphi\rangle=\varphi(0)$ ;; $\langle\delta_0,\varphi\rangle=\int\varphi$ ;; $\langle\delta_0,\varphi\rangle=\varphi'(0)$ ;; $\langle\delta_0,\varphi\rangle=0$
+La dérivée d’une distribution $T$ est définie par : ;; $\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$ ;; $\langle T',\varphi\rangle=\langle T,\varphi'\rangle$ ;; $\langle T',\varphi\rangle=\langle T,\varphi\rangle'$ ;; elle n’est pas définie
+Quelle est la dérivée de la fonction de Heaviside $H$ au sens des distributions ? ;; $\delta_0$ ;; $0$ ;; $H$ ;; $\frac{1}{x}$
+Toute fonction localement intégrable $f$ définit une distribution par : ;; $\langle f,\varphi\rangle=\int f\varphi\,dx$ ;; $\langle f,\varphi\rangle=f(0)\varphi(0)$ ;; $\langle f,\varphi\rangle=\sup|f\varphi|$ ;; $\langle f,\varphi\rangle=\varphi'$
+# Convergence monotone
+Théorème de convergence monotone : si $0\le f_n\uparrow f$ (suite croissante de fonctions mesurables), alors : ;; $\int f_n\,d\mu\to\int f\,d\mu$ ;; $\int f_n\,d\mu\to 0$ ;; $\int f_n\,d\mu$ diverge toujours ;; $\int f\,d\mu=\sup f$
+Que permet d’échanger ce théorème ? ;; une limite (ou une somme) et une intégrale ;; une dérivée et une intégrale ;; deux intégrales successives ;; une mesure et une tribu
+Pour $f_n\ge 0$ mesurables, $\int\sum_n f_n\,d\mu$ vaut : ;; $\sum_n\int f_n\,d\mu$ ;; $\max_n\int f_n\,d\mu$ ;; $\prod_n\int f_n\,d\mu$ ;; $\int f_0\,d\mu$
+Que vaut $\int_{[0,1]}\sum_{n\ge 0}x^n\,d\lambda(x)$ ? ;; $+\infty$ ;; $1$ ;; $2$ ;; $0$
+Quelle hypothèse remplace la domination dans ce théorème ? ;; la positivité et la croissance de $(f_n)$ ;; la continuité des $f_n$ ;; la finitude de $\mu$ ;; le caractère borné des $f_n$
+# Lemme de Fatou
+Le lemme de Fatou affirme que, pour des fonctions mesurables $f_n\ge 0$ : ;; $\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu$ ;; $\int\liminf f_n\,d\mu=\liminf\int f_n\,d\mu$ ;; $\int\liminf f_n\,d\mu\ge\liminf\int f_n\,d\mu$ ;; $\int\sup f_n\,d\mu=\sup\int f_n\,d\mu$
+Sur $[0,1]$, soit $f_n=n\,\mathbf{1}_{]0,1/n]}$. Que valent $\int\liminf f_n\,d\lambda$ et $\liminf\int f_n\,d\lambda$ ? ;; $0$ et $1$ ;; $1$ et $0$ ;; $0$ et $0$ ;; $1$ et $1$
+Quelle hypothèse est indispensable dans le lemme de Fatou ? ;; $f_n\ge 0$ ;; $f_n$ continues ;; $f_n$ bornées ;; $(f_n)$ croissante
+Le lemme de Fatou demande-t-il que $(f_n)$ converge ? ;; Non, il porte sur $\liminf f_n$ ;; Oui, presque partout ;; Oui, uniformément ;; Oui, et $\mu$ doit être finie
+Si $f_n\ge 0$, $f_n\to f$ presque partout et $\int f_n\,d\mu\le 1$ pour tout $n$, alors : ;; $\int f\,d\mu\le 1$ ;; $\int f\,d\mu=1$ ;; $\int f\,d\mu\ge 1$ ;; $f$ est bornée
+# Espaces de Banach
+Un espace de Banach est : ;; un espace vectoriel normé complet ;; un espace vectoriel normé de dimension finie ;; un espace muni d’un produit scalaire ;; un espace métrique quelconque
+Dire qu’un espace est complet signifie que : ;; toute suite de Cauchy converge ;; toute suite bornée converge ;; toute suite croissante converge ;; toute suite converge
+Lequel de ces espaces est un espace de Banach ? ;; $L^1(\mu)$ ;; les polynômes sur $[0,1]$ avec $\|\cdot\|_\infty$ ;; les suites réelles nulles à partir d’un certain rang, avec $\|\cdot\|_\infty$ ;; $C([0,1])$ avec la norme $\|f\|_1=\int_0^1|f|$
+Tout espace de Hilbert est : ;; un espace de Banach ;; de dimension finie ;; un espace sans norme ;; un espace non complet
+Dans un espace de Banach, une série normalement convergente ($\sum\|x_n\|\lt\infty$) : ;; converge ;; diverge ;; est nulle ;; est bornée par $1$
+# Mesure de probabilité
+Une mesure de probabilité $P$ sur $(\Omega,\mathcal{A})$ vérifie : ;; $P(\Omega)=1$ ;; $P(\Omega)=+\infty$ ;; $P(A)\in\mathbb{N}$ pour tout $A$ ;; $P(A\cup B)=P(A)\,P(B)$ pour $A,B$ disjoints
+Pour $A\in\mathcal{A}$, que vaut $P(A^c)$ ? ;; $1-P(A)$ ;; $P(A)-1$ ;; $\frac{1}{P(A)}$ ;; $-P(A)$
+Pour deux événements $A,B$ quelconques, $P(A\cup B)$ vaut : ;; $P(A)+P(B)-P(A\cap B)$ ;; $P(A)+P(B)$ ;; $P(A)\,P(B)$ ;; $\max(P(A),P(B))$
+Si $A_n\uparrow A$ (suite croissante d’événements), alors : ;; $P(A_n)\to P(A)$ ;; $P(A_n)\to 0$ ;; $P(A_n)\to 1$ ;; $P(A_n)$ diverge
+Si $P(A)=0$, on dit que $A$ est : ;; négligeable ;; certain ;; indépendant de tout ;; l’univers
+# Variable aléatoire
+Une variable aléatoire réelle $X$ sur $(\Omega,\mathcal{A},P)$ est : ;; une fonction mesurable de $\Omega$ dans $\mathbb{R}$ ;; un nombre réel tiré au hasard ;; une mesure de probabilité sur $\mathbb{R}$ ;; une suite d’événements
+Pour tout réel $a$, l’ensemble $\{X\le a\}$ est : ;; un événement (élément de $\mathcal{A}$) ;; toujours vide ;; toujours égal à $\Omega$ ;; un nombre réel
+Sur $\Omega=\{1,\dots,6\}$ (dé équilibré), on pose $X(\omega)=\omega$. Que vaut $P(X\ge 5)$ ? ;; $\frac13$ ;; $\frac16$ ;; $\frac12$ ;; $\frac23$
+Si $X$ est une variable aléatoire réelle et $g:\mathbb{R}\to\mathbb{R}$ est borélienne, alors $g(X)$ est : ;; une variable aléatoire ;; une mesure ;; un événement ;; une constante
+L’événement $\{X\in B\}$ désigne : ;; $\{\omega\in\Omega : X(\omega)\in B\}=X^{-1}(B)$ ;; $\{x\in B : X(x)=\omega\}$ ;; $B\cap\Omega$ ;; $X(B)$
+# Loi d’une VA
+La loi de $X$ est : ;; la mesure image $P_X(B)=P(X\in B)$ sur $\mathbb{R}$ ;; la valeur moyenne de $X$ ;; la fonction $\omega\mapsto X(\omega)$ ;; la tribu engendrée par $X$
+Deux variables aléatoires $X$ et $Y$ ont la même loi si : ;; $P(X\in B)=P(Y\in B)$ pour tout borélien $B$ ;; $X(\omega)=Y(\omega)$ pour tout $\omega$ ;; $X$ et $Y$ sont indépendantes ;; elles sont définies sur le même $\Omega$
+La loi $P_X$ est : ;; une mesure de probabilité sur $\mathbb{R}$ ;; une fonction de $\Omega$ dans $\mathbb{R}$ ;; une variable aléatoire ;; une mesure de masse infinie
+Si $X$ est constante égale à $c$, sa loi est : ;; la masse de Dirac $\delta_c$ ;; la mesure de Lebesgue ;; la loi uniforme sur $[0,c]$ ;; la mesure nulle
+Pour une pièce équilibrée avec $X=1$ (pile) et $X=0$ (face), la loi de $X$ est : ;; $\frac12\delta_0+\frac12\delta_1$ ;; $\delta_{1/2}$ ;; la mesure de Lebesgue sur $[0,1]$ ;; $\delta_0+\delta_1$
+# Mesure discrète
+Une mesure discrète sur $\mathbb{R}$ est de la forme : ;; $\mu=\sum_i p_i\,\delta_{x_i}$ (somme dénombrable de masses de Dirac) ;; $\mu(A)=\int_A f\,d\lambda$ avec $f$ continue ;; $\mu=\lambda$ ;; $\mu(A)=\mathrm{diam}(A)$
+Pour $\mu=\sum_i p_i\delta_{x_i}$ et $A$ mesurable, $\mu(A)$ vaut : ;; $\sum_{i : x_i\in A}p_i$ ;; $\sum_i p_i\,x_i$ ;; $\prod_i p_i$ ;; $\max_{x_i\in A}p_i$
+Une mesure de probabilité discrète $\sum_i p_i\delta_{x_i}$ vérifie : ;; $\sum_i p_i=1$ ;; $\sum_i p_i=0$ ;; $p_i\in\mathbb{N}$ ;; $p_i=1$ pour tout $i$
+Pour $\mu=\sum_i p_i\delta_{x_i}$ et $f\ge 0$ mesurable, $\int f\,d\mu$ vaut : ;; $\sum_i p_i\,f(x_i)$ ;; $\sum_i f(x_i)$ ;; $f\left(\sum_i p_ix_i\right)$ ;; $\max_i f(x_i)$
+Un point $x$ tel que $\mu(\{x\})>0$ s’appelle : ;; un atome de $\mu$ ;; un pôle de $\mu$ ;; un point fixe de $\mu$ ;; un support de $\mu$
+# Mesure continue
+Une mesure $\mu$ sur $\mathbb{R}$ est dite continue (sans atome) si : ;; $\mu(\{x\})=0$ pour tout $x\in\mathbb{R}$ ;; $\mu(\{x\})=1$ pour tout $x$ ;; $\mu$ est une somme de masses de Dirac ;; $\mu(\mathbb{R})=0$
+Laquelle de ces mesures est continue ? ;; la mesure de Lebesgue ;; la masse de Dirac $\delta_0$ ;; la mesure de comptage ;; $\frac12\delta_0+\frac12\lambda|_{[0,1]}$
+Une mesure à densité $\mu(A)=\int_A f\,d\lambda$ (avec $f\ge 0$ intégrable) est : ;; continue ;; discrète ;; une masse de Dirac ;; non mesurable
+Si $X$ a une loi continue, que vaut $P(X=x)$ ? ;; $0$ pour tout $x$ ;; $1$ pour un certain $x$ ;; $\frac12$ ;; une valeur qui dépend seulement de $x$
+Une mesure non nulle $\sum_i p_i\delta_{x_i}$ peut-elle être continue ? ;; Non, elle a des atomes ;; Oui, si les $p_i$ sont petits ;; Oui, si $\mu(\mathbb{R})=1$ ;; Oui, c’est la mesure de Lebesgue
+# Densité
+Une fonction $f$ est une densité de probabilité si : ;; $f\ge 0$ mesurable et $\int_{\mathbb{R}}f\,d\lambda=1$ ;; $f\ge 0$ et $f\le 1$ ;; $f$ est continue et bornée ;; $\int_{\mathbb{R}}f\,d\lambda=0$
+Si $X$ a pour densité $f$, alors $P(a\le X\le b)$ vaut : ;; $\int_a^b f(x)\,dx$ ;; $f(b)-f(a)$ ;; $f(a)\,(b-a)$ ;; $\sup_{[a,b]}f$
+Si $X$ a une densité $f$, que vaut $P(X=x)$ ? ;; $0$ ;; $f(x)$ ;; $1$ ;; une valeur qui dépend de $x$
+Pour quelle valeur de $c$ la fonction $f(x)=c\,x$ sur $[0,2]$ (nulle ailleurs) est-elle une densité ? ;; $c=\frac12$ ;; $c=1$ ;; $c=2$ ;; $c=\frac14$
+Si $f$ est une densité, la mesure $A\mapsto\int_A f\,d\lambda$ est : ;; une mesure de probabilité ;; une mesure de masse infinie ;; une masse de Dirac ;; une mesure de comptage
+# Fonction de répartition
+La fonction de répartition de $X$ est : ;; $F(x)=P(X\le x)$ ;; $F(x)=P(X=x)$ ;; $F(x)=E[X]\,x$ ;; $F(x)=P(X\ge x)$
+La fonction $F$ est : ;; croissante et continue à droite ;; décroissante ;; continue partout ;; constante
+Les limites de $F$ sont : ;; $0$ en $-\infty$ et $1$ en $+\infty$ ;; $1$ en $-\infty$ et $0$ en $+\infty$ ;; $0$ en $\pm\infty$ ;; $+\infty$ en $+\infty$
+Pour $a<b$, $P(a<X\le b)$ vaut : ;; $F(b)-F(a)$ ;; $F(b)+F(a)$ ;; $F(a)-F(b)$ ;; $F(b)\,F(a)$
+Si $X$ a une densité $f$, alors $F'(x)=f(x)$ : ;; en tout point de continuité de $f$ ;; jamais ;; seulement en $x=0$ ;; seulement si $f$ est constante
+# Espérance
+L’espérance d’une variable aléatoire intégrable $X$ est : ;; $E[X]=\int_\Omega X\,dP$ ;; $E[X]=\sup X$ ;; $E[X]=P(X>0)$ ;; $E[X]=X(\omega_0)$
+Pour $a,b\in\mathbb{R}$ et $X,Y$ intégrables, $E[aX+bY]$ vaut : ;; $aE[X]+bE[Y]$ ;; $ab\,E[X]E[Y]$ ;; $E[X]+E[Y]$ ;; $aE[X]\cdot bE[Y]$
+Pour un événement $A$, que vaut $E[\mathbf{1}_A]$ ? ;; $P(A)$ ;; $1$ ;; $P(A^c)$ ;; $0$
+Pour un dé équilibré à six faces, $E[X]$ vaut : ;; $3{,}5$ ;; $3$ ;; $4$ ;; $\frac16$
+Si $X\le Y$ presque sûrement (avec $X,Y$ intégrables), alors : ;; $E[X]\le E[Y]$ ;; $E[X]\ge E[Y]$ ;; $E[X]=E[Y]$ ;; $E[X]=0$
+# Variance
+La variance de $X\in L^2$ est : ;; $E\big[(X-E[X])^2\big]$ ;; $E[X]^2$ ;; $E[|X|]$ ;; $\sqrt{E[X^2]}$
+Formule de König–Huygens : ;; $\mathrm{Var}(X)=E[X^2]-E[X]^2$ ;; $\mathrm{Var}(X)=E[X^2]+E[X]^2$ ;; $\mathrm{Var}(X)=E[X]^2-E[X^2]$ ;; $\mathrm{Var}(X)=E[X^2]$
+Pour $a,b\in\mathbb{R}$, $\mathrm{Var}(aX+b)$ vaut : ;; $a^2\,\mathrm{Var}(X)$ ;; $a\,\mathrm{Var}(X)+b$ ;; $a^2\,\mathrm{Var}(X)+b$ ;; $\mathrm{Var}(X)+b^2$
+La variance est toujours : ;; positive ou nulle ;; strictement positive ;; négative ou nulle ;; égale à l’espérance
+$\mathrm{Var}(X)=0$ si et seulement si : ;; $X$ est constante presque sûrement ;; $E[X]=0$ ;; $X$ est bornée ;; $X$ suit une loi uniforme
+# Loi exponentielle
+La densité de la loi exponentielle $\mathcal{E}(\lambda)$ est : ;; $\lambda e^{-\lambda x}\,\mathbf{1}_{x\ge 0}$ ;; $e^{-\lambda x^2}$ ;; $\lambda x e^{-x}$ ;; $\frac{1}{\lambda}\mathbf{1}_{[0,\lambda]}$
+Que vaut $\int_0^{+\infty}\lambda e^{-\lambda x}\,dx$ ? ;; $1$ ;; $\lambda$ ;; $\frac1\lambda$ ;; $+\infty$
+L’espérance de $X\sim\mathcal{E}(\lambda)$ vaut : ;; $\dfrac1\lambda$ ;; $\lambda$ ;; $\dfrac1{\lambda^2}$ ;; $\ln\lambda$
+La loi exponentielle est sans mémoire : ;; $P(X>s+t\mid X>s)=P(X>t)$ ;; $P(X=s+t)=P(X=s)P(X=t)$ ;; $E[X]=0$ ;; $X\le t$ presque sûrement
+La fonction de répartition de $X\sim\mathcal{E}(\lambda)$ vaut, pour $x\ge 0$ : ;; $1-e^{-\lambda x}$ ;; $e^{-\lambda x}$ ;; $\lambda e^{-\lambda x}$ ;; $1-\lambda x$
+# Loi gaussienne
+La densité de $\mathcal{N}(m,\sigma^2)$ est : ;; $\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}$ ;; $\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-m)^2}{\sigma^2}}$ ;; $\sigma\,e^{-(x-m)^2}$ ;; $\dfrac{1}{\pi}\dfrac{1}{1+x^2}$
+Si $X\sim\mathcal{N}(m,\sigma^2)$, que valent $E[X]$ et $\mathrm{Var}(X)$ ? ;; $m$ et $\sigma^2$ ;; $m$ et $\sigma$ ;; $0$ et $1$ ;; $\sigma^2$ et $m$
+Si $X\sim\mathcal{N}(m,\sigma^2)$ avec $\sigma>0$, alors $\dfrac{X-m}{\sigma}$ suit : ;; $\mathcal{N}(0,1)$ ;; $\mathcal{N}(m,1)$ ;; $\mathcal{E}(1)$ ;; $\mathcal{N}(0,\sigma^2)$
+La densité de $\mathcal{N}(0,1)$ est : ;; paire ;; impaire ;; croissante ;; périodique
+Si $X\sim\mathcal{N}(m,\sigma^2)$ et $a\neq 0$, alors $aX+b$ suit : ;; $\mathcal{N}(am+b,\,a^2\sigma^2)$ ;; $\mathcal{N}(am+b,\,a\sigma^2)$ ;; $\mathcal{N}(m+b,\,\sigma^2)$ ;; $\mathcal{N}(am,\,a^2\sigma^2+b)$
+# Théorème de transfert
+Théorème de transfert : pour $g$ mesurable (avec les conditions d’intégrabilité), $E[g(X)]$ vaut : ;; $\int_{\mathbb{R}}g(x)\,dP_X(x)$ ;; $g(E[X])$ ;; $E[g]\,E[X]$ ;; $\sup_x g(x)$
+Si $X$ a pour densité $f$, alors $E[g(X)]$ vaut : ;; $\int_{\mathbb{R}}g(x)\,f(x)\,dx$ ;; $\int_{\mathbb{R}}g(f(x))\,dx$ ;; $g\left(\int f\right)$ ;; $\int_{\mathbb{R}}f(g(x))\,dx$
+Si $X$ est discrète avec $P(X=x_i)=p_i$, alors $E[g(X)]$ vaut : ;; $\sum_i g(x_i)\,p_i$ ;; $g\left(\sum_i x_ip_i\right)$ ;; $\sum_i g(p_i)$ ;; $\sum_i p_i$
+Si $X$ a pour densité $\mathbf{1}_{[0,1]}$ (loi uniforme), que vaut $E[X^2]$ ? ;; $\frac13$ ;; $\frac12$ ;; $\frac14$ ;; $1$
+Quel est l’intérêt du théorème de transfert ? ;; calculer $E[g(X)]$ à partir de la loi de $X$, sans connaître $\Omega$ ;; calculer la loi de $X$ à partir de $E[X]$ ;; montrer que $X$ est mesurable ;; remplacer l’espérance par la variance
+# Moment d’une VA
+Le moment d’ordre $k$ de $X$ est : ;; $E[X^k]$ ;; $E[X]^k$ ;; $P(X=k)$ ;; $\dfrac{E[X]}{k}$
+Le moment d’ordre $k$ existe si : ;; $E[|X|^k]\lt\infty$ ;; $E[X]\lt\infty$ uniquement ;; $X$ est bornée uniquement ;; $P(X=k)\gt 0$
+Si $X$ admet un moment d’ordre $2$, alors elle admet aussi un moment d’ordre : ;; $1$ ;; $3$ ;; $4$ ;; tout ordre
+Pour $X\sim\mathcal{N}(0,1)$, que vaut $E[X^3]$ ? ;; $0$ ;; $1$ ;; $3$ ;; $+\infty$
+Pour $X\sim\mathcal{E}(1)$, que vaut $E[X^2]$ ? ;; $2$ ;; $1$ ;; $\frac12$ ;; $4$
+# Inégalité de Markov
+Inégalité de Markov : pour $X\ge 0$ et $a>0$, ;; $P(X\ge a)\le\dfrac{E[X]}{a}$ ;; $P(X\ge a)\ge\dfrac{E[X]}{a}$ ;; $P(X\ge a)\le a\,E[X]$ ;; $P(X\ge a)=\dfrac{E[X]}{a}$
+Quelle hypothèse est essentielle dans l’inégalité de Markov ? ;; $X\ge 0$ ;; $X$ bornée ;; $X$ continue ;; $E[X]=0$
+Si $X\ge 0$ et $E[X]=2$, la borne de Markov sur $P(X\ge 10)$ vaut : ;; $\frac15$ ;; $5$ ;; $\frac{1}{20}$ ;; $20$
+Quelle idée est à la base de la preuve ? ;; $a\,\mathbf{1}_{\{X\ge a\}}\le X$, puis passage à l’espérance ;; majorer $X$ par sa variance ;; majorer $P$ par une mesure de comptage ;; majorer $E[X]$ par $a$
+Si $X\ge 0$ et $E[X]=0$, l’inégalité de Markov donne : ;; $P(X\ge a)=0$ pour tout $a>0$ ;; $P(X\ge a)=1$ ;; $P(X=0)=0$ ;; aucune information
+# Indépendance des VA
+Deux variables aléatoires $X$ et $Y$ sont indépendantes si, pour tous boréliens $A,B$ : ;; $P(X\in A,\,Y\in B)=P(X\in A)\,P(Y\in B)$ ;; $P(X\in A,\,Y\in B)=P(X\in A)+P(Y\in B)$ ;; $P(X\in A\mid Y\in B)=0$ ;; $X=Y$ presque sûrement
+Si $X$ et $Y$ sont indépendantes, la loi du couple $(X,Y)$ est : ;; la mesure produit $P_X\otimes P_Y$ ;; la somme $P_X+P_Y$ ;; $P_{X+Y}$ ;; $\delta_{(X,Y)}$
+Si $X,Y$ sont indépendantes et intégrables, $E[XY]$ vaut : ;; $E[X]\,E[Y]$ ;; $E[X]+E[Y]$ ;; $E[X]/E[Y]$ ;; $0$
+Si $X$ et $Y$ sont indépendantes et de carré intégrable, $\mathrm{Var}(X+Y)$ vaut : ;; $\mathrm{Var}(X)+\mathrm{Var}(Y)$ ;; $\mathrm{Var}(X)\,\mathrm{Var}(Y)$ ;; $\mathrm{Var}(X)-\mathrm{Var}(Y)$ ;; $2\,\mathrm{Var}(X)$
+Si $X$ n’est pas constante presque sûrement, $X$ est-elle indépendante d’elle-même ? ;; Non ;; Oui ;; Oui si $E[X]=0$ ;; Oui si $X$ est bornée
+# Bienaymé–Tchebychev
+Inégalité de Bienaymé–Tchebychev (pour $X\in L^2$ et $a>0$) : ;; $P(|X-E[X]|\ge a)\le\dfrac{\mathrm{Var}(X)}{a^2}$ ;; $P(|X-E[X]|\ge a)\le\dfrac{E[X]}{a}$ ;; $P(|X-E[X]|\ge a)\ge\dfrac{\mathrm{Var}(X)}{a^2}$ ;; $P(|X|\ge a)\le\mathrm{Var}(X)\,a^2$
+On la démontre en appliquant l’inégalité de Markov à : ;; $(X-E[X])^2$ ;; $|X|$ ;; $e^{X}$ ;; $\mathbf{1}_{\{X\ge a\}}$
+Si $\mathrm{Var}(X)=4$, la borne obtenue sur $P(|X-E[X]|\ge 4)$ est : ;; $\frac14$ ;; $4$ ;; $1$ ;; $\frac1{16}$
+Pour des variables $X_1,\dots,X_n$ i.i.d. de carré intégrable et d’espérance $m$, la moyenne empirique $\overline X_n$ vérifie $P(|\overline X_n-m|\ge\varepsilon)\to$ : ;; $0$ ;; $1$ ;; $\frac12$ ;; $+\infty$
+Que contrôle l’inégalité de Bienaymé–Tchebychev ? ;; la probabilité que $X$ s’écarte de son espérance ;; la valeur de $E[X]$ ;; la loi de $X$ ;; l’indépendance de $X$ et $Y$
+# Covariance
+La covariance de $X,Y\in L^2$ est : ;; $\mathrm{Cov}(X,Y)=E[XY]-E[X]\,E[Y]$ ;; $\mathrm{Cov}(X,Y)=E[X]\,E[Y]$ ;; $\mathrm{Cov}(X,Y)=E[X+Y]$ ;; $\mathrm{Cov}(X,Y)=P(X=Y)$
+Que vaut $\mathrm{Cov}(X,X)$ ? ;; $\mathrm{Var}(X)$ ;; $E[X]$ ;; $0$ ;; $1$
+Si $X$ et $Y$ sont indépendantes (de carré intégrable), $\mathrm{Cov}(X,Y)$ vaut : ;; $0$ ;; $1$ ;; $\mathrm{Var}(X)\,\mathrm{Var}(Y)$ ;; $E[X]\,E[Y]$
+A-t-on $\mathrm{Cov}(X,Y)=0\Rightarrow X$ et $Y$ indépendantes ? ;; Non, pas en général ;; Oui, toujours ;; Oui si $X$ et $Y$ sont bornées ;; Oui si $E[X]=0$
+$\mathrm{Var}(X+Y)$ vaut : ;; $\mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)$ ;; $\mathrm{Var}(X)+\mathrm{Var}(Y)$ ;; $\mathrm{Var}(X)+\mathrm{Var}(Y)-\mathrm{Cov}(X,Y)$ ;; $\mathrm{Var}(X)\,\mathrm{Var}(Y)$
+# Théorème central limite
+Soient $X_1,X_2,\dots$ i.i.d. d’espérance $m$ et de variance $\sigma^2\in]0,+\infty[$. Alors $\dfrac{\sqrt n\,(\overline X_n-m)}{\sigma}$ converge en loi vers : ;; $\mathcal{N}(0,1)$ ;; $\delta_m$ ;; $\mathcal{E}(1)$ ;; $\mathcal{N}(m,\sigma^2)$
+Quelle hypothèse est essentielle dans le théorème central limite ? ;; la variance est finie (et non nulle) ;; les variables sont bornées ;; les variables sont gaussiennes ;; les variables sont continues
+Quelle est la différence avec la loi des grands nombres ? ;; le TCL décrit la forme des fluctuations de $\overline X_n$ autour de $m$ à l’échelle $1/\sqrt n$ ;; le TCL affirme que $\overline X_n$ converge vers $m$ ;; le TCL ne demande aucune variance ;; le TCL ne vaut que pour des lois gaussiennes
+Pour $n$ grand, $\overline X_n$ est approximativement distribuée selon : ;; $\mathcal{N}\!\left(m,\dfrac{\sigma^2}{n}\right)$ ;; $\mathcal{N}(m,\sigma^2)$ ;; $\mathcal{N}(0,1)$ ;; $\mathcal{N}\!\left(m,\dfrac{\sigma}{n}\right)$
+Quel outil sert classiquement à démontrer le TCL ? ;; la fonction caractéristique (transformée de Fourier de la loi) ;; la fonction de répartition seule ;; l’inégalité de Markov ;; le théorème de Fubini
+# Transformée de Fourier
+Pour $f\in L^1(\mathbb{R})$, la transformée de Fourier est (convention $e^{-i\xi x}$) : ;; $\hat f(\xi)=\int_{\mathbb{R}}f(x)\,e^{-i\xi x}\,dx$ ;; $\hat f(\xi)=\int_{\mathbb{R}}f(x)\,\xi\,dx$ ;; $\hat f(\xi)=\sum_n f(n)\,\xi^n$ ;; $\hat f(\xi)=f'(\xi)$
+Pour $f\in L^1(\mathbb{R})$, la fonction $\hat f$ est : ;; continue et bornée ;; seulement mesurable ;; toujours dans $L^1$ ;; toujours nulle
+Le lemme de Riemann–Lebesgue affirme que, pour $f\in L^1$ : ;; $\hat f(\xi)\to 0$ quand $|\xi|\to\infty$ ;; $\hat f(\xi)\to\|f\|_1$ ;; $\hat f$ est périodique ;; $\hat f(\xi)\to+\infty$
+Quelle propriété a la transformée de Fourier vis-à-vis de la convolution ? ;; $\widehat{f*g}=\hat f\,\hat g$ ;; $\widehat{f*g}=\hat f+\hat g$ ;; $\widehat{f*g}=\hat f*\hat g$ ;; $\widehat{f*g}=f\,g$
+Quel théorème sert à prouver que $\hat f$ est continue ? ;; le théorème de convergence dominée ;; le théorème de Fubini ;; le lemme de Fatou ;; le théorème de Radon–Nikodym
+# Transformée de Laplace
+La transformée de Laplace de $f$ (sur $[0,+\infty[$) est : ;; $F(s)=\int_0^{+\infty}f(t)\,e^{-st}\,dt$ ;; $F(s)=\int_0^{+\infty}f(t)\,e^{st}\,dt$ ;; $F(s)=\sum_n f(n)\,s^n$ ;; $F(s)=f'(s)$
+Que vaut la transformée de Laplace de $f(t)=1$ pour $s>0$ ? ;; $\dfrac1s$ ;; $s$ ;; $\dfrac1{s^2}$ ;; $e^{-s}$
+Que vaut la transformée de Laplace de $f(t)=e^{at}$ pour $s>a$ ? ;; $\dfrac1{s-a}$ ;; $\dfrac1{s+a}$ ;; $\dfrac{a}{s}$ ;; $e^{-as}$
+Pour $f$ dérivable (conditions usuelles), $\mathcal{L}(f')(s)$ vaut : ;; $sF(s)-f(0)$ ;; $F(s)-f(0)$ ;; $sF(s)+f(0)$ ;; $F'(s)$
+Pourquoi la transformée de Laplace aide-t-elle à résoudre $y'+y=0$ avec $y(0)=1$ ? ;; elle transforme l’équation différentielle en équation algébrique en $s$ ;; elle supprime la condition initiale ;; elle remplace la dérivée par une intégrale double ;; elle rend $y$ constante
+`;
+const QUIZ = {}; let qcur;
+QUIZ_RAW.split("\n").forEach(l => {
+  l = l.trim(); if (!l) return;
+  if (l[0] === "#") { qcur = l.slice(1).trim(); QUIZ[qcur] = []; }
+  else { const [t, ok, ...ko] = l.split(" ;; "); QUIZ[qcur].push({ t, ok, ko }); }
+});
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); };
+/* Affichage LaTeX (MathJax) : sans effet si la bibliothèque n’est pas chargée */
+const tex = el => { const M = window.MathJax; if (M?.startup?.promise) M.startup.promise.then(() => M.typesetPromise([el])).catch(() => {}); };
+
+/* ---------- Sons : synthétisés avec WebAudio (aucun fichier) ---------- */
+const SND = { on: true, ctx: null };
+try { SND.on = localStorage.getItem("matheon:sound") !== "off"; } catch {}
+const actx = () => {
+  if (!SND.on) return null;
+  try { SND.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (SND.ctx.state === "suspended") SND.ctx.resume(); return SND.ctx; } catch { return null; }
+};
+function tone(f, d = .15, { type = "sine", v = .1, at = 0, to = f } = {}) {
+  const c = actx(); if (!c) return;
+  const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(to, 20), t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .03);
+}
+function noise(d = .2, { v = .1, at = 0, f = 1500, q = 1 } = {}) {
+  const c = actx(); if (!c) return;
+  const n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = buf; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = q; g.gain.value = v;
+  s.connect(fl).connect(g).connect(c.destination); s.start(c.currentTime + at);
+}
+const SFX = {
+  click: () => tone(520, .06, { type: "triangle", v: .07, to: 380 }),
+  hover: () => tone(900 + Math.random() * 200, .04, { v: .02 }),
+  nav: () => { tone(440, .07, { type: "triangle", v: .07 }); tone(660, .09, { type: "triangle", v: .07, at: .05 }); },
+  open: () => { noise(.25, { v: .06, f: 900 }); tone(300, .2, { v: .05, to: 600 }); },
+  close: () => tone(420, .12, { type: "triangle", v: .05, to: 240 }),
+  shake: () => [0, .1, .2, .3, .4, .5, .6].forEach(a => noise(.05, { v: .07, at: a, f: 2500 + Math.random() * 1500, q: 3 })),
+  tear: () => { noise(.5, { v: .14, f: 3500, q: .7 }); tone(180, .35, { type: "sawtooth", v: .04, to: 60 }); },
+  flip: (at = 0) => { noise(.18, { v: .05, at, f: 1200 }); tone(700, .12, { v: .04, at, to: 300 }); },
+  chime: (r, at = 0) => {
+    const base = { BASIQUE: 523, AVANCE: 587, EXPERT: 659, GENIE: 784 }[r] || 523;
+    const notes = { BASIQUE: [1], AVANCE: [1, 1.25], EXPERT: [1, 1.25, 1.5], GENIE: [1, 1.25, 1.5, 2] }[r] || [1];
+    notes.forEach((m, i) => tone(base * m, .5, { v: .08, at: at + i * .09 }));
+  },
+  sparkle: (at = 0) => [0, .06, .12, .18, .24].forEach((a, i) => tone(1400 + i * 260, .18, { v: .045, at: at + a })),
+  claim: () => { tone(880, .1, { type: "square", v: .04 }); tone(1320, .18, { type: "square", v: .04, at: .09 }); },
+  good: () => { tone(660, .12, { type: "triangle", v: .09 }); tone(990, .2, { type: "triangle", v: .09, at: .1 }); },
+  bad: () => tone(220, .3, { type: "sawtooth", v: .07, to: 110 }),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, { type: "triangle", v: .09, at: i * .12 }))
+};
+const sfx = (n, ...a) => { try { SFX[n]?.(...a); } catch {} };
+function sparks(el, color, rar, delay) {
+  const n = { BASIQUE: 14, AVANCE: 20, EXPERT: 28, GENIE: 40 }[rar] || 14, cols = [color, "#fff", "#fbbf24"];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("i"); p.className = "sp";
+    p.style.cssText = `--ang:${Math.random() * 360}deg;--dist:${70 + Math.random() * 110}px;--c:${cols[i % 3]};--dl:${delay + Math.random() * .25}s;--sz:${5 + Math.random() * 7}px`;
+    el.appendChild(p);
+  }
+}
+const sndBtn = $("#snd");
+const syncSnd = () => { sndBtn.textContent = SND.on ? "🔊" : "🔇"; };
+sndBtn.addEventListener("click", () => { SND.on = !SND.on; try { localStorage.setItem("matheon:sound", SND.on ? "on" : "off"); } catch {} syncSnd(); sfx("nav"); });
+syncSnd();
+document.addEventListener("click", e => { if (e.target.closest(".btn:not(#claim):not(#snd), .pre")) sfx("click"); });
+document.addEventListener("change", e => { if (e.target.matches?.("select, input[type=checkbox]")) sfx("click"); });
+let lastHover = 0;
+document.addEventListener("pointerover", e => {
+  const el = e.target.closest?.(".grid .card, .node");
+  if (el && e.pointerType === "mouse" && !el.contains(e.relatedTarget) && Date.now() - lastHover > 80) { lastHover = Date.now(); sfx("hover"); }
+});
+
+/* ---------- Filtres : Inventaire et Catalogue ---------- */
+const opt = (v, t) => `<option value="${v}">${t}</option>`;
+const ui = {};
+["inventaire", "catalogue"].forEach(id => {
+  const bar = $(`#${id} .bar`);
+  bar.innerHTML = `<input type="search" placeholder="Rechercher une carte…" aria-label="Rechercher">
+    <select aria-label="Rareté">${opt("", "Toutes les raretés")}${Object.entries(RARETES).map(([k, r]) => opt(k, r.label)).join("")}</select>
+    <select aria-label="Univers">${opt("", "Tous les univers")}${Object.entries(UNIVERS).map(([k, u]) => opt(k, u.nom)).join("")}</select>
+    ${id === "catalogue" ? `<select aria-label="Statut">${opt("", "Tous les statuts")}${opt("open", "Débloquées")}${opt("owned", "Verrouillées")}${opt("none", "Non obtenues")}</select>` : ""}
+    <button class="btn ghost" type="button">Réinitialiser</button><span class="count"></span>`;
+  const [q, fr, fu, fs] = bar.querySelectorAll("input,select");
+  ui[id] = { q, fr, fu, fs, count: bar.querySelector(".count"), grid: $(`#${id} .grid`) };
+  bar.addEventListener("input", () => render(id));
+  bar.querySelector("button").addEventListener("click", () => { bar.querySelectorAll("input,select").forEach(e => e.value = ""); render(id); });
+});
+
+function render(id) {
+  const s = ui[id];
+  const want = Object.keys(UNIVERS).filter(k => !off.has(k)).join();   /* le filtre d’univers ne propose que les univers actifs */
+  if (s.fu.dataset.set !== want) { const cur = s.fu.value; s.fu.innerHTML = opt("", "Tous les univers") + want.split(",").map(k => opt(k, UNIVERS[k].nom)).join(""); s.fu.dataset.set = want; s.fu.value = want.split(",").includes(cur) ? cur : ""; }
+  const q = norm(s.q.value.trim()), pos = s.fs?.value, A = ACT(), mine = A.filter(k => owned.has(k.nom)), nU = A.filter(k => unlocked.has(k.nom)).length;
+  const src = id === "inventaire" ? mine : A;
+  const okPos = k => { if (!pos) return true; const st = stateOf(k); return pos === "owned" ? (st === "ready" || st === "locked") : st === pos; };
+  const list = src.filter(k => (!s.fr.value || k.r === s.fr.value) && (!s.fu.value || k.u === s.fu.value) && okPos(k)
+    && (!q || norm(`${k.nom} ${k.desc} ${UNIVERS[k.u].nom}`).includes(q)));
+  s.grid.innerHTML = list.length ? list.map((k, i) => cardHTML(k, Math.min(i, 12))).join("") : `<p class="empty">Aucune carte ne correspond.</p>`;
+  s.count.textContent = id === "inventaire" ? `${list.length} / ${mine.length} cartes · ${mine.reduce((a, k) => a + copies[k.nom], 0)} exemplaires`
+    : `${list.length} cartes · ${mine.length} obtenues (dont ${mine.length - mine.filter(k => unlocked.has(k.nom)).length} verrouillées) · ${nU} / ${A.length} débloquées`;
+}
+
+function refreshHome() {
+  const A = ACT(), n = A.filter(k => unlocked.has(k.nom)).length, t = A.length;
+  $("#progTxt").textContent = `${n} / ${t} cartes débloquées`;
+  $("#progBar").style.width = (100 * n / t) + "%";
+  $("#qiTot").textContent = A.filter(k => unlocked.has(k.nom)).reduce((a, k) => a + k.qi * (copies[k.nom] || 1), 0);
+  $("#uniList").innerHTML = Object.entries(UNIVERS).map(([key, u]) => {
+    if (off.has(key)) return `<div style="--r:${u.color};opacity:.5"><strong>${u.nom}</strong><p>Désactivé (onglet Univers)</p></div>`;
+    const all = CARTES.filter(k => k.u === key);
+    return `<div style="--r:${u.color}"><strong>${u.nom}</strong><p>${all.filter(k => unlocked.has(k.nom)).length} / ${all.length} cartes débloquées</p></div>`;
+  }).join("");
+}
+function renderLast() {
+  $("#lastWrap").hidden = !spin.last.length;
+  $("#lastPack").innerHTML = spin.last.map((k, i) => cardHTML(k, i)).join("");
+}
+function refreshAll() {
+  renderLast(); refreshHome(); renderUniverses(); renderExamen(); render("inventaire"); render("catalogue");
+  if (location.hash === "#progression") renderTree();
+  $("#saveInfo").textContent = storage.status === "compte" ? "Sauvegarde : ce navigateur + ton compte Claude" : "Sauvegarde : ce navigateur uniquement";
+}
+
+/* Effet d’inclinaison au survol */
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest?.(".grid .card"); if (!el || e.pointerType === "touch") return;
+  const b = el.getBoundingClientRect();
+  el.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5) * 14 + "deg");
+  el.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 14 + "deg");
+});
+document.addEventListener("pointerout", e => { const el = e.target.closest?.(".grid .card"); if (el) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); } });
+
+/* ---------- Arbre de progression (SVG) ---------- */
+const NW = 196, NH = 52, GX = 64, GY = 16, PAD = 24;
+const layoutTree = () => {
+  const depth = {}, L = ACT();
+  const d = k => depth[k.nom] ??= k.pre.length ? 1 + Math.max(...k.pre.map(n => d(BY[n]))) : 0;
+  L.forEach(d);
+  const layers = [];
+  L.forEach(k => (layers[depth[k.nom]] ||= []).push(k.nom));
+  const idx = {}, reindex = () => layers.forEach(l => l.forEach((n, i) => idx[n] = i));
+  const bary = (n, nb) => { const a = nb(n); return a.length ? a.reduce((s, m) => s + idx[m], 0) / a.length : idx[n]; };
+  reindex();
+  for (let r = 0; r < 4; r++) {   /* réduit les croisements d’arêtes */
+    for (let i = 1; i < layers.length; i++) { layers[i].sort((a, b) => bary(a, n => BY[n].pre) - bary(b, n => BY[n].pre)); reindex(); }
+    for (let i = layers.length - 2; i >= 0; i--) { layers[i].sort((a, b) => bary(a, n => KIDS[n] || []) - bary(b, n => KIDS[n] || [])); reindex(); }
+  }
+  const H = Math.max(...layers.map(l => l.length)) * (NH + GY) - GY, pos = {};
+  layers.forEach((l, i) => l.forEach((n, j) => pos[n] = { x: PAD + i * (NW + GX), y: PAD + (H - (l.length * (NH + GY) - GY)) / 2 + j * (NH + GY) }));
+  return { pos, W: PAD * 2 + layers.length * NW + (layers.length - 1) * GX, H: H + PAD * 2 };
+};
+const STLAB = { open: "✓ débloquée", ready: "🔑 quiz disponible", locked: "🔒 prérequis manquants", none: "non obtenue" };
+function renderTree() {
+  const { pos, W, H } = layoutTree(), A = ACT(); let edges = "", nodes = "";
+  A.forEach(k => k.pre.forEach(p => {
+    const a = pos[p], b = pos[k.nom], x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, dx = Math.max(40, (x2 - x1) * .45), on = unlocked.has(p);
+    edges += `<path class="edge${on ? " on" : ""}"${on ? ' pathLength="1"' : ""} data-a="${p}" data-b="${k.nom}" style="--u:${UNIVERS[BY[p].u].color}" d="M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}"/>`;
+  }));
+  A.forEach(k => {
+    const { x, y } = pos[k.nom], st = stateOf(k), fs = k.icone.length > 3 ? 9 : k.icone.length > 1 ? 12 : 18;
+    nodes += `<g class="node s-${st}" data-n="${k.nom}" tabindex="0" transform="translate(${x} ${y})" style="--u:${UNIVERS[k.u].color}">
+      <rect width="${NW}" height="${NH}" rx="12"/><circle class="ic" cx="26" cy="26" r="17"/><text class="ico" x="26" y="26" style="font-size:${fs}px">${k.icone}</text>
+      <text class="nm" x="50" y="23"${k.nom.length > 21 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ""}>${k.nom}</text><text class="st" x="50" y="40">${STLAB[st]}</text>
+      <circle cx="${NW - 14}" cy="14" r="5" fill="${RARETES[k.r].color}"/></g>`;
+  });
+  $("#tree").innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges}${nodes}</svg>`;
+  const ready = A.filter(k => stateOf(k) === "ready").length;
+  $("#treeInfo").textContent = `${A.filter(k => unlocked.has(k.nom)).length} / ${A.length} cartes débloquées · ${ready} quiz disponible${ready > 1 ? "s" : ""}`;
+}
+function focusNode(name) {
+  const svg = $("#tree svg"); if (!svg) return;
+  svg.classList.toggle("focus", !!name); if (!name) return;
+  const anc = new Set([name]), desc = new Set([name]);
+  const up = n => BY[n].pre.forEach(p => { if (!anc.has(p)) { anc.add(p); up(p); } });
+  const down = n => (KIDS[n] || []).forEach(c => { if (!desc.has(c)) { desc.add(c); down(c); } });
+  up(name); down(name);
+  svg.querySelectorAll(".node").forEach(n => n.classList.toggle("rel", anc.has(n.dataset.n) || desc.has(n.dataset.n)));
+  svg.querySelectorAll(".edge").forEach(e => { const a = e.dataset.a, b = e.dataset.b; e.classList.toggle("rel", (anc.has(a) && anc.has(b)) || (desc.has(a) && desc.has(b))); });
+}
+const treeEl = $("#tree");
+treeEl.addEventListener("pointerover", e => focusNode(e.target.closest(".node")?.dataset.n));
+treeEl.addEventListener("pointerleave", () => focusNode(null));
+treeEl.addEventListener("focusin", e => focusNode(e.target.closest(".node")?.dataset.n));
+treeEl.addEventListener("focusout", () => focusNode(null));
+/* Glisser pour naviguer (souris ; au tactile, le défilement natif suffit) */
+let drag = null, dragged = false;
+treeEl.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, y: e.clientY, l: treeEl.scrollLeft, t: treeEl.scrollTop, moved: false }; });
+addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag.moved = true; treeEl.classList.add("drag");
+  treeEl.scrollLeft = drag.l - dx; treeEl.scrollTop = drag.t - dy;
+});
+addEventListener("pointerup", () => { if (drag?.moved) { dragged = true; setTimeout(() => dragged = false, 0); } drag = null; treeEl.classList.remove("drag"); });
+treeEl.addEventListener("click", e => { if (dragged) e.stopPropagation(); }, true);   /* un glissé n’ouvre pas la carte */
+
+/* ---------- Fenêtre de carte : prérequis + quiz ---------- */
+const modal = $("#modal");
+const flipHTML = (k, show = true) => `<div class="flipper"><div class="back">Ω</div>${cardHTML(k, 0, show)}</div>`;
+const sheet = $(".sheet");
+const replay = () => { sheet.classList.remove("settled"); clearTimeout(sheet._t); sheet._t = setTimeout(() => sheet.classList.add("settled"), 1200); modal.classList.remove("go"); requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("go"))); };
+const quiz = { qs: [], i: 0, good: 0, tok: 0 };
+let cur = null;
+const PRELAB = { open: "débloquée", ready: "verrouillée", locked: "verrouillée", none: "non obtenue" };
+const CHIP = { open: "Débloquée", ready: "Verrouillée · quiz disponible", locked: "Verrouillée · prérequis manquants", none: "Non obtenue" };
+
+function sideHTML(k, note = "") {
+  const st = stateOf(k), r = RARETES[k.r], n = copies[k.nom] || 0;
+  const rows = k.pre.map(p => { const s = stateOf(BY[p]), ok = s === "open";
+    return `<button class="pre ${ok ? "ok" : "ko"}" data-go="${p}"><span>${ok ? "✓" : "✗"}</span>${p}<small>${PRELAB[s]}</small></button>`; }).join("");
+  const act = st === "open" ? `<p class="mut">✓ Carte débloquée${n > 1 ? ` : tes ${n} exemplaires comptent` : ""}</p>`
+    : st === "ready" ? `<button class="btn" data-act="quiz">Passer le quiz</button><p class="mut">5 questions · une seule erreur et le quiz s’arrête</p>`
+    : st === "locked" ? `<p class="mut">Débloque d’abord les prérequis manquants pour passer le quiz.</p>`
+    : spin.cards.some(c => c.nom === k.nom) ? `<p class="mut">Clique sur « Récupérer les 3 cartes » pour l’ajouter à ton inventaire.</p>` : `<p class="mut">Tu n’as pas encore cette carte. Tente ta chance au <a href="#spin" data-act="close"><u>Spin</u></a>.</p>`;
+  return `${note ? `<p class="note">${note}</p>` : ""}<h3>${k.nom}</h3><p class="mut">${UNIVERS[k.u].nom} · ${r.label} · ${k.qi} QI</p>
+    <p><span class="chip s-${st}">${CHIP[st]}</span>${n > 1 ? ` <span class="chip">×${n}</span>` : ""}</p><h4>Prérequis</h4>${rows || `<p class="mut">Aucun prérequis.</p>`}<div class="act">${act}</div>`;
+}
+function openCard(nom) {
+  const k = BY[nom]; if (!k) return;
+  cur = k; quiz.tok++;
+  $("#mburst").style.setProperty("--r", RARETES[k.r].color);
+  $("#stage").innerHTML = flipHTML(k, false);
+  $("#side").innerHTML = sideHTML(k);
+  sfx("open"); modal.classList.add("on"); replay();
+}
+const closeCard = () => { if (modal.classList.contains("on")) sfx("close"); quiz.tok++; modal.classList.remove("on", "go"); };
+
+function startQuiz(k) {
+  const pool = QUIZ[k.nom]; if (!pool) { $("#side").innerHTML = `<p class="mut">Quiz bientôt disponible.</p>`; return; }
+  quiz.qs = shuffle(pool).slice(0, 5).map(q => { const o = shuffle([q.ok, ...q.ko]); return { t: q.t, o, a: o.indexOf(q.ok) }; });
+  quiz.i = 0; quiz.good = 0; quiz.tok++; showQ();
+}
+function showQ() {
+  const q = quiz.qs[quiz.i], n = quiz.qs.length;
+  $("#side").innerHTML = `<p class="mut">Question ${quiz.i + 1} / ${n} · ${cur.nom}</p><div class="qbar"><span style="width:${100 * quiz.i / n}%"></span></div>
+    <p class="qt">${q.t}</p><div class="opts">${q.o.map((x, j) => `<button data-j="${j}">${x}</button>`).join("")}</div>`;
+  tex($("#side"));
+}
+function endQuiz() {
+  const k = cur, n = copies[k.nom] || 1;
+  unlocked.add(k.nom); owned.add(k.nom); copies[k.nom] = n; storage.save(); refreshAll();
+  $("#stage").innerHTML = flipHTML(k, false); replay(); sfx("win");
+  $("#side").innerHTML = `<h3>Bravo !</h3><p>5 / 5 : « ${k.nom} » est débloquée${n > 1 ? ` (${n} exemplaires)` : ""}.</p><div class="act"><button class="btn" data-act="close">Super</button></div>`;
+}
+$("#side").addEventListener("click", async e => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  if (b.dataset.go) return openCard(b.dataset.go);
+  if (b.dataset.act === "quiz") return startQuiz(cur);
+  if (b.dataset.act === "close") return closeCard();
+  if (b.dataset.j === undefined) return;
+  const q = quiz.qs[quiz.i], tok = quiz.tok, ok = +b.dataset.j === q.a;
+  $("#side").querySelectorAll(".opts button").forEach(x => x.disabled = true);
+  b.classList.add(ok ? "good" : "bad");   /* la bonne réponse n’est jamais révélée */
+  sfx(ok ? "good" : "bad");
+  await wait(1100);
+  if (tok !== quiz.tok) return;
+  if (!ok) { $("#side").innerHTML = sideHTML(cur, "❌ Mauvaise réponse : le quiz s’arrête."); return; }
+  quiz.i++; quiz.i < quiz.qs.length ? showQ() : endQuiz();
+});
+document.addEventListener("click", e => { const el = e.target.closest(".grid .card, .reveal .card, .node"); if (el) openCard(el.dataset.n); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeCard();
+  if (e.key === "Enter") { const el = e.target.closest?.(".grid .card, .reveal .card, .node"); if (el) openCard(el.dataset.n); }
+});
+$("#close").addEventListener("click", closeCard);
+modal.addEventListener("click", e => { if (!e.composedPath().some(n => n.matches?.(".flipper, .side, #close"))) closeCard(); });   /* composedPath : le bouton cliqué a pu être retiré du DOM entre-temps */
+
+/* ---------- Spin (temporaire, pour tester le stockage) ---------- */
+const spin = { busy: false, cards: [], last: [] };
+/* Le retournement dure 1 s avec la courbe cubic-bezier(.2,.8,.2,1) : la rotation atteint 90° (la face apparaît) après ~0,13 s ;
+   il démarre ~0,035 s après l’affichage (2 images). Sons et effets sont calés sur cet instant. */
+const FLIP_START = .035, FLIP_HALF = .13, FACE = FLIP_START + FLIP_HALF;
+$("#odds").textContent = "Chances : " + Object.values(RARETES).map(r => `${r.label} ${r.p} %`).join(" · ") + " · 3 cartes par sachet · une carte déjà obtenue a deux fois moins de chances de sortir au sein de sa rareté";
+function drawCard(taken = new Set()) {
+  const by = {};
+  ACT().forEach(k => (by[k.r] ||= []).push(k));
+  const rs = Object.keys(by);
+  let x = Math.random() * rs.reduce((a, r) => a + RARETES[r].p, 0);
+  const r = rs.find(r => (x -= RARETES[r].p) < 0) || rs[0];
+  /* au sein d’une rareté, une carte déjà obtenue (ou déjà tirée dans ce sachet) pèse deux fois moins */
+  const w = k => owned.has(k.nom) || taken.has(k.nom) ? .5 : 1, list = by[r];
+  let y = Math.random() * list.reduce((a, k) => a + w(k), 0);
+  return list.find(k => (y -= w(k)) < 0) || list[list.length - 1];
+}
+async function openPack() {
+  if (spin.busy) return; spin.busy = true;
+  sfx("shake");
+  const ks = [], taken = new Set(), seen = { ...copies };
+  for (let i = 0; i < 3; i++) { const k = drawCard(taken); ks.push(k); taken.add(k.nom); }
+  const tags = ks.map(k => { const n = seen[k.nom] || 0; seen[k.nom] = n + 1; return n ? `Doublon · ×${n + 1}` : "Nouvelle !"; });
+  const st = $("#spinStage");
+  st.classList.add("shake"); await wait(750);
+  st.classList.replace("shake", "tear"); sfx("tear"); await wait(650);
+  $("#reveal").innerHTML = `<div class="trio">${ks.map((k, i) => { const isNew = tags[i] === "Nouvelle !";
+    return `<div class="slot${isNew ? " isnew" : ""}" style="--d:${i * .5}s;--rv:${FACE}s"><div class="stage"><div class="burst" style="--r:${RARETES[k.r].color}"></div>${flipHTML(k)}</div>${isNew ? `<span class="newtag">NOUVEAU</span>` : ""}<p class="tag${isNew ? " new" : ""}">${tags[i]}</p></div>`; }).join("")}</div>`;
+  st.classList.add("opened");
+  requestAnimationFrame(() => requestAnimationFrame(() => st.classList.add("go")));
+  const slots = $("#reveal").querySelectorAll(".slot");
+  ks.forEach((k, i) => {
+    const face = i * .5 + FACE;          /* instant où la face de la carte i apparaît */
+    sfx("flip", i * .5 + FLIP_START); sfx("chime", k.r, face);
+    if (tags[i] === "Nouvelle !") { sfx("sparkle", face); sparks(slots[i].querySelector(".stage"), RARETES[k.r].color, k.r, face); }
+  });
+  spin.cards = ks; $("#claim").hidden = false;
+}
+$("#pack").addEventListener("click", openPack);
+$("#claim").addEventListener("click", () => {
+  if (!spin.cards.length) return;
+  sfx("claim");
+  spin.cards.forEach(k => { owned.add(k.nom); copies[k.nom] = (copies[k.nom] || 0) + 1; });
+  const n = spin.cards.length; spin.last = spin.cards; spin.cards = [];
+  storage.save(); refreshAll();
+  $("#spinStage").classList.remove("tear", "opened", "go");
+  $("#claim").hidden = true; spin.busy = false;
+  toast(`${n} cartes ajoutées à ton inventaire`);
+});
+$("#wipe").addEventListener("click", () => {
+  spin.last = []; owned.clear(); unlocked.clear(); Object.keys(copies).forEach(n => delete copies[n]);
+  DEFAUT.forEach(n => { owned.add(n); unlocked.add(n); copies[n] = 1; });
+  storage.save(); refreshAll(); toast("Collection réinitialisée");
+});
+
+/* ---------- Onglets (via #accueil, #inventaire, #catalogue, #progression, #spin) ---------- */
+/* ---------- Examen : exercices corrigés (banque à compléter avec les annales) ---------- */
+const EXO = (id, u, titre, notions, enonce, correction, source) => ({ id, u, titre, notions, enonce, correction, source, td: +source.match(/TD (\d+)/)[1] });
+const EXOS = [
+/* ===== TD 3 : mesurabilité ===== */
+EXO("t3-2", "mesure", "Continuité et mesurabilité", ["Fonction borélienne", "Tribu borélienne"],
+String.raw`1) Montrer que si $f:\mathbb{R}\to\mathbb{R}$ est continue, alors $f:(\mathbb{R},\mathcal{B}(\mathbb{R}))\to(\mathbb{R},\mathcal{B}(\mathbb{R}))$ est mesurable. La réciproque est-elle vraie ?<br>2) Si $f$ est continue et $g$ borélienne, montrer que $f\circ g$ est mesurable. Est-elle continue ?`,
+String.raw`1) L’image réciproque d’un ouvert par une fonction continue est un ouvert. L’ensemble $\mathcal{F}=\{B\in\mathcal{B}(\mathbb{R}) : f^{-1}(B)\in\mathcal{B}(\mathbb{R})\}$ est une tribu (car $f^{-1}$ commute avec réunion et différence) qui contient tous les ouverts, donc $\mathcal{F}=\mathcal{B}(\mathbb{R})$. La réciproque est fausse : $\mathbf{1}_{[0,1]}$ est borélienne mais pas continue.<br>2) $f$ est mesurable d’après 1) et $(f\circ g)^{-1}(A)=g^{-1}(f^{-1}(A))\in\mathcal{B}(\mathbb{R})$. En revanche $f\circ g$ n’est pas continue en général : $f(x)=x$ et $g=\mathbf{1}_{[0,1]}$.`, "TD 3 · Ex. III.2"),
+EXO("t3-3", "mesure", "Tribu de Borel", ["Tribu", "Tribu borélienne", "Ensemble ouvert"],
+String.raw`1) Montrer que tout ouvert de $\mathbb{R}$ est réunion au plus dénombrable d’intervalles ouverts ; en déduire que $\mathcal{B}(\mathbb{R})$ est engendrée par les intervalles $]-\infty,a[$.<br>2) Montrer que $\mathcal{B}(\mathbb{R})$ est engendrée par les compacts.<br>3) Montrer que $\mathcal{C}=\{A\subset\mathbb{R} : A\text{ ou }\mathbb{R}\setminus A\text{ est fini ou dénombrable}\}$ est une tribu. Est-elle égale à $\mathcal{B}(\mathbb{R})$ ? La tribu engendrée par les singletons est-elle $\mathcal{B}(\mathbb{R})$ ?`,
+String.raw`1) Pour $x$ dans un ouvert $O$, la densité de $\mathbb{Q}$ fournit des rationnels $q$ et $s>0$ avec $x\in]q-s,q+s[\subset O$ : $O$ est la réunion (dénombrable) de ces intervalles rationnels. Ensuite $]-\infty,a[$ est ouvert, donc $\sigma(]-\infty,a[)\subset\mathcal{B}(\mathbb{R})$ ; réciproquement $]-\infty,a]=\bigcap_n]-\infty,a+\frac1n[$ puis $]a,b[=]-\infty,b[\setminus]-\infty,a]$ sont dans cette tribu, donc tous les ouverts aussi.<br>2) Les compacts sont fermés, donc boréliens ; réciproquement $]-\infty,a[=\bigcup_n[a-n,a-\frac1n]$ est réunion dénombrable de compacts.<br>3) $\mathcal{C}$ contient $\mathbb{R}$ et est stable par complémentaire. Soit $A=\bigcup A_n$ avec $A_n\in\mathcal{C}$ : si tous les $A_n$ sont dénombrables, $A$ l’est ; sinon un $A_{n'}$ a un complémentaire dénombrable et $\mathbb{R}\setminus A\subset\mathbb{R}\setminus A_{n'}$ est dénombrable. Mais $\mathcal{C}\neq\mathcal{B}(\mathbb{R})$ : $]0,+\infty[$ est borélien et ni lui ni son complémentaire n’est dénombrable. La tribu engendrée par les singletons est $\mathcal{C}$, ce n’est donc pas $\mathcal{B}(\mathbb{R})$.`, "TD 3 · Ex. III.3"),
+EXO("t3-4", "mesure", "Mesurabilité", ["Fonction mesurable", "Fonction borélienne", "Suite"],
+String.raw`1) Soit $(f_n)$ une suite de fonctions mesurables de $(\Omega,\mathcal{F})$ dans $(\mathbb{R},\mathcal{B}(\mathbb{R}))$. Montrer que $\{\limsup f_n>t\}$ est mesurable, puis que $\{x : \lim f_n(x)\text{ existe}\}$ l’est aussi et que $\lim f_n$ est mesurable. En déduire que $f'$ est mesurable si $f$ est dérivable sur $\mathbb{R}$.<br>2) Montrer que $f(x)=\sin(1/x^2)$ ($f(0)=0$) et $f(x)=x\mathbf{1}_{\mathbb{Q}}(x)$ sont mesurables.<br>3) Montrer que $(x,y)\mapsto\sin(xy)$ et $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$ ($f(0,0)=0$) sont boréliennes.<br>4) Quelles sont les fonctions mesurables pour $\mathcal{F}=\{\varnothing,\Omega\}$ ? pour $\mathcal{F}=\mathcal{P}(\Omega)$ ?`,
+String.raw`1) $\{\limsup f_n>t\}=\bigcup_{m\ge1}\bigcap_n\bigcup_{k\ge n}\{f_k\ge t+\frac1m\}$ s’obtient par réunions et intersections dénombrables d’ensembles mesurables (idem pour $\liminf$). L’ensemble $\{\lim f_n\text{ existe}\}=\{\limsup f_n=\liminf f_n\}$ est l’image réciproque de la diagonale (fermée) par $(\liminf f_n,\limsup f_n)$, donc mesurable ; si la limite existe partout elle vaut $\limsup f_n$, donc est mesurable. Pour $f$ dérivable, $f'=\lim_n g_n$ avec $g_n(x)=n\big(f(x+\frac1n)-f(x)\big)$ continue.<br>2) $\sin\Big(\dfrac1{x^2+1/(n\pi)}\Big)$ est continue et converge simplement vers $f$ (en $0$ elle vaut $\sin(n\pi)=0$) : $f$ est limite simple de fonctions mesurables. Et $x\mathbf{1}_{\mathbb{Q}}$ est le produit de $x$ (continue) et de $\mathbf{1}_{\mathbb{Q}}$ (indicatrice d’un borélien).<br>3) La première est continue ; la seconde est limite simple des fonctions continues $\dfrac{x^2-y^2}{x^2+y^2+1/n}$.<br>4) Pour $\mathcal{F}=\{\varnothing,\Omega\}$ : exactement les fonctions constantes. Pour $\mathcal{F}=\mathcal{P}(\Omega)$ : toutes les fonctions.`, "TD 3 · Ex. III.4"),
+EXO("t3-5", "mesure", "Approximation par des fonctions étagées", ["Fonctions étagées", "Fonction mesurable", "Suite"],
+String.raw`Soit $f:E\to\mathbb{R}_+\cup\{+\infty\}$. On pose $A_n=\{f\ge n\}$, $B_{n,i}=\{i2^{-n}\le f<(i+1)2^{-n}\}$ et $f_n=\sum_{i=0}^{n2^n-1}i2^{-n}\mathbf{1}_{B_{n,i}}+n\mathbf{1}_{A_n}$.<br>1) Montrer que $(f_n)$ est croissante et converge simplement vers $f$. La convergence est-elle uniforme ?<br>2) En déduire qu’une fonction borélienne $h\ge0$ est limite croissante de fonctions étagées.<br>3) Et pour une fonction $h:\mathbb{R}\to\mathbb{R}$ quelconque ?`,
+String.raw`1) Passer de $n$ à $n+1$ coupe chaque intervalle $[i2^{-n},(i+1)2^{-n}[$ en deux : $f_{n+1}(x)=f_n(x)$ ou $f_n(x)+2^{-(n+1)}$ (et $f_{n+1}\ge n$ sur $A_n$), donc la suite est croissante. Si $f(x)<n_0$, alors pour $n\ge n_0$ : $0\le f(x)-f_n(x)<2^{-n}$, d’où la convergence simple. Si $f$ est majorée, la convergence est uniforme ; sinon elle ne l’est pas en général.<br>2) Si $h$ est borélienne, les $A_n$ et $B_{n,i}$ sont des boréliens (images réciproques de $[n,+\infty[$ et $[i2^{-n},(i+1)2^{-n}[$), donc $f_n$ est étagée borélienne.<br>3) On écrit $h=h^+-h^-$ et on applique 2) aux fonctions boréliennes $h^+$ et $h^-$ (ou on adapte la construction avec des indices $i$ négatifs).`, "TD 3 · Ex. III.5"),
+EXO("t3-7", "proba", "Loi binomiale et assurance", ["Mesure de probabilité", "Variable aléatoire", "Loi d’une VA"],
+String.raw`$20\,\%$ des assurés ont leur permis depuis moins de 5 ans (« jeunes conducteurs »). La probabilité d’avoir un accident dans l’année vaut $0{,}4$ pour un jeune conducteur et $0{,}125$ pour les autres.<br>1) On choisit 10 jeunes conducteurs : probabilité qu’au moins un soit accidenté ?<br>2) Même question avec 10 conducteurs de plus de 5 ans.<br>3) Même question avec 10 assurés pris au hasard.`,
+String.raw`1) Le nombre d’accidentés suit une loi binomiale $\mathcal{B}(10;0{,}4)$ : $P(X\ge1)=1-0{,}6^{10}\approx0{,}994$.<br>2) $\mathcal{B}(10;0{,}125)$ : $1-0{,}875^{10}\approx0{,}74$.<br>3) Formule des probabilités totales : $P(A)=0{,}4\times0{,}2+0{,}125\times0{,}8=0{,}18$. Le nombre d’accidentés suit $\mathcal{B}(10;0{,}18)$ : $1-0{,}82^{10}\approx0{,}86$.`, "TD 3 · Ex. III.7"),
+/* ===== TD 4 : mesure, intégrale ===== */
+EXO("t4-1", "mesure", "Mesure de comptage sur ℕ", ["Mesure de comptage", "Convergence monotone", "Intégrale de Lebesgue"],
+String.raw`Sur $\Omega=\mathbb{N}$ muni de $\mathcal{P}(\mathbb{N})$ et de la mesure de comptage $\nu$ :<br>1) Montrer que toute fonction $f:\mathbb{N}\to\mathbb{R}$ est mesurable.<br>2) Pour $f\ge0$, montrer que $\sum_{k=0}^nf(k)\mathbf{1}_{\{k\}}\uparrow f$ et en déduire $\int f\,d\nu$.<br>3) Quelles fonctions sont intégrables ?<br>4) Pour des réels positifs $(x_{i,j})$, montrer que $\sum_i\sum_jx_{i,j}=\sum_j\sum_ix_{i,j}$.`,
+String.raw`1) Toute partie de $\mathbb{N}$ est dans $\mathcal{P}(\mathbb{N})$, donc $f^{-1}(B)\in\mathcal{P}(\mathbb{N})$.<br>2) $f_n=\sum_{k\le n}f(k)\mathbf{1}_{\{k\}}$ est croissante et $f_n(p)=f(p)$ dès que $n\ge p$. Ce sont des fonctions étagées positives, donc par convergence monotone $\int f\,d\nu=\lim_n\sum_{k=0}^nf(k)\,\nu(\{k\})=\sum_{k=0}^{+\infty}f(k)$.<br>3) $f$ est intégrable si et seulement si $\sum|f(k)|<+\infty$ (série absolument convergente).<br>4) Pour $i$ fixé, $f_i(j)=x_{i,j}$ est positive mesurable ; par convergence monotone $\int\sum_if_i\,d\nu=\sum_i\int f_i\,d\nu$, c’est-à-dire $\sum_j\sum_ix_{i,j}=\sum_i\sum_jx_{i,j}$.`, "TD 4 · Ex. IV.1"),
+EXO("t4-2", "mesure", "Inégalité de Markov", ["Inégalité de Markov", "Intégrale de Lebesgue"],
+String.raw`Soit $(E,\mathcal{F},\mu)$ un espace mesuré et $f$ mesurable.<br>1) Montrer que pour tout $\alpha>0$, $\mu(\{|f|>\alpha\})\le\dfrac1\alpha\displaystyle\int_E|f|\,d\mu$.<br>2) En déduire que si $f\in L^1$, alors $\mu(\{f=+\infty\})=0$. La réciproque est-elle vraie ?`,
+String.raw`1) Avec $E_\alpha=\{|f|>\alpha\}$ : $\int|f|\,d\mu\ge\int|f|\mathbf{1}_{E_\alpha}\,d\mu\ge\alpha\,\mu(E_\alpha)$.<br>2) Pour tout $n$, $\mu(\{f=+\infty\})\le\mu(\{|f|\ge n\})\le\frac1n\int|f|\,d\mu\to0$.<br>La réciproque est fausse : une constante non nulle sur un espace de mesure infinie est finie partout mais non intégrable.`, "TD 4 · Ex. IV.2"),
+EXO("t4-3", "mesure", "Mesure image", ["Loi d’une VA", "Fonctions étagées", "Convergence monotone"],
+String.raw`Soit $f:(E,\mathcal{E})\to(F,\mathcal{F})$ mesurable et $\nu$ une mesure sur $\mathcal{E}$. On pose $\nu_f(B)=\nu(f^{-1}(B))$ pour $B\in\mathcal{F}$.<br>1) Montrer que $\nu_f$ est une mesure.<br>2) Montrer que pour $\varphi:F\to\mathbb{R}_+$ mesurable, $\displaystyle\int_F\varphi\,d\nu_f=\int_E\varphi\circ f\,d\nu$.`,
+String.raw`1) $\nu_f(\varnothing)=0$ et, comme $f^{-1}$ transforme des réunions disjointes en réunions disjointes, $\nu_f$ est $\sigma$-additive (c’est ce qui montre que la loi d’une variable aléatoire est une mesure de probabilité).<br>2) On suit la construction de l’intégrale : pour $\varphi=\mathbf{1}_B$, $\int\mathbf{1}_B\,d\nu_f=\nu(f^{-1}(B))=\int\mathbf{1}_B\circ f\,d\nu$ ; par linéarité pour les fonctions étagées positives, puis par convergence monotone pour $\varphi\ge0$ mesurable.`, "TD 4 · Ex. IV.3"),
+EXO("t4-4", "mesure", "Construction de mesures", ["Densité", "Convergence monotone"],
+String.raw`Soit $(E,\mathcal{F},\mu)$ un espace mesuré et $f\ge0$ mesurable. Pour $A\in\mathcal{F}$, on pose $\nu(A)=\displaystyle\int_Af\,d\mu$. Justifier que $\nu$ est une mesure.`,
+String.raw`$\nu(A)\in[0,+\infty]$ est bien défini car $\mathbf{1}_Af\ge0$ est mesurable, et $\nu(\varnothing)=0$. Soit $(A_n)$ disjoints et $A=\bigcup A_n$. La suite $\mathbf{1}_{\bigcup_{n\le N}A_n}f=\sum_{n\le N}\mathbf{1}_{A_n}f$ est croissante en $N$, de limite $\mathbf{1}_Af$ ; par convergence monotone, $\nu(A)=\sum_n\nu(A_n)$.`, "TD 4 · Ex. IV.4"),
+EXO("t4-5", "proba", "Un univers à trois éléments", ["Mesure de probabilité", "Variable aléatoire", "Loi d’une VA"],
+String.raw`Soit $\Omega=\{\omega_1,\omega_2,\omega_3\}$ muni de $\mathcal{P}(\Omega)$.<br>1) Existe-t-il une probabilité $P$ avec $P(\{\omega_1\})=P(\{\omega_2\})=P(\{\omega_3\})$ ?<br>2) On pose $X(\omega_1)=1,X(\omega_2)=2,X(\omega_3)=3$ et $Y(\omega_1)=2,Y(\omega_2)=3,Y(\omega_3)=1$. Montrer que $X$ et $Y$ sont des variables aléatoires de même loi, puis déterminer les lois de $X+Y$ et $XY$.`,
+String.raw`1) Oui : une probabilité sur un ensemble fini est déterminée par ses valeurs sur les singletons, ici $\frac13$ chacun.<br>2) Avec la tribu $\mathcal{P}(\Omega)$, toute application est mesurable. $P(X=k)=P(Y=k)=\frac13$ pour $k=1,2,3$. On a $(X+Y)(\omega_i)=3,5,4$ et $(XY)(\omega_i)=2,6,3$ : $X+Y$ prend les valeurs $3,4,5$ et $XY$ les valeurs $2,3,6$, chacune avec probabilité $\frac13$.`, "TD 4 · Ex. IV.5"),
+/* ===== TD 5 : mesure et intégrale de Lebesgue ===== */
+EXO("t5-1", "mesure", "Attention aux interversions limite / intégrale", ["Convergence monotone", "Convergence dominée", "Intégrale de Lebesgue"],
+String.raw`Sur $(\mathbb{R},\mathcal{B}(\mathbb{R}),\lambda)$ :<br>(a) $f_n=\mathbf{1}_{[0,n]}$ : limite simple $f$ ? $\int f\,d\lambda$ ? Le théorème de convergence monotone s’applique-t-il ?<br>(b) $f_n=\frac1n\mathbf{1}_{[n,\infty[}$ : comparer $\lim\int f_n\,d\lambda$ et $\int\lim f_n\,d\lambda$.<br>(c) $f_n=\frac1n\mathbf{1}_{[0,n]}$ : montrer que $f_n\to0$ uniformément mais $\lim\int f_n\,d\lambda\neq\int\lim f_n\,d\lambda$.`,
+String.raw`(a) $f_n\to f=\mathbf{1}_{\mathbb{R}_+}$ avec $\int f\,d\lambda=+\infty$ ; la suite est croissante et positive, le théorème de convergence monotone s’applique.<br>(b) $\int f_n\,d\lambda=+\infty$ pour tout $n$ donc la limite vaut $+\infty$, alors que $\lim f_n=0$ (limite uniforme) est d’intégrale $0$. La suite est décroissante : le théorème de convergence monotone ne s’applique pas (il faudrait $\int f_1\,d\lambda<\infty$).<br>(c) $\|f_n-0\|_\infty=\frac1n\to0$ mais $\int f_n\,d\lambda=1\neq0$. La suite n’est pas monotone, et n’est dominée par aucune fonction intégrable : aucun théorème ne s’applique.`, "TD 5 · Ex. V.1"),
+EXO("t5-2", "mesure", "Mesure définie par sa densité", ["Densité", "Convergence monotone"],
+String.raw`Soit $f:\mathbb{R}\to\mathbb{R}_+$ mesurable et $\mu$ une mesure sur $(\mathbb{R},\mathcal{B}(\mathbb{R}))$.<br>1) On suppose $\int\varphi\,d\mu=\int\varphi f\,d\lambda$ pour toute $\varphi\ge0$ mesurable. Que vaut $\mu(A)$ ?<br>2) Même hypothèse, mais seulement pour $\varphi$ continue bornée positive. Que vaut $\mu(]a,b[)$ ?`,
+String.raw`1) Avec $\varphi=\mathbf{1}_A$ : $\mu(A)=\int_Af\,d\lambda$.<br>2) On approche $\mathbf{1}_{]a,b[}$ par une suite croissante de fonctions continues bornées, par exemple $\varphi_n(x)=\min\big(1,n\,d(x,]a,b[^c)\big)$. Par convergence monotone, $\mu(]a,b[)=\lim\int\varphi_n\,d\mu=\lim\int\varphi_nf\,d\lambda=\int_{]a,b[}f\,d\lambda$.`, "TD 5 · Ex. V.2"),
+EXO("t5-4", "mesure", "Interversion entre limite et intégrale", ["Convergence dominée", "Intégrale de Lebesgue", "Suite"],
+String.raw`1) Avec $f_n=\mathbf{1}_{[n,n+1]}$, étudier la convergence de $(f_n)$ puis de $\int f_n\,d\lambda$. Que conclure ?<br>2) Étudier la convergence de $u_n=\displaystyle\int_{]0,+\infty[}\frac{\sin(t^n)}{t^n(1+t)}\,\lambda(dt)$.`,
+String.raw`1) $f_n\to0$ simplement (donc p.p.) mais $\int f_n\,d\lambda=1$ pour tout $n$ : la limite des intégrales ($1$) diffère de l’intégrale de la limite ($0$).<br>2) On coupe en $]0,1[$ et $]1,+\infty[$. Sur $]0,1[$, $\Big|\dfrac{\sin(t^n)}{t^n(1+t)}\Big|\le\dfrac1{1+t}$ (intégrable) et $\dfrac{\sin(t^n)}{t^n}\to1$ : par convergence dominée, $I_n\to\int_0^1\dfrac{dt}{1+t}=\ln2$. Sur $]1,+\infty[$ le terme tend vers $0$ et est dominé par $\dfrac1{t(1+t)}$, intégrable : $J_n\to0$. Donc $u_n\to\ln2$.`, "TD 5 · Ex. V.4"),
+EXO("t5-5", "mesure", "Intégrale d’une fonction continue sur un segment", ["Intégrale de Lebesgue", "Fonctions étagées", "Convergence dominée"],
+String.raw`Soit $f$ continue sur $[a,b]$, $a_{k,n}=a+k\frac{b-a}n$ et $f_n=\sum_{k=1}^nf(a_{k,n})\mathbf{1}_{]a_{k-1,n},a_{k,n}]}$.<br>1) Calculer $\int_{[a,b]}f_n\,d\lambda$ et montrer sa convergence vers $\int_a^bf(x)\,dx$.<br>2) Montrer que $\int_{[a,b]}f_n\,d\lambda\to\int_{[a,b]}f\,d\lambda$.<br>3) Conclure.`,
+String.raw`1) $f_n$ est étagée : $\int f_n\,d\lambda=\sum_kf(a_{k,n})(a_{k,n}-a_{k-1,n})$ est une somme de Riemann, qui converge vers $\int_a^bf(x)\,dx$ car $f$ est continue.<br>2) Les $f_n$ sont mesurables, convergent simplement vers $f$ (continuité uniforme de $f$) et sont dominées par $\|f\|_\infty\mathbf{1}_{[a,b]}$, intégrable : convergence dominée.<br>3) Unicité de la limite : $\int_a^bf(x)\,dx=\int_{[a,b]}f\,d\lambda$.`, "TD 5 · Ex. V.5"),
+EXO("t5-6", "mesure", "Calcul de l’intégrale de Gauss", ["Convergence dominée", "Intégrale de Lebesgue", "Dérivée"],
+String.raw`On pose $F(x)=\Big(\displaystyle\int_{[0,x]}e^{-t^2}\lambda(dt)\Big)^2$ et $G(x)=\displaystyle\int_{[0,1]}\frac{e^{-x^2(1+t^2)}}{1+t^2}\,\lambda(dt)$.<br>1) Montrer que $F$ est dérivable et calculer $F'$.<br>2) Montrer que $G$ est dérivable et calculer $G'$.<br>3) En déduire $F+G$.<br>4) Calculer $\lim_{x\to+\infty}G(x)$.<br>5) En déduire $\displaystyle\int_0^{+\infty}e^{-t^2}dt$.`,
+String.raw`1) $t\mapsto e^{-t^2}$ est continue, donc $F$ est dérivable et $F'(x)=2e^{-x^2}\displaystyle\int_{[0,x]}e^{-t^2}\lambda(dt)$.<br>2) Théorème de dérivation sous l’intégrale : pour $x\in]a,b[$ et $t\in[0,1]$, $\Big|\dfrac{\partial}{\partial x}\dfrac{e^{-x^2(1+t^2)}}{1+t^2}\Big|=2|x|e^{-x^2(1+t^2)}\le2\max(|a|,|b|)$, intégrable sur $[0,1]$. Donc $G'(x)=-2xe^{-x^2}\displaystyle\int_{[0,1]}e^{-(xt)^2}\lambda(dt)=-2e^{-x^2}\int_{[0,x]}e^{-u^2}\lambda(du)$ (avec $u=xt$).<br>3) $F'+G'=0$, donc $F+G$ est constante, égale à $F(0)+G(0)=\displaystyle\int_0^1\frac{dt}{1+t^2}=\frac\pi4$.<br>4) $0\le\dfrac{e^{-x^2(1+t^2)}}{1+t^2}\le1$ et la limite simple est $0$ : par convergence dominée, $G(x)\to0$.<br>5) En faisant $x\to+\infty$ : $\Big(\displaystyle\int_0^{+\infty}e^{-t^2}dt\Big)^2=\dfrac\pi4$, donc $\displaystyle\int_0^{+\infty}e^{-t^2}dt=\dfrac{\sqrt\pi}2$.`, "TD 5 · Ex. V.6"),
+EXO("t5-7", "mesure", "La fonction indicatrice de ℚ", ["Mesure de Lebesgue", "Intégrale de Lebesgue", "Fonctions étagées"],
+String.raw`1) Montrer que $\mathbf{1}_{\mathbb{Q}}$ n’est pas continue par morceaux ni intégrable au sens de Riemann.<br>2) Montrer que $\mathbb{Q}$ est négligeable ($\lambda(\mathbb{Q})=0$), puis prouver l’existence de $\displaystyle\int_{\mathbb{R}}\mathbf{1}_{\mathbb{Q}}\,d\lambda$ et la calculer.`,
+String.raw`1) Une fonction continue par morceaux a des limites à droite et à gauche en tout point, ce que $\mathbf{1}_{\mathbb{Q}}$ n’a nulle part. Pour Riemann sur $[0,1]$ : toute fonction en escalier $\varphi\ge\mathbf{1}_{\mathbb{Q}}$ vérifie $\int\varphi\ge1$ (densité de $\mathbb{Q}$) et toute $\varphi\le\mathbf{1}_{\mathbb{Q}}$ vérifie $\int\varphi\le0$ (densité de $\mathbb{R}\setminus\mathbb{Q}$) : les intégrales supérieure ($1$) et inférieure ($0$) diffèrent.<br>2) $\mathbb{Q}$ est dénombrable donc $\lambda(\mathbb{Q})=\sum_q\lambda(\{q\})=0$. $\mathbf{1}_{\mathbb{Q}}$ est étagée positive (borélienne), donc intégrable, et $\displaystyle\int_{\mathbb{R}}\mathbf{1}_{\mathbb{Q}}\,d\lambda=\lambda(\mathbb{Q})=0$.`, "TD 5 · Ex. V.7"),
+/* ===== TD 6 : probabilités et mesure ===== */
+EXO("t6-1", "proba", "Calculs d’espérance", ["Espérance", "Théorème de transfert", "Loi gaussienne"],
+String.raw`1) Pour $p\in]0,1[$, soit $\mu$ la mesure de probabilité sur $\mathbb{R}$ proportionnelle à $\sum_{n\ge0}p^n\delta_n$. Justifier son existence et déterminer l’espérance d’une variable de loi $\mu$.<br>2) Soit $X\sim\mathcal{N}(m,\sigma^2)$ et $U=\dfrac{X-m}\sigma$. Quelle est la loi de $U$ ? Déterminer la loi de $Y=U^2$ (on pourra calculer $E[h(Y)]$ pour $h$ borélienne bornée).`,
+String.raw`1) $\nu=\sum p^n\delta_n$ a pour masse totale $\sum p^n=\frac1{1-p}$, donc $\mu=(1-p)\nu$ est une probabilité. Par le théorème de transfert, $E[Z]=(1-p)\sum_nnp^n=(1-p)\dfrac{p}{(1-p)^2}=\dfrac p{1-p}$ (en dérivant $\sum p^n=\frac1{1-p}$).<br>2) $P(U\le u)=P(X\le m+\sigma u)=\dfrac1{\sqrt{2\pi}}\displaystyle\int_{-\infty}^ue^{-t^2/2}dt$ : $U\sim\mathcal{N}(0,1)$. Pour $h$ borélienne bornée, $E[h(Y)]=\displaystyle\int h(u^2)\frac{e^{-u^2/2}}{\sqrt{2\pi}}\,du$ ; on coupe en $]-\infty,0[$ et $]0,+\infty[$ et on pose $u=\mp\sqrt v$ : $E[h(Y)]=\displaystyle\int_0^{+\infty}h(v)\frac{e^{-v/2}}{\sqrt{2\pi v}}\,dv$. Donc $Y$ a pour densité $y\mapsto\dfrac{e^{-y/2}}{\sqrt{2\pi y}}\mathbf{1}_{\mathbb{R}_+^*}(y)$.`, "TD 6 · Ex. VI.1"),
+EXO("t6-2", "proba", "Densité de probabilité, loi log-normale", ["Densité", "Loi gaussienne", "Fonction de répartition"],
+String.raw`Soit $X$ une variable aléatoire dont la loi est proportionnelle à $e^{-x^2/2}\lambda(dx)$. Montrer que $Y=e^X$ est une variable aléatoire admettant une densité de probabilité.`,
+String.raw`$X\sim\mathcal{N}(0,1)$, et $Y=e^X$ est mesurable (composée avec une fonction continue). Pour $y>0$, $P(Y\le y)=P(X\le\ln y)=\Phi(\ln y)$ et, avec le changement de variable $z=e^t$, $P(Y\le y)=\dfrac1{\sqrt{2\pi}}\displaystyle\int_0^y\frac1z\,e^{-(\ln z)^2/2}dz$. Comme $P(Y\le y)=0$ pour $y\le0$, $Y$ a pour densité $z\mapsto\dfrac1{\sqrt{2\pi}}\mathbf{1}_{\mathbb{R}_+}(z)\dfrac1z\,e^{-(\ln z)^2/2}$.`, "TD 6 · Ex. VI.2"),
+EXO("t6-3", "proba", "Égalité presque sûre et même loi", ["Loi d’une VA", "Variable aléatoire", "Loi gaussienne"],
+String.raw`Montrer que si $X$ et $Y$ sont deux variables aléatoires réelles presque sûrement égales, alors elles ont la même loi. Montrer que la réciproque est fausse.`,
+String.raw`Pour tout borélien $A$, $P(X\in A)=E[\mathbf{1}_A(X)]=E[\mathbf{1}_A(Y)]=P(Y\in A)$ car $\mathbf{1}_A(X)=\mathbf{1}_A(Y)$ presque sûrement. Contre-exemple : $X\sim\mathcal{N}(0,1)$ et $Y=-X$ ont la même loi (densité paire) mais $P(X=Y)=P(X=0)=0\ne1$. (Autre exemple : $X\sim\mathrm{Bernoulli}(\frac12)$ et $Y=1-X$.)`, "TD 6 · Ex. VI.3"),
+EXO("t6-4", "proba", "Sous-tribus indépendantes", ["Indépendance des VA", "Fonction de répartition", "Variable aléatoire"],
+String.raw`Soient $\mathcal{G},\mathcal{H}$ deux sous-tribus indépendantes de $\mathcal{F}$ (i.e. $P(A\cap B)=P(A)P(B)$ pour $A\in\mathcal{G}$, $B\in\mathcal{H}$). Montrer que si $X$ est à la fois $\mathcal{G}$-mesurable et $\mathcal{H}$-mesurable, alors $X$ est constante presque sûrement.`,
+String.raw`Si $A\in\mathcal{G}\cap\mathcal{H}$, alors $P(A)=P(A\cap A)=P(A)^2$, donc $P(A)\in\{0,1\}$. Pour tout $x$, $\{X\le x\}\in\mathcal{G}\cap\mathcal{H}$, donc $F(x)=P(X\le x)\in\{0,1\}$. Soit $x_0=\sup\{x : F(x)=0\}$ : $F=0$ avant $x_0$ et $F=1$ après, donc $P(X=x_0)=F(x_0)-F(x_0^-)=1$.`, "TD 6 · Ex. VI.4"),
+EXO("t6-6", "proba", "Durée de vie d’un disque dur", ["Loi exponentielle", "Espérance", "Variance", "Fonction de répartition"],
+String.raw`La durée de vie $X$ (en années) d’un disque dur suit une loi exponentielle de moyenne $4$.<br>1) Probabilité qu’il fonctionne plus de $4$ ans ?<br>2) Probabilité qu’il fonctionne au moins $6$ ans sachant qu’il a déjà fonctionné $5$ ans ?<br>3) Probabilité que la durée de vie soit comprise entre $E[X]-\sigma(X)$ et $E[X]+\sigma(X)$ ?<br>4) Pendant combien de temps $50\,\%$ des disques fonctionnent-ils sans défaillance ?<br>5) Période de garantie optimale pour remplacer moins de $15\,\%$ des disques ?`,
+String.raw`On a $\lambda=\frac14$, $P(X>t)=e^{-t/4}$ et $E[X]=\sigma(X)=4$.<br>1) $P(X>4)=e^{-1}\approx0{,}37$.<br>2) Loi sans mémoire : $P(X>6\mid X>5)=P(X>1)=e^{-1/4}\approx0{,}78$.<br>3) $P(0\le X\le8)=1-e^{-2}\approx0{,}86$.<br>4) $P(X>t)=\frac12$ donne la médiane $t=4\ln2\approx2{,}8$ ans.<br>5) On veut $P(X<t)\le0{,}15$, i.e. $1-e^{-t/4}\le0{,}15$, soit $t\le-4\ln(0{,}85)\approx0{,}65$ an (environ $8$ mois).<br><i>Correction rédigée par Claude (absente du corrigé fourni) : à vérifier.</i>`, "TD 6 · Ex. VI.6"),
+/* ===== TD 7 : mesures produits ===== */
+EXO("t7-1", "mesure", "Intégrabilité", ["Mesure produit", "Convergence monotone", "Intégrale de Lebesgue"],
+String.raw`1) La fonction $g(x,y,z)=\dfrac1{1-xyz}$ est-elle intégrable sur $]0,1[^3$ ?<br>2) Pour quelles valeurs de $\alpha$ la fonction $h(x,y)=\dfrac1{(x^2+y^2)^\alpha}$ est-elle intégrable sur $D=\{(x,y)\in]0,+\infty[^2 : x^2+y^2<1\}$ ?`,
+String.raw`1) $g$ est mesurable : limite simple de $\sum_{n\le N}(xyz)^n\mathbf{1}_{]0,1[^3}$, mesurables (continue fois indicatrice). Comme $g\ge0$, Tonelli donne $\int g=\sum_{n\ge0}\dfrac1{(n+1)^3}<+\infty$ (car $\int_0^1x^n\,dx=\frac1{n+1}$, en itérant sur $x,y,z$). Donc $g$ est intégrable.<br>2) En coordonnées polaires $\varphi(r,\theta)=(r\cos\theta,r\sin\theta)$ (jacobien $r$) : $\displaystyle\int_Dh=\int_{]0,1[\times]0,\pi/2[}\frac{dr\,d\theta}{r^{2\alpha-1}}=\frac\pi2\int_0^1r^{1-2\alpha}dr$. Cette intégrale converge si et seulement si $2\alpha-1<1$, c’est-à-dire $\alpha<1$.`, "TD 7 · Ex. VII.1"),
+EXO("t7-2", "mesure", "Graphe d’une fonction borélienne", ["Mesure produit", "Fonction borélienne", "Mesure de Lebesgue"],
+String.raw`Soit $f:\mathbb{R}^2\to\mathbb{R}$ borélienne et $\Gamma=\{(x,f(x)) : x\in\mathbb{R}^2\}\subset\mathbb{R}^3$. Montrer que $\Gamma$ est un borélien, puis que $\lambda^{(3)}(\Gamma)=0$.`,
+String.raw`$\varphi(x,y)=f(x)-y$ est borélienne sur $\mathbb{R}^2\times\mathbb{R}$ et $\Gamma=\varphi^{-1}(\{0\})$ est un borélien. Par Tonelli, $\lambda^{(3)}(\Gamma)=\displaystyle\int_{\mathbb{R}^2}\Big(\int_{\mathbb{R}}\mathbf{1}_\Gamma(x_1,x_2,y)\,\lambda(dy)\Big)\lambda^{(2)}(dx)=\int_{\mathbb{R}^2}\lambda(\{f(x_1,x_2)\})\,\lambda^{(2)}(dx)=0$ car $\lambda(\{y\})=0$ pour tout $y$.`, "TD 7 · Ex. VII.2"),
+EXO("t7-3", "mesure", "Lemme de Riemann–Lebesgue", ["Transformée de Fourier", "Espace L¹", "Fonctions étagées"],
+String.raw`1) Si $f$ est en escalier sur $[a,b]$, montrer que $\int_a^bf(x)\cos(nx)\,dx\to0$. Étendre aux fonctions réglées.<br>2) Si $f$ est $C^\infty$ à support compact dans un intervalle $I$, montrer que $\int_If(x)\cos(nx)\,\lambda(dx)\to0$. Étendre à $f\in L^1(I)$ (même résultat avec $\sin$).`,
+String.raw`1) Pour $f=\sum\alpha_i\mathbf{1}_{]a_{i-1},a_i[}$ (plus des valeurs en un nombre fini de points), $\int_a^bf\cos(nx)\,dx=\sum_i\alpha_i\dfrac{\sin(na_i)-\sin(na_{i-1})}n\to0$. Pour $f$ réglée, on utilise la densité des fonctions en escalier pour $\|\cdot\|_\infty$ : on choisit $\varphi$ en escalier avec $\|f-\varphi\|_\infty<\frac\varepsilon{2(b-a)}$ ; alors $\big|\int f\cos(nx)\big|\le\frac\varepsilon2+\big|\int\varphi\cos(nx)\big|\le\varepsilon$ pour $n$ grand.<br>2) Si le support de $\varphi$ est dans $[a,b]$, c’est le cas 1), ou bien une intégration par parties : $\big|\int\varphi\cos(nx)\big|=\frac1n\big|\int\varphi'\sin(nx)\big|\le\frac{b-a}n\|\varphi'\|_\infty$. Pour $f\in L^1(I)$, par densité des fonctions $C^\infty$ à support compact dans $L^1$, il existe $\varphi$ avec $\|f-\varphi\|_1\le\frac\varepsilon2$, d’où $\big|\int_If\cos(nx)\big|\le\|f-\varphi\|_1+\big|\int_I\varphi\cos(nx)\big|\le\varepsilon$ pour $n$ grand.`, "TD 7 · Ex. VII.3"),
+EXO("t7-4", "mesure", "Une fonction de deux variables non intégrable", ["Mesure produit", "Convergence monotone"],
+String.raw`La fonction $f$ définie par $f(0,0)=0$ et $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ est-elle intégrable sur $[0,1]^2$ ?`,
+String.raw`$f$ est mesurable : limite simple des fonctions continues $f_n=\dfrac{x^2-y^2}{(x^2+y^2)^2+1/n}$. Pour $y\ne0$, $\displaystyle\int_{[0,1]}f(x,y)\,\lambda(dx)=-\frac1{1+y^2}$, d’où $\displaystyle\int_{[0,1]}\int_{[0,1]}f\,\lambda(dx)\lambda(dy)=-\frac\pi4$. Par symétrie, $\displaystyle\int\int f\,\lambda(dy)\lambda(dx)=+\frac\pi4$. Ces deux valeurs contredisent le théorème de Fubini : $f$ n’est pas intégrable sur $[0,1]^2$.`, "TD 7 · Ex. VII.4"),
+EXO("t7-5", "proba", "Moment et queue de distribution", ["Espérance", "Densité", "Mesure produit"],
+String.raw`Soit $X$ une variable aléatoire positive de densité $f$. Montrer que pour tout $r>0$, $E[X^r]=\displaystyle\int_{\mathbb{R}_+}r\,x^{r-1}P(X>x)\,\lambda(dx)$.`,
+String.raw`Comme $P(X>x)=\int_{]x,+\infty[}f(y)\,\lambda(dy)$, le théorème de Tonelli (fonctions positives) donne $\displaystyle\int_{\mathbb{R}_+}rx^{r-1}\Big(\int_{]x,+\infty[}f(y)\,\lambda(dy)\Big)\lambda(dx)=\int_{\mathbb{R}_+}f(y)\Big(\int_{[0,y[}rx^{r-1}\lambda(dx)\Big)\lambda(dy)=\int_{\mathbb{R}_+}y^rf(y)\,\lambda(dy)=E[X^r]$, par le théorème de transfert.`, "TD 7 · Ex. VII.5"),
+EXO("t7-6", "mesure", "Calcul d’intégrales simples", ["Mesure produit", "Intégrale de Lebesgue", "Primitive"],
+String.raw`Soient $0<a<b$.<br>1) Calculer $\displaystyle\int_{[a,b]}e^{-xy}\lambda(dy)$ et en déduire $I=\displaystyle\int_{\mathbb{R}_+}\frac{e^{-ax}-e^{-bx}}x\,\lambda(dx)$.<br>2) Adapter la méthode pour calculer $J=\displaystyle\int_0^{+\infty}\frac{\cos(ax)-\cos(bx)}x\,dx$.`,
+String.raw`1) $\int_{]a,b[}e^{-xy}\lambda(dy)=\dfrac{e^{-ax}-e^{-bx}}x$, donc $I=\displaystyle\int_{]0,+\infty[}\int_{]a,b[}e^{-xy}\lambda(dy)\lambda(dx)$. Par Tonelli, $I=\displaystyle\int_{]a,b[}\int_{]0,+\infty[}e^{-xy}\lambda(dx)\lambda(dy)=\int_a^b\frac{dy}y=\ln\frac ba$.<br>2) $\int_a^b\sin(xy)\,dy=\dfrac{\cos(ax)-\cos(bx)}x$. Sur $]0,L[\times]a,b[$, $|\sin(xy)|\le1$ donc la fonction est intégrable ; par Fubini, $\displaystyle\int_0^L\frac{\cos(ax)-\cos(bx)}xdx=\int_a^b\frac{1-\cos(Ly)}y\,dy=\ln\frac ba-\int_a^b\frac{\cos(Ly)}y\,dy$. Par le lemme de Riemann–Lebesgue le dernier terme tend vers $0$ quand $L\to+\infty$ : $J=\ln\dfrac ba$.`, "TD 7 · Ex. VII.6"),
+EXO("t7-7", "mesure", "Calcul d’une intégrale classique", ["Mesure produit", "Convergence dominée", "Intégrale de Lebesgue"],
+String.raw`Soit $a>0$ et $D_a=]0,a[\times]0,+\infty[$.<br>1) Montrer que $f(u,v)=\dfrac{\sin u}ue^{-v}$ est intégrable sur $D_a$.<br>2) Montrer que $T(x,y)=(x,xy)$ est un difféomorphisme de $D_a$ sur lui-même.<br>3) Montrer que $g(x,y)=e^{-xy}\sin x$ est intégrable sur $D_a$ et comparer son intégrale à celle de $f$.<br>4) Exprimer $\displaystyle\int_0^a\frac{\sin u}u\,du$ avec $\displaystyle\int_0^{+\infty}\frac{e^{-ay}}{1+y^2}dy$ et $\displaystyle\int_0^{+\infty}\frac{ye^{-ay}}{1+y^2}dy$.<br>5) En déduire l’existence et la valeur de $\displaystyle\int_0^{+\infty}\frac{\sin u}u\,du$.`,
+String.raw`1) $|f|\le e^{-v}$ sur $D_a$ et $\int\int e^{-v}\,du\,dv=a<+\infty$ : $f$ est intégrable (Tonelli).<br>2) $T^{-1}(u,v)=(u,v/u)$, $T$ est $C^\infty$ de jacobien $x\ne0$ : c’est un $C^\infty$-difféomorphisme de $D_a$ sur $D_a$.<br>3) Par changement de variable, $\displaystyle\int_{D_a}f=\int_{D_a}x\,f(x,xy)\,dx\,dy=\int_{D_a}g$ (en valeur absolue pour l’intégrabilité de $g$).<br>4) $\displaystyle\int_0^a\frac{\sin x}x\,dx=\int_{D_a}f=\int_{D_a}g=\int_0^{+\infty}\!\!\int_0^ae^{-xy}\sin x\,dx\,dy$, d’où $\displaystyle\int_0^a\frac{\sin x}x\,dx=\frac\pi2-\cos a\int_0^{+\infty}\frac{e^{-ay}}{1+y^2}dy-\sin a\int_0^{+\infty}\frac{ye^{-ay}}{1+y^2}dy$.<br>5) Par convergence dominée, les deux intégrales de droite tendent vers $0$ quand $a\to+\infty$ : $\displaystyle\int_0^{+\infty}\frac{\sin x}x\,dx=\frac\pi2$.`, "TD 7 · Ex. VII.7"),
+EXO("t7-8", "proba", "Loi d’un quotient", ["Densité", "Loi d’une VA", "Mesure produit"],
+String.raw`Soient $X$ et $Y$ deux variables aléatoires réelles dont la loi jointe admet la densité $f:\mathbb{R}\times\mathbb{R}\to\mathbb{R}_+$. Déterminer la loi de $Y/X$.`,
+String.raw`Soit $U=Y/X$. Pour $B$ borélien, $P(U\in B)=\displaystyle\int_{\mathbb{R}^*\times\mathbb{R}}\mathbf{1}_B\big(\tfrac yx\big)f(x,y)\,\lambda^{(2)}(dx,dy)$. Le changement de variable $T^{-1}(u,v)=(v,uv)$, difféomorphisme de $\mathbb{R}\times\mathbb{R}^*$ sur $\mathbb{R}^*\times\mathbb{R}$ de jacobien $-v$, donne $P(U\in B)=\displaystyle\int_{\mathbb{R}\times\mathbb{R}^*}\mathbf{1}_B(u)\,f(v,uv)\,|v|\,\lambda^{(2)}(du,dv)$. Par Fubini, $U$ admet pour densité $u\mapsto\displaystyle\int_{\mathbb{R}}f(v,uv)\,|v|\,\lambda(dv)$.`, "TD 7 · Ex. VII.8"),
+/* ===== TD 8 : transformée de Fourier ===== */
+EXO("t8-1", "mesure", "Transformée de Fourier d’une gaussienne", ["Transformée de Fourier", "Loi gaussienne", "Dérivée"],
+String.raw`On note $\mathcal{F}f(y)=\dfrac1{\sqrt{2\pi}}\displaystyle\int_{\mathbb{R}}f(x)e^{-ixy}\lambda(dx)$. Soit $f(x)=e^{-cx^2}$ avec $c>0$.<br>1) Montrer que $f$ admet une transformée de Fourier.<br>2) Trouver une équation différentielle simple vérifiée par $f$, en déduire une équation vérifiée par $\mathcal{F}f$, puis calculer $\mathcal{F}f$.<br>3) Trouver une fonction invariante par $\mathcal{F}$.`,
+String.raw`1) $f\in L^1(\mathbb{R})$ (et aussi $L^2$), donc $\mathcal{F}f$ existe.<br>2) $f'(x)+2cxf(x)=0$. Comme $\mathcal{F}(f')(y)=iy\,\mathcal{F}f(y)$ et $\mathcal{F}(xf)=i\,(\mathcal{F}f)'$, on obtient $iy\,\mathcal{F}f(y)+2ic\,(\mathcal{F}f)'(y)=0$, donc $\mathcal{F}f(y)=K\,e^{-y^2/(4c)}$ avec $K=\mathcal{F}f(0)=\dfrac1{\sqrt{2\pi}}\displaystyle\int e^{-ct^2}dt=\dfrac1{\sqrt{2c}}$. Ainsi $\mathcal{F}\big(x\mapsto e^{-cx^2}\big)(y)=\dfrac1{\sqrt{2c}}\,e^{-y^2/(4c)}$.<br>3) $\mathcal{F}f=f$ si et seulement si $c=\frac12$ : $x\mapsto e^{-x^2/2}$ est invariante par $\mathcal{F}$.`, "TD 8 · Ex. VIII.1"),
+EXO("t8-4", "mesure", "Transformée de Fourier dans L¹", ["Transformée de Fourier", "Espace L¹", "Convergence dominée"],
+String.raw`Dans $L^1=L^1(\mathbb{R})$, $\mathcal{F}$ désigne la transformée de Fourier et $*$ le produit de convolution.<br>1) Montrer qu’il n’existe pas de $f\in L^1$ telle que $\mathcal{F}f=1$.<br>2) Trouver les $f\in L^1$ telles que $f*f=f$.<br>3) Montrer qu’il n’existe pas de $g\in L^1$ telle que $g*f=f$ pour toute $f\in L^1$.<br>4) Si $y\mapsto y\,\mathcal{F}f(y)$ est dans $L^1$, montrer que $\mathcal{F}f\in L^1$, puis que $f$ admet un représentant de classe $C^1$.`,
+String.raw`1) Par le lemme de Riemann–Lebesgue, $\mathcal{F}f(x)\to0$ quand $|x|\to\infty$ pour $f\in L^1$ : la constante $1$ n’est pas une transformée de Fourier.<br>2) $f*f=f$ donne $\sqrt{2\pi}\,(\mathcal{F}f)^2=\mathcal{F}f$, donc $\mathcal{F}f$ vaut $0$ ou $\frac1{\sqrt{2\pi}}$ en chaque point ; étant continue, c’est une constante, et la valeur non nulle est exclue par 1) : $f=0$.<br>3) Si $g*f=f$ pour tout $f$, alors $\sqrt{2\pi}\,\mathcal{F}g\,\mathcal{F}f=\mathcal{F}f$, donc $\mathcal{F}g\equiv\frac1{\sqrt{2\pi}}$, impossible d’après 1).<br>4) $\int|\mathcal{F}f|\le2\|\mathcal{F}f\|_\infty+\|y\,\mathcal{F}f\|_1<+\infty$. Par la formule d’inversion, $f(t)=\frac1{\sqrt{2\pi}}\int\mathcal{F}f(x)e^{itx}\lambda(dx)$ presque partout ; la dérivation sous l’intégrale est justifiée par la domination $|x\,\mathcal{F}f(x)|$ (intégrable), d’où un représentant de classe $C^1$.`, "TD 8 · Ex. VIII.4")
+];
+const exoUi = { u: $("#exoU"), s: $("#exoS"), all: $("#exoAll"), count: $("#exoCount"), list: $("#exoList") };
+exoUi.s.innerHTML = opt("", "Toutes les séances") + [...new Set(EXOS.map(e => e.td))].sort((a, b) => a - b).map(n => opt(n, `TD ${n}`)).join("");
+const exoHTML = e => `<article class="exo" style="--u:${UNIVERS[e.u].color}"><header><h3>${e.titre}</h3><span class="src">${e.source} · ${UNIVERS[e.u].nom}</span></header>
+  <p class="chips">${e.notions.map(n => `<span class="chip s-${stateOf(BY[n])}">${n}</span>`).join(" ")}</p>
+  <div class="txt">${e.enonce}</div>
+  <details><summary>Afficher la correction</summary><div class="txt">${e.correction}</div></details></article>`;
+function renderExamen() {
+  const act = Object.keys(UNIVERS).filter(k => !off.has(k)), sig = act.join();
+  if (exoUi.u.dataset.set !== sig) { const cur = exoUi.u.value; exoUi.u.innerHTML = opt("", "Tous les univers") + act.map(k => opt(k, UNIVERS[k].nom)).join(""); exoUi.u.dataset.set = sig; exoUi.u.value = act.includes(cur) ? cur : ""; }
+  const u = exoUi.u.value, sv = exoUi.s.value, pool = EXOS.filter(e => !off.has(e.u) && (!u || e.u === u) && (!sv || e.td === +sv));
+  const list = pool.filter(e => exoUi.all.checked || e.notions.every(n => unlocked.has(n)));
+  exoUi.count.textContent = `${list.length} exercice${list.length > 1 ? "s" : ""} sur ${pool.length}`;
+  exoUi.list.innerHTML = list.length ? list.map(exoHTML).join("")
+    : `<p class="empty">${pool.length ? "Aucun exercice ne correspond à tes cartes débloquées. Coche « Tout le deck » pour t’entraîner sur toutes les notions." : "Aucun exercice pour l’instant."}</p>`;
+  tex(exoUi.list);
+}
+$("#exoBar").addEventListener("change", renderExamen);
+const pl = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+function renderUniverses() {
+  $("#uniTab").innerHTML = Object.entries(UNIVERS).map(([key, u]) => {
+    const all = CARTES.filter(k => k.u === key), by = r => all.filter(k => k.r === r).length;
+    const deps = [...(DEPS[key] || [])].map(d => UNIVERS[d].nom).join(", "), fixed = key === "globales";
+    return `<label class="uni${off.has(key) ? " off" : ""}" style="--u:${u.color}"><input type="checkbox" data-u="${key}"${off.has(key) ? "" : " checked"}${fixed ? " disabled" : ""}><span class="sw"></span>
+      <span><h3>${u.nom}</h3><p>${u.desc}</p><p>${all.length} cartes : ${pl(by("BASIQUE"), "basique")}, ${pl(by("AVANCE"), "avancée")}, ${pl(by("EXPERT"), "experte")}${by("GENIE") ? `, ${by("GENIE")} génie` : ""}${fixed ? " · toujours actif" : ""}${deps ? ` · nécessite : ${deps}` : ""}</p></span></label>`;
+  }).join("");
+}
+function setUniverse(key, on) {
+  if (key === "globales") return;
+  const also = [];
+  if (on) { off.delete(key); (DEPS[key] || []).forEach(d => { if (off.has(d)) { off.delete(d); also.push(UNIVERS[d].nom); } }); }
+  else { off.add(key); Object.keys(DEPS).forEach(u => { if (DEPS[u].has(key) && !off.has(u)) { off.add(u); also.push(UNIVERS[u].nom); } }); }
+  offStamp = Date.now(); storage.save(); refreshAll();
+  toast(`${UNIVERS[key].nom} ${on ? "activé" : "désactivé"}${also.length ? ` (${on ? "nécessaire" : "dépend de lui"} : ${also.join(", ")}, aussi ${on ? "activé" : "désactivé"})` : ""}`);
+}
+$("#uniTab").addEventListener("change", e => { const cb = e.target.closest("input[data-u]"); if (cb) setUniverse(cb.dataset.u, cb.checked); });
+const TABS = ["accueil", "inventaire", "catalogue", "progression", "spin", "examen", "univers"];
+function route() {
+  const h = location.hash.slice(1), tab = TABS.includes(h) ? h : "accueil";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === tab));
+  document.querySelectorAll("nav a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (tab === "progression") renderTree();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { sfx("nav"); route(); });
+route(); refreshAll(); storage.connect();
+</script>
+</body>
+</html>
