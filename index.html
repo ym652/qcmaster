@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QCMaster – Cartes de maths</title>
-<meta name="claude:search" content="QCMaster est un jeu de cartes de maths à collectionner : chaque carte est une notion (théorie de la mesure, probabilités) qu’on débloque en réussissant un quiz. Un onglet QCM propose des séries de questions plein écran, avec correction à la première erreur. Ressemble à un jeu de révision type flashcards.">
+<meta name="color-scheme" content="dark light">
+<script>try { const t = localStorage.getItem("matheon:theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0e17" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="QCMaster est un jeu de cartes de maths à collectionner : chaque carte est une notion (théorie de la mesure, probabilités) qu’on débloque en réussissant un quiz. Un onglet QCM propose des séries de questions plein écran, avec correction après chaque réponse. Ressemble à un jeu de révision type flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&family=STIX+Two+Text:wght@500;700&display=swap" rel="stylesheet">
@@ -12,13 +16,14 @@
 :root {
   --bg:#f5f3ee; --bg2:#ebe7de; --surface:#ffffff; --text:#1c1b22; --muted:#6a6878; --line:#d9d4c8; --accent:#5b4bdb;
   --glow:rgba(91,75,219,.18);
+  color-scheme:light;
   --font:"Space Grotesk",system-ui,sans-serif; --serif:"Fraunces",Georgia,serif; --math:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); }
+  :root:not([data-theme="light"]) { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); color-scheme:dark; }
 }
-:root[data-theme="dark"] { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); }
+:root[data-theme="dark"] { --bg:#0f0e17; --bg2:#171526; --surface:#1d1b2e; --text:#f1eff8; --muted:#9b97b3; --line:#2f2c47; --accent:#8b7bff; --glow:rgba(139,123,255,.25); color-scheme:dark; }
 html { height:100%; scroll-padding-top:env(safe-area-inset-top,0px); }
 *,*::before,*::after { box-sizing:border-box; }
 body { margin:0; min-height:100%; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.5; }
@@ -137,15 +142,21 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 @keyframes ready { 50% { box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 70%,transparent),0 0 34px var(--accent); } }
 .card[data-s="none"] { background:repeating-linear-gradient(45deg,#4b5563 0 6px,#374151 6px 12px); opacity:.55; }
 .card[data-s="none"] .in { filter:grayscale(1) brightness(.7); }
+.in.mask { position:relative; }
+.card .mask .art { flex:1; height:auto; min-height:0; font-size:42cqw; }
+.card .mask .art.l1 { font-size:58cqw; } .card .mask .art.l2 { font-size:42cqw; } .card .mask .art.l3 { font-size:29cqw; } .card .mask .art.l4 { font-size:21cqw; } .card .mask .art.l5 { font-size:15cqw; }
+.mask .qi { position:absolute; top:8px; left:8px; z-index:1; }
 .lk { position:absolute; left:50%; top:31%; transform:translate(-50%,-50%); z-index:2; font-size:2.4rem; filter:drop-shadow(0 3px 8px rgba(0,0,0,.6)); pointer-events:none; }
+.card[data-s="ready"] .lk { top:50%; font-size:22cqw; opacity:.68; }
+.card.locked .in.mask { filter:none; } .card.locked .mask .art { opacity:1; }
+.flipper .card.locked .in.mask { filter:none; }
 .cp { position:absolute; top:0; right:14px; z-index:3; padding:2px 9px 3px; border-radius:0 0 9px 9px; background:#fff; color:#111; font-size:.72rem; font-weight:800; }
 .chip { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.75rem; font-weight:700; background:var(--bg2); }
 .chip.s-open { background:#16a34a33; color:#16a34a; } .chip.s-ready { background:var(--glow); color:var(--accent); } .chip.s-locked { background:#6b728033; } .chip.s-none { opacity:.7; }
 .note { color:#dc2626; font-weight:700; margin:0 0 12px; }
 #tree { cursor:grab; } #tree.drag { cursor:grabbing; user-select:none; } #tree.drag .node { cursor:grabbing; }
 .l-locked { background:#6b728055; border-color:#6b7280 !important; }
-.card[data-s="ready"]::before,.card[data-s="locked"]::before,.card[data-s="none"]::before { position:absolute; top:0; left:50%; transform:translateX(-50%); z-index:3; padding:2px 10px 3px; border-radius:0 0 9px 9px; background:#111d; color:#fff; font-size:.6rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
-.card[data-s="ready"]::before { content:"🔑 QUIZ DISPONIBLE"; }
+.card[data-s="locked"]::before,.card[data-s="none"]::before { position:absolute; top:0; left:50%; transform:translateX(-50%); z-index:3; padding:2px 10px 3px; border-radius:0 0 9px 9px; background:#111d; color:#fff; font-size:.6rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
 .card[data-s="locked"]::before { content:"🔒 VERROUILLÉE"; }
 .card[data-s="none"]::before { content:"NON DÉCOUVERTE"; }
 
@@ -163,6 +174,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .node .ic { fill:color-mix(in srgb,var(--u) 16%,transparent); stroke:var(--u); stroke-width:1.5; }
 .node .ico { fill:var(--u); font-family:var(--math); font-weight:700; text-anchor:middle; dominant-baseline:central; }
 .node .nm { fill:var(--text); font:700 12.5px var(--font); }
+.node .lock { fill:var(--text); font:700 14px var(--font); text-anchor:middle; dominant-baseline:central; }
 .node .st { fill:var(--muted); font:500 10.5px var(--font); }
 .node.s-open rect { fill:color-mix(in srgb,var(--u) 14%,var(--surface)); stroke:var(--u); stroke-width:2; }
 .node.s-ready rect { stroke:var(--accent); stroke-width:2.5; animation:pulse 1.6s ease-in-out infinite; }
@@ -181,6 +193,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .side h3 { font-family:var(--serif); margin:0 0 2px; font-size:1.4rem; } .side h4 { margin:18px 0 8px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
 .mut { color:var(--muted); font-size:.88rem; margin:4px 0; } .act { margin-top:18px; }
 .pre { display:flex; gap:10px; align-items:center; width:100%; text-align:left; padding:9px 12px; margin-bottom:6px; border-radius:10px; border:1px solid var(--line); background:var(--bg); cursor:pointer; }
+.pi { font-family:var(--math); }
 .pre:hover { border-color:var(--accent); } .pre.ok span { color:#16a34a; } .pre.ko span { color:#dc2626; } .pre small { margin-left:auto; color:var(--muted); }
 .qbar { height:6px; border-radius:9px; background:var(--bg2); overflow:hidden; margin:8px 0 16px; } .qbar span { display:block; height:100%; background:var(--accent); transition:width .4s; }
 .qt { font-size:1.05rem; font-weight:500; margin:0 0 14px; }
@@ -214,6 +227,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .qr-opts button.good { background:#16a34a33; border-color:#16a34a; opacity:1; } .qr-opts button.good b { background:#16a34a; color:#fff; }
 .qr-opts button.bad { background:#dc262633; border-color:#dc2626; opacity:1; } .qr-opts button.bad b { background:#dc2626; color:#fff; }
 .qr-corr { margin-top:8px; padding:20px 22px; border-radius:14px; background:var(--surface); border:1px solid #dc262666; border-left:6px solid #dc2626; animation:qrIn .35s ease both; }
+.qr-corr.ok { border-color:#16a34a66; border-left-color:#16a34a; }
 .qr-corr h3 { margin:0 0 8px; font-family:var(--serif); font-size:1.2rem; }
 .qr-corr p { margin:6px 0; } .qr-corr .btn { margin-top:14px; }
 .qr-win { text-align:center; animation:qrIn .4s ease both; }
@@ -233,7 +247,10 @@ body.noscroll { overflow:hidden; }
 .go .slot .burst { animation-delay:calc(var(--d,0s) + var(--rv,.17s) - .05s); }
 .tag { margin:10px 0 0; font-size:.82rem; font-weight:700; color:var(--muted); } .tag.new { color:var(--accent); }
 
-#snd { padding:8px 12px; flex:none; }
+.tools { display:flex; gap:8px; flex:none; }
+#snd,#theme { padding:8px 12px; flex:none; }
+nav { min-width:0; }
+@media (max-width:480px) { header { gap:8px; padding-inline:10px; } nav a { padding:8px 10px; } .tools { gap:4px; } #snd,#theme { padding:6px 8px; } }
 .slot { position:relative; }
 .slot.isnew .card { animation:pulseNew 1.4s ease-in-out calc(var(--d,0s) + var(--rv,.17s) + .25s) 2; }
 @keyframes pulseNew { 50% { box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 56px var(--r); } }
@@ -272,6 +289,12 @@ body.noscroll { overflow:hidden; }
 .exo summary { cursor:pointer; font-weight:700; color:var(--accent); }
 .chk { display:flex; align-items:center; gap:8px; }
 
+/* Walkout : vidéo plein écran avant la révélation d’une carte */
+.walk { position:fixed; inset:0; z-index:70; display:none; background:#000; }
+.walk.on { display:block; animation:fade .25s both; }
+.walk video { width:100%; height:100%; object-fit:contain; }
+.walk .btn { position:absolute; right:16px; bottom:calc(env(safe-area-inset-bottom,0px) + 16px); color:#fff; border-color:#fff6; background:#0008; }
+
 /* Fenêtre de révélation */
 .modal { position:fixed; inset:0; z-index:50; display:none; place-items:center; padding:20px; background:rgba(8,7,16,.78); backdrop-filter:blur(8px); }
 .modal.on { display:grid; animation:fade .3s both; }
@@ -305,7 +328,10 @@ body.noscroll { overflow:hidden; }
     <a href="#spin" data-tab="spin" hidden>Spin</a>   <!-- Spin masqué : code conservé, retirer « hidden » (et remettre "spin" dans TABS) pour le réafficher -->
     <a href="#univers" data-tab="univers">Univers</a>
   </nav>
-  <button class="btn ghost" id="snd" type="button" aria-label="Son" title="Activer ou couper le son">🔊</button>
+  <div class="tools">
+    <button class="btn ghost" id="theme" type="button"></button>
+    <button class="btn ghost" id="snd" type="button" aria-label="Son" title="Activer ou couper le son">🔊</button>
+  </div>
 </header>
 
 <main>
@@ -415,6 +441,10 @@ body.noscroll { overflow:hidden; }
   </div>
   <div class="qr-bar"><span id="qrBar"></span></div>
   <div class="qr-main" id="qrBody"></div>
+</div>
+<div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
+  <video id="walkVid" src="walkout.mp4" preload="auto" playsinline></video>
+  <button class="btn ghost" id="walkSkip" type="button">Passer</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -633,8 +663,14 @@ try { merge(JSON.parse(localStorage.getItem(LS_KEY))); } catch {}
 const $ = s => document.querySelector(s);
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const cardHTML = (k, i = 0, show = false) => {
-  const r = RARETES[k.r], u = UNIVERS[k.u];
-  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">${stateOf(k) === "ready" ? "🔑" : "🔒"}</span>`}${!show && stateOf(k) !== "none" && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
+  const r = RARETES[k.r], u = UNIVERS[k.u], len = k.icone.length;
+  const masked = !show && stateOf(k) === "ready";   /* découverte mais verrouillée : ni nom ni description */
+  if (masked) return `<article class="card locked" data-s="ready" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0" aria-label="Carte verrouillée, ${k.qi} QI"><span class="lk" aria-hidden="true">🔒</span>
+    <div class="in mask">
+      <span class="qi"><b>${k.qi}</b> QI</span>
+      <div class="art l${len <= 2 ? 1 : len <= 3 ? 2 : len <= 5 ? 3 : len <= 6 ? 4 : 5}">${k.icone}</div>
+    </div></article>`;
+  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">🔒</span>`}${!show && stateOf(k) !== "none" && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
     <div class="in">
       <div class="top"><h3>${k.nom}</h3><span class="qi"><b>${k.qi}</b> QI</span></div>
       <div class="art l${k.icone.length <= 2 ? 1 : k.icone.length <= 3 ? 2 : k.icone.length <= 5 ? 3 : 4}">${k.icone}</div>
@@ -1091,6 +1127,18 @@ function sparks(el, color, rar, delay) {
     el.appendChild(p);
   }
 }
+/* ---------- Thème clair / sombre : suit l’appareil tant que le joueur n’a pas choisi ---------- */
+const themeBtn = $("#theme"), sombre = matchMedia("(prefers-color-scheme: dark)");
+const themeActuel = () => document.documentElement.dataset.theme || (sombre.matches ? "dark" : "light");
+const syncTheme = () => {
+  const d = themeActuel() === "dark", label = d ? "Passer en mode clair" : "Passer en mode sombre";
+  themeBtn.textContent = d ? "☀️" : "🌙"; themeBtn.title = label; themeBtn.setAttribute("aria-label", label);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = d ? "#0f0e17" : "#f5f3ee");
+};
+themeBtn.addEventListener("click", () => { const t = themeActuel() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("matheon:theme", t); } catch {} syncTheme(); });
+sombre.addEventListener("change", syncTheme);
+syncTheme();
+
 const sndBtn = $("#snd");
 const syncSnd = () => { sndBtn.textContent = SND.on ? "🔊" : "🔇"; };
 sndBtn.addEventListener("click", () => { SND.on = !SND.on; try { localStorage.setItem("matheon:sound", SND.on ? "on" : "off"); } catch {} syncSnd(); sfx("nav"); });
@@ -1127,7 +1175,7 @@ function render(id) {
   const src = id === "inventaire" ? mine : A;
   const okPos = k => { if (!pos) return true; return stateOf(k) === pos; };
   const list = src.filter(k => (!s.fr.value || k.r === s.fr.value) && (!s.fu.value || k.u === s.fu.value) && okPos(k)
-    && (!q || norm(`${k.nom} ${k.desc} ${UNIVERS[k.u].nom}`).includes(q)));
+    && (!q || norm(`${unlocked.has(k.nom) ? `${k.nom} ${k.desc} ` : ""}${UNIVERS[k.u].nom}`).includes(q)));
   s.grid.innerHTML = list.length ? list.map((k, i) => cardHTML(k, Math.min(i, 12))).join("") : `<p class="empty">Aucune carte ne correspond.</p>`;
   s.count.textContent = id === "inventaire" ? `${list.length} / ${mine.length} cartes · ${mine.reduce((a, k) => a + copies[k.nom], 0)} exemplaires`
     : `${list.length} cartes · ${mine.length} découvertes (dont ${mine.length - nU} à débloquer) · ${nU} / ${A.length} débloquées`;
@@ -1182,7 +1230,7 @@ const layoutTree = () => {
   layers.forEach((l, i) => l.forEach((n, j) => pos[n] = { x: PAD + i * (NW + GX), y: PAD + (H - (l.length * (NH + GY) - GY)) / 2 + j * (NH + GY) }));
   return { pos, W: PAD * 2 + layers.length * NW + (layers.length - 1) * GX, H: H + PAD * 2 };
 };
-const STLAB = { open: "✓ débloquée", ready: "🔑 quiz disponible", locked: "🔒 verrouillée", none: "non découverte" };
+const STLAB = { open: "✓ débloquée", ready: "🔒 quiz disponible", locked: "🔒 verrouillée", none: "non découverte" };
 function renderTree() {
   const { pos, W, H } = layoutTree(), A = ACT().filter(k => stateOf(k) !== "none"); let edges = "", nodes = "";
   A.forEach(k => k.pre.forEach(p => {
@@ -1193,7 +1241,7 @@ function renderTree() {
     const { x, y } = pos[k.nom], st = stateOf(k), fs = k.icone.length > 3 ? 9 : k.icone.length > 1 ? 12 : 18;
     nodes += `<g class="node s-${st}" data-n="${k.nom}" tabindex="0" transform="translate(${x} ${y})" style="--u:${UNIVERS[k.u].color}">
       <rect width="${NW}" height="${NH}" rx="12"/><circle class="ic" cx="26" cy="26" r="17"/><text class="ico" x="26" y="26" style="font-size:${fs}px">${k.icone}</text>
-      <text class="nm" x="50" y="23"${k.nom.length > 21 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ""}>${k.nom}</text><text class="st" x="50" y="40">${STLAB[st]}</text>
+      ${unlocked.has(k.nom) ? `<text class="nm" x="50" y="23"${k.nom.length > 21 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ""}>${k.nom}</text><text class="st" x="50" y="40">${STLAB[st]}</text>` : `<text class="lock" x="${NW / 2 + 12}" y="${NH / 2}">🔒 ${k.qi} QI</text>`}
       <circle cx="${NW - 14}" cy="14" r="5" fill="${RARETES[k.r].color}"/></g>`;
   });
   $("#tree").innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges}${nodes}</svg>`;
@@ -1241,11 +1289,11 @@ const CHIP = { open: "Débloquée", ready: "Découverte · quiz disponible", loc
 function sideHTML(k, note = "") {
   const st = stateOf(k), r = RARETES[k.r], n = copies[k.nom] || 0;
   const rows = k.pre.map(p => { const s = stateOf(BY[p]), ok = s === "open";
-    return `<button class="pre ${ok ? "ok" : "ko"}" data-go="${p}"><span>${ok ? "✓" : "✗"}</span>${p}<small>${PRELAB[s]}</small></button>`; }).join("");
+    return `<button class="pre ${ok ? "ok" : "ko"}" data-go="${p}"><span>${ok ? "✓" : "✗"}</span>${ok ? p : `<b class="pi">${BY[p].icone}</b>`}<small>${PRELAB[s]}</small></button>`; }).join("");
   const act = st === "open" ? `<p class="mut">✓ Carte débloquée${n > 1 ? ` : tes ${n} exemplaires comptent` : ""}</p>`
     : st === "ready" ? `<button class="btn" data-act="quiz">Passer le quiz</button><p class="mut">5 questions · une seule erreur et le quiz s’arrête</p>`
     : `<p class="mut">Carte non découverte : débloque d’abord tous ses prérequis (✗ ci-dessus) pour la découvrir et passer son quiz.</p>`;
-  return `${note ? `<p class="note">${note}</p>` : ""}<h3>${k.nom}</h3><p class="mut">${UNIVERS[k.u].nom} · ${r.label} · ${k.qi} QI</p>
+  return `${note ? `<p class="note">${note}</p>` : ""}${st === "open" ? `<h3>${k.nom}</h3>` : ""}<p class="mut">${UNIVERS[k.u].nom} · ${r.label} · ${k.qi} QI</p>
     <p><span class="chip s-${st}">${CHIP[st]}</span>${n > 1 ? ` <span class="chip">×${n}</span>` : ""}</p><h4>Prérequis</h4>${rows || `<p class="mut">Aucun prérequis.</p>`}<div class="act">${act}</div>`;
 }
 function openCard(nom) {
@@ -1265,16 +1313,33 @@ function startQuiz(k) {
 }
 function showQ() {
   const q = quiz.qs[quiz.i], n = quiz.qs.length;
-  $("#side").innerHTML = `<p class="mut">Question ${quiz.i + 1} / ${n} · ${cur.nom}</p><div class="qbar"><span style="width:${100 * quiz.i / n}%"></span></div>
+  $("#side").innerHTML = `<p class="mut">Question ${quiz.i + 1} / ${n}</p><div class="qbar"><span style="width:${100 * quiz.i / n}%"></span></div>
     <p class="qt">${q.t}</p><div class="opts">${q.o.map((x, j) => `<button data-j="${j}">${x}</button>`).join("")}</div>`;
   tex($("#side"));
 }
+/* Joue la vidéo en plein écran ; se termine à la fin, sur « Passer », ou tout de suite si la lecture échoue.
+   Temporaire : une seule vidéo pour toutes les cartes. Doit être appelée directement depuis un clic (son autorisé). */
+const walk = $("#walk"), walkVid = $("#walkVid");
+let finWalk = null;
+function playWalkout() {
+  return new Promise(res => {
+    finWalk = () => { if (!finWalk) return; finWalk = null; walkVid.pause(); walk.classList.remove("on"); res(); };
+    walk.classList.add("on"); walkVid.currentTime = 0; walkVid.muted = !SND.on;
+    walkVid.play().catch(() => { walkVid.muted = true; return walkVid.play(); }).catch(echecWalk);   /* son refusé : on réessaie en muet */
+    $("#walkSkip").focus({ preventScroll: true });
+  });
+}
+walkVid.addEventListener("ended", () => finWalk?.());
+const echecWalk = () => { if (!finWalk) return; finWalk(); setTimeout(() => toast("Vidéo illisible : vérifie que walkout.mp4 est à côté d’index.html"), 50); };
+walkVid.addEventListener("error", echecWalk);
+$("#walkSkip").addEventListener("click", e => { e.stopPropagation(); finWalk?.(); });
+
 function endQuiz() {
   const k = cur, n = copies[k.nom] || 1;
   const avant = new Set(owned);
   unlocked.add(k.nom); owned.add(k.nom); copies[k.nom] = n; storage.save(); refreshAll();
   const nouv = CARTES.filter(c => active(c) && owned.has(c.nom) && !avant.has(c.nom));
-  if (nouv.length) toast(`${nouv.length > 1 ? "Nouvelles cartes découvertes" : "Nouvelle carte découverte"} : ${nouv.map(c => c.nom).join(", ")}`);
+  if (nouv.length) toast(nouv.length > 1 ? `${nouv.length} nouvelles cartes découvertes` : "Nouvelle carte découverte");
   $("#stage").innerHTML = flipHTML(k, false); replay(); sfx("win");
   $("#side").innerHTML = `<h3>Bravo !</h3><p>5 / 5 : « ${k.nom} » est débloquée${n > 1 ? ` (${n} exemplaires)` : ""}.</p><div class="act"><button class="btn" data-act="close">Super</button></div>`;
 }
@@ -1286,15 +1351,21 @@ $("#side").addEventListener("click", async e => {
   if (b.dataset.j === undefined) return;
   const q = quiz.qs[quiz.i], tok = quiz.tok, ok = +b.dataset.j === q.a;
   $("#side").querySelectorAll(".opts button").forEach(x => x.disabled = true);
+  if (ok && quiz.i === quiz.qs.length - 1) {   /* dernière bonne réponse : aucun indice, le walkout l’annonce */
+    await playWalkout();
+    if (tok === quiz.tok) endQuiz();
+    return;
+  }
   b.classList.add(ok ? "good" : "bad");   /* la bonne réponse n’est jamais révélée */
   sfx(ok ? "good" : "bad");
   await wait(1100);
   if (tok !== quiz.tok) return;
   if (!ok) { $("#side").innerHTML = sideHTML(cur, "❌ Mauvaise réponse : le quiz s’arrête."); return; }
-  quiz.i++; quiz.i < quiz.qs.length ? showQ() : endQuiz();
+  quiz.i++; showQ();
 });
 document.addEventListener("click", e => { const el = e.target.closest(".grid .card, .reveal .card, .node"); if (el) openCard(el.dataset.n); });
 document.addEventListener("keydown", e => {
+  if (finWalk) { if (e.key === "Escape") finWalk(); return; }   /* pendant le walkout, Échap passe la vidéo */
   if (e.key === "Escape") closeCard();
   if (e.key === "Enter") { const el = e.target.closest?.(".grid .card, .reveal .card, .node"); if (el) openCard(el.dataset.n); }
 });
@@ -1503,7 +1574,7 @@ function showRunQ() {
   tex($("#qrBody")); $("#qcmRun").scrollTo(0, 0);
 }
 function winRun() {
-  const n = run.qs.length; completeQcm(run.q.id);
+  const n = run.qs.length;
   $("#qrBar").style.width = "100%";
   $("#qrBody").innerHTML = `<div class="qr-win"><div class="qr-big">✓</div><h2>QCM réussi !</h2><p>${n} / ${n} · « ${esc(run.q.nom)} »</p><button class="btn" type="button" data-act="end">Terminer</button></div>`;
   sfx("win"); $("#qrBody button")?.focus();
@@ -1513,18 +1584,19 @@ async function answerRun(b) {
   const q = run.qs[run.i], tok = run.tok, ok = +b.dataset.j === q.a, btns = [...$("#qrBody").querySelectorAll(".qr-opts button")];
   btns.forEach(x => { x.disabled = true; x.classList.add("dim"); });
   b.classList.remove("dim"); b.classList.add(ok ? "good" : "bad"); sfx(ok ? "good" : "bad");
-  if (ok) {
-    await wait(950); if (tok !== run.tok) return;
-    run.i++; run.i < run.qs.length ? showRunQ() : winRun(); return;
-  }
-  const bonne = btns[q.a]; bonne.classList.remove("dim"); bonne.classList.add("good");   /* la correction est donnée */
-  $("#qrBody").insertAdjacentHTML("beforeend", `<div class="qr-corr"><h3>❌ Mauvaise réponse : le QCM s’arrête</h3>
-    <p><b>Bonne réponse :</b> ${esc(q.o[q.a])}</p>${q.e ? `<p>${esc(q.e).replace(/\n/g, "<br>")}</p>` : ""}<button class="btn" type="button" data-act="end">Quitter le QCM</button></div>`);
+  const bonne = btns[q.a]; bonne.classList.remove("dim"); bonne.classList.add("good");
+  const dernier = run.i === run.qs.length - 1;
+  if (ok && dernier) completeQcm(run.q.id);   /* réussite enregistrée même si on quitte pendant la correction */
+  const titre = ok ? "✅ Bonne réponse" : "❌ Mauvaise réponse : le QCM s’arrête";
+  const bouton = !ok ? ["end", "Quitter le QCM"] : ["next", dernier ? "Voir le résultat" : "Question suivante"];
+  $("#qrBody").insertAdjacentHTML("beforeend", `<div class="qr-corr${ok ? " ok" : ""}"><h3>${titre}</h3>
+    <p><b>Bonne réponse :</b> ${esc(q.o[q.a])}</p>${q.e ? `<p>${esc(q.e).replace(/\n/g, "<br>")}</p>` : ""}<button class="btn" type="button" data-act="${bouton[0]}">${bouton[1]}</button></div>`);
   tex($("#qrBody")); $("#qrBody .qr-corr").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("#qrBody .qr-corr .btn").focus({ preventScroll: true });
 }
 $("#qrBody").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.act === "end") return closeRun();
+  if (b.dataset.act === "next") { run.i++; return run.i < run.qs.length ? showRunQ() : winRun(); }
   if (b.dataset.j !== undefined) answerRun(b);
 });
 $("#qrQuit").addEventListener("click", closeRun);
