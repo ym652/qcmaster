@@ -1,0 +1,96 @@
+{
+  "id": "mesure-tribus-mesures",
+  "univers": "mesure",
+  "nom": "Tribus et mesures",
+  "ordre": 1,
+  "questions": [
+    {
+      "enonce": "Sur $\\Omega=\\{a,b,c\\}$, quelle est la plus petite tribu contenant $\\{a\\}$ ?",
+      "choix": [
+        "$\\{\\varnothing,\\{a\\},\\{b,c\\},\\Omega\\}$",
+        "$\\{\\varnothing,\\{a\\},\\Omega\\}$",
+        "$\\{\\varnothing,\\{a\\},\\{b\\},\\{c\\},\\Omega\\}$",
+        "$\\{\\{a\\},\\{b,c\\}\\}$"
+      ],
+      "reponse": 0,
+      "explication": "Il faut ajouter le complémentaire $\\{b,c\\}$ de $\\{a\\}$, ainsi que $\\varnothing$ et $\\Omega$ ; cette famille est alors stable par complémentaire et réunion."
+    },
+    {
+      "enonce": "Sur $\\mathbb{N}$, la famille $\\mathcal{F}$ des parties finies est-elle une tribu ?",
+      "choix": [
+        "Oui : elle est stable par réunion et par complémentaire",
+        "Oui : elle contient $\\varnothing$ et $\\mathbb{N}$",
+        "Non : $\\mathbb{N}\\notin\\mathcal{F}$ et le complémentaire d’une partie finie est infini",
+        "Non : elle ne contient pas $\\varnothing$"
+      ],
+      "reponse": 2,
+      "explication": "$\\mathbb{N}$ n’est pas fini, donc $\\mathbb{N}\\notin\\mathcal{F}$ ; de plus le complémentaire d’une partie finie de $\\mathbb{N}$ est infini."
+    },
+    {
+      "enonce": "Laquelle de ces familles de parties de $\\mathbb{R}$ est une tribu ?",
+      "choix": [
+        "Les parties finies de $\\mathbb{R}$",
+        "Les parties $A$ telles que $A$ ou $A^c$ est dénombrable",
+        "Les ouverts de $\\mathbb{R}$",
+        "Les intervalles de $\\mathbb{R}$"
+      ],
+      "reponse": 1,
+      "explication": "La famille « dénombrables ou co-dénombrables » est stable par complémentaire et par réunion dénombrable. Les ouverts ne sont pas stables par complémentaire, les intervalles ni par complémentaire ni par réunion."
+    },
+    {
+      "enonce": "Soit $\\mu$ la mesure de comptage sur $(\\mathbb{N},\\mathcal{P}(\\mathbb{N}))$. Que vaut $\\mu(\\{2k : 0\\le k\\le 9\\})$ ?",
+      "choix": [
+        "$9$",
+        "$18$",
+        "$+\\infty$",
+        "$10$"
+      ],
+      "reponse": 3,
+      "explication": "Cet ensemble est $\\{0,2,4,\\dots,18\\}$, qui compte $10$ éléments."
+    },
+    {
+      "enonce": "Soit $\\lambda$ la mesure de Lebesgue sur $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$. Que vaut $\\lambda\\left(\\bigcup_{n\\ge 1}[0,n]\\right)$ ?",
+      "choix": [
+        "$+\\infty$",
+        "$0$",
+        "$1$",
+        "Elle n’est pas définie"
+      ],
+      "reponse": 0,
+      "explication": "La suite $[0,n]$ est croissante, donc par continuité croissante $\\lambda\\left(\\bigcup[0,n]\\right)=\\lim n=+\\infty$."
+    },
+    {
+      "enonce": "Soit $B_n=[n,+\\infty[$ dans $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$. On a $\\bigcap_n B_n=\\varnothing$ mais $\\lambda(B_n)=+\\infty$ pour tout $n$. Pourquoi cela ne contredit-il pas la continuité décroissante ?",
+      "choix": [
+        "Car les $B_n$ ne sont pas mesurables",
+        "Car la suite $(B_n)$ est croissante",
+        "Car cette propriété exige $\\lambda(B_0)<+\\infty$",
+        "Car $\\lambda$ n’est pas une mesure"
+      ],
+      "reponse": 2,
+      "explication": "La continuité décroissante $\\mu(\\bigcap B_n)=\\lim\\mu(B_n)$ suppose qu’un des $B_n$ soit de mesure finie, ce qui n’est pas le cas ici."
+    },
+    {
+      "enonce": "Soient $A,B$ mesurables avec $\\mu(A)=3$, $\\mu(B)=5$ et $\\mu(A\\cap B)=2$. Que vaut $\\mu(A\\cup B)$ ?",
+      "choix": [
+        "$8$",
+        "$6$",
+        "$5$",
+        "$10$"
+      ],
+      "reponse": 1,
+      "explication": "$\\mu(A\\cup B)=\\mu(A)+\\mu(B)-\\mu(A\\cap B)=3+5-2=6$, valable car $\\mu(A\\cap B)<\\infty$."
+    },
+    {
+      "enonce": "Soit $\\delta_0$ la mesure de Dirac en $0$ sur $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$. Que vaut $\\delta_0([1,2])+\\delta_0([-1,1])$ ?",
+      "choix": [
+        "$0$",
+        "$2$",
+        "$3$",
+        "$1$"
+      ],
+      "reponse": 3,
+      "explication": "$0\\notin[1,2]$ donc $\\delta_0([1,2])=0$ ; $0\\in[-1,1]$ donc $\\delta_0([-1,1])=1$."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "proba-independance-lois",
+  "univers": "proba",
+  "nom": "Indépendance et lois usuelles",
+  "ordre": 2,
+  "questions": [
+    {
+      "enonce": "Soient $A$ et $B$ indépendants avec $P(A)=\\tfrac12$ et $P(B)=\\tfrac13$. Que vaut $P(A\\cup B)$ ?",
+      "choix": [
+        "$\\tfrac23$",
+        "$\\tfrac56$",
+        "$\\tfrac16$",
+        "$\\tfrac12$"
+      ],
+      "reponse": 0,
+      "explication": "$P(A\\cup B)=P(A)+P(B)-P(A)P(B)=\\tfrac12+\\tfrac13-\\tfrac16=\\tfrac23$."
+    },
+    {
+      "enonce": "On lance deux fois une pièce équilibrée. $A$ : « pile au premier lancer », $B$ : « pile aux deux lancers ». Ces événements sont-ils indépendants ?",
+      "choix": [
+        "Oui, car les deux lancers sont indépendants",
+        "Non, car $P(A\\cap B)=\\tfrac14\\ne P(A)P(B)=\\tfrac18$",
+        "Oui, car $P(A\\cap B)=P(B)$",
+        "Non, car $A$ et $B$ ne sont pas disjoints"
+      ],
+      "reponse": 1,
+      "explication": "Les lancers sont indépendants, mais pas les événements $A$ et $B$ : $B\\subset A$ et $P(B)>0$. Être non disjoints n’est pas la bonne raison."
+    },
+    {
+      "enonce": "L’indépendance deux à deux d’une famille d’événements entraîne-t-elle l’indépendance mutuelle ?",
+      "choix": [
+        "Oui, toujours",
+        "Oui, à condition que les événements soient équiprobables",
+        "Non : deux pièces $X,Y$ équilibrées indépendantes et $Z=\\mathbf{1}_{\\{X=Y\\}}$ sont deux à deux indépendantes, pas mutuellement",
+        "Non, car l’indépendance deux à deux est impossible dès trois événements"
+      ],
+      "reponse": 2,
+      "explication": "Ici $P(X=Y=\\text{pile}\\ \\text{et}\\ Z=1)=\\tfrac14\\ne\\tfrac18$ alors que chaque paire est indépendante."
+    },
+    {
+      "enonce": "Soient $X$ et $Y$ indépendantes avec $\\mathrm{Var}(X)=3$ et $\\mathrm{Var}(Y)=5$. Que vaut $\\mathrm{Var}(X+Y)$ ?",
+      "choix": [
+        "$8$",
+        "$15$",
+        "$2$",
+        "$16$"
+      ],
+      "reponse": 0,
+      "explication": "L’indépendance donne $\\mathrm{Cov}(X,Y)=0$, donc $\\mathrm{Var}(X+Y)=\\mathrm{Var}(X)+\\mathrm{Var}(Y)=8$."
+    },
+    {
+      "enonce": "Soit $X$ de loi exponentielle de paramètre $2$. Que vaut $P(X>1)$ ?",
+      "choix": [
+        "$1-e^{-2}$",
+        "$e^{-2}$",
+        "$e^{-1/2}$",
+        "$2e^{-2}$"
+      ],
+      "reponse": 1,
+      "explication": "$P(X>t)=e^{-\\lambda t}$, soit $e^{-2}$ pour $\\lambda=2$ et $t=1$."
+    },
+    {
+      "enonce": "Soit $X$ de loi exponentielle de paramètre $1$. Que vaut $P(X>3\\mid X>2)$ ?",
+      "choix": [
+        "$e^{-3}$",
+        "$e^{-2}$",
+        "$1-e^{-1}$",
+        "$e^{-1}$"
+      ],
+      "reponse": 3,
+      "explication": "Absence de mémoire : $P(X>3\\mid X>2)=P(X>1)=e^{-1}$."
+    },
+    {
+      "enonce": "Soit $X\\sim\\mathcal{N}(0,1)$. Quelle est la loi de $Y=3X+2$ ?",
+      "choix": [
+        "$\\mathcal{N}(2,9)$",
+        "$\\mathcal{N}(2,3)$",
+        "$\\mathcal{N}(3,9)$",
+        "$\\mathcal{N}(6,9)$"
+      ],
+      "reponse": 0,
+      "explication": "Une transformation affine d’une gaussienne est gaussienne : $E[Y]=2$ et $\\mathrm{Var}(Y)=3^2\\times1=9$."
+    },
+    {
+      "enonce": "Soient $X_i$ i.i.d. avec $E[X_i]=1$ et $\\mathrm{Var}(X_i)=4$, et $S_n=X_1+\\dots+X_n$. Vers quelle loi $\\dfrac{S_n-n}{\\sqrt n}$ converge-t-elle en loi ?",
+      "choix": [
+        "$\\mathcal{N}(0,4)$",
+        "$\\mathcal{N}(0,1)$",
+        "$\\mathcal{N}(1,4)$",
+        "$\\mathcal{N}(0,2)$"
+      ],
+      "reponse": 0,
+      "explication": "Théorème central limite : $\\tfrac{S_n-nE[X]}{\\sqrt n}\\to\\mathcal{N}(0,\\sigma^2)$ avec $\\sigma^2=4$ (la variance n’est pas normalisée ici)."
+    }
+  ]
+}

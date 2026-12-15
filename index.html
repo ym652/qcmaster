@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mathéon – Cartes de maths</title>
+<title>QCMaster – Cartes de maths</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&family=STIX+Two+Text:wght@500;700&display=swap" rel="stylesheet">
@@ -146,7 +146,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .card[data-s="ready"]::before,.card[data-s="locked"]::before,.card[data-s="none"]::before { position:absolute; top:0; left:50%; transform:translateX(-50%); z-index:3; padding:2px 10px 3px; border-radius:0 0 9px 9px; background:#111d; color:#fff; font-size:.6rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
 .card[data-s="ready"]::before { content:"🔑 QUIZ DISPONIBLE"; }
 .card[data-s="locked"]::before { content:"🔒 VERROUILLÉE"; }
-.card[data-s="none"]::before { content:"NON OBTENUE"; }
+.card[data-s="none"]::before { content:"NON DÉCOUVERTE"; }
 
 /* Progression */
 .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin:10px 0 18px; font-size:.85rem; color:var(--muted); }
@@ -205,6 +205,13 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .sp { position:absolute; left:50%; top:45%; width:var(--sz,8px); height:var(--sz,8px); border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c); opacity:0; pointer-events:none; z-index:6; animation:spark 1.1s ease-out var(--dl) forwards; }
 @keyframes spark { 0% { opacity:1; transform:translate(-50%,-50%) rotate(var(--ang)) translateX(0) scale(1); } 100% { opacity:0; transform:translate(-50%,-50%) rotate(var(--ang)) translateX(var(--dist)) scale(.2); } }
 
+.qcmlist { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+.qcm { display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; padding:18px 20px; border-radius:16px; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--u); cursor:pointer; transition:transform .15s,box-shadow .15s; }
+.qcm:hover { transform:translateY(-2px); box-shadow:0 8px 24px var(--glow); }
+.qcm .qu { font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--u); }
+.qcm strong { font-family:var(--serif); font-size:1.15rem; line-height:1.25; }
+.qcm .qs { margin-top:4px; font-size:.85rem; font-weight:500; color:var(--muted); }
+.qcm.done .qs { color:var(--u); font-weight:700; }
 .uni { position:relative; display:flex; align-items:center; gap:16px; padding:18px 20px; margin-bottom:12px; border-radius:16px; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--u); cursor:pointer; transition:opacity .2s; }
 .uni.off { opacity:.55; }
 .uni input { position:absolute; opacity:0; }
@@ -251,14 +258,13 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 </head>
 <body>
 <header>
-  <a class="brand" href="#accueil"><i>Ω</i><span>Mathéon</span></a>
+  <a class="brand" href="#accueil"><i>Ω</i><span>QCMaster</span></a>
   <nav aria-label="Navigation principale">
     <a href="#accueil" data-tab="accueil">Accueil</a>
     <a href="#inventaire" data-tab="inventaire">Inventaire</a>
-    <a href="#catalogue" data-tab="catalogue">Catalogue</a>
     <a href="#progression" data-tab="progression">Progression</a>
-    <a href="#spin" data-tab="spin">Spin</a>
-    <a href="#examen" data-tab="examen">Examen</a>
+    <a href="#qcm" data-tab="qcm">QCM</a>
+    <a href="#spin" data-tab="spin" hidden>Spin</a>   <!-- Spin masqué : code conservé, retirer « hidden » (et remettre "spin" dans TABS) pour le réafficher -->
     <a href="#univers" data-tab="univers">Univers</a>
   </nav>
   <button class="btn ghost" id="snd" type="button" aria-label="Son" title="Activer ou couper le son">🔊</button>
@@ -271,7 +277,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
         <span class="eyebrow">Jeu de cartes éducatif</span>
         <h1>Collectionne les <em>maths</em>, une notion à la fois.</h1>
         <p class="lead">Chaque carte est un concept mathématique. Des ensembles à l’intégrale de Lebesgue, avance dans l’arbre des notions, prouve que tu as compris et fais grandir ta collection.</p>
-        <a class="btn" href="#inventaire">Voir mon inventaire →</a> <a class="btn ghost" href="#catalogue">Catalogue</a>
+        <a class="btn" href="#inventaire">Voir mon inventaire →</a> <a class="btn ghost" href="#progression">Ma progression</a>
       </div>
       <div class="fan" id="fan" aria-hidden="true"></div>
     </div>
@@ -280,7 +286,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
       <div class="steps">
         <div class="step"><b>∈</b><h3>Apprends</h3><p>Chaque carte résume une notion et s’appuie sur d’autres cartes, comme en vrai.</p></div>
         <div class="step"><b>?</b><h3>Prouve</h3><p>Remplis les prérequis, puis réussis un quiz de 5 questions sans aucune erreur pour débloquer la carte. Les plus rares sont les plus exigeantes.</p></div>
-        <div class="step"><b>Σ</b><h3>Collectionne</h3><p>Les cartes gagnées rejoignent ton inventaire, sauvegardé automatiquement. Le catalogue montre tout ce qu’il reste à découvrir.</p></div>
+        <div class="step"><b>Σ</b><h3>Collectionne</h3><p>Une carte se découvre dès que tous ses prérequis sont débloqués, puis rejoint ton inventaire, sauvegardé automatiquement.</p></div>
       </div>
     </section>
     <section class="block">
@@ -297,7 +303,6 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
     <section class="block">
       <h2>Les univers</h2>
       <div class="rar" id="uniList"></div>
-      <p style="margin-top:20px"><a class="btn ghost" href="#catalogue">Parcourir le catalogue</a></p>
     </section>
   </div>
 
@@ -306,10 +311,6 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
     <div class="grid"></div>
   </div>
 
-  <div class="view" id="catalogue">
-    <div class="bar"></div>
-    <div class="grid"></div>
-  </div>
 
   <div class="view" id="progression">
     <div style="padding-top:36px">
@@ -317,14 +318,14 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
       <p class="lead" id="treeInfo" style="margin-bottom:6px"></p>
       <div class="legend">
         <span><i class="l-open"></i>Débloquée</span><span><i class="l-ready"></i>Verrouillée · quiz disponible</span>
-        <span><i class="l-locked"></i>Verrouillée · prérequis manquants</span><span><i class="l-none"></i>Non obtenue</span>
+        <span><i class="l-locked"></i>Découverte · quiz disponible</span><span><i class="l-none"></i>Non découverte · prérequis manquants</span>
         <span>Survole une carte pour voir son chemin, clique pour l’ouvrir.</span>
       </div>
     </div>
     <div id="tree"></div>
   </div>
 
-  <div class="view" id="spin">
+  <div class="view" id="spin" hidden>
     <div class="spin">
       <h2>Spin</h2>
       <p class="lead" style="margin:0 auto">Ouvre un sachet pour recevoir 3 cartes au hasard. Mode test : illimité, pour vérifier que la sauvegarde fonctionne.</p>
@@ -332,7 +333,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
         <div class="deck" aria-hidden="true"><i></i><i></i><i></i></div>
         <button class="pack" id="pack" type="button" aria-label="Ouvrir le sachet">
           <span class="pk-top"></span>
-          <span class="pk-body"><i>Ω</i><b>MATHÉON</b><small>Booster</small></span>
+          <span class="pk-body"><i>Ω</i><b>QCMASTER</b><small>Booster</small></span>
         </button>
         <div class="reveal" id="reveal"></div>
       </div>
@@ -343,24 +344,18 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
       <button class="btn ghost" id="wipe" type="button">Réinitialiser ma collection (test)</button>
     </div>
   </div>
-  <div class="view" id="examen">
+  <div class="view" id="qcm">
     <div style="padding-top:36px">
-      <h2>Examen</h2>
-      <p class="lead">Exercices corrigés tirés de tes TD (séances 3 à 8). Par défaut, seuls ceux dont toutes les notions sont débloquées s’affichent ; coche « Tout le deck » pour tout voir.</p>
+      <h2>QCM</h2>
+      <p class="lead">Une série de QCM par univers. <span id="qcmCount"></span></p>
     </div>
-    <div class="bar" id="exoBar">
-      <select id="exoU" aria-label="Univers"></select>
-      <select id="exoS" aria-label="Séance de TD"></select>
-      <label class="chk"><input type="checkbox" id="exoAll"> Tout le deck (même les cartes non débloquées)</label>
-      <span class="count" id="exoCount"></span>
-    </div>
-    <div id="exoList"></div>
+    <div class="qcmlist" id="qcmList"></div>
   </div>
 
   <div class="view" id="univers">
     <div style="padding-top:36px">
       <h2>Univers</h2>
-      <p class="lead">Choisis les univers à réviser. Les cartes d’un univers désactivé disparaissent du Spin, de l’inventaire, du catalogue, de la progression et des totaux ; tes cartes restent sauvegardées.</p>
+      <p class="lead">Choisis les univers à réviser. Les cartes d’un univers désactivé disparaissent de l’inventaire, de la progression, des QCM et des totaux ; tes cartes restent sauvegardées.</p>
     </div>
     <div id="uniTab"></div>
   </div>
@@ -541,7 +536,10 @@ const DEPS = {};   /* univers -> univers dont il dépend (hors Maths globales) *
 CARTES.forEach(k => k.pre.forEach(p => { const a = k.u, b = BY[p].u; if (a !== b && b !== "globales") (DEPS[a] ||= new Set()).add(b); }));
 
 /* ---------- Stockage : navigateur + compte Claude ---------- */
-/* owned = cartes obtenues (au spin) ; unlocked = cartes débloquées (prérequis + quiz réussi) */
+/* owned = cartes découvertes (prérequis tous débloqués) ; unlocked = cartes débloquées (prérequis + quiz réussi) */
+/* ---------- QCM : chargés depuis le dossier qcm/ (un fichier JSON par QCM, listés dans qcm/index.json) ---------- */
+let QCMS = [], qcmEtat = "chargement";   /* qcmEtat : "chargement" | "ok" | "erreur" */
+const qcmDone = new Set();   /* ids des QCM complétés */
 const LS_KEY = "matheon:collection:v1";
 const DEFAUT = CARTES.filter(k => k.u === "globales").map(k => k.nom);
 const owned = new Set(DEFAUT), unlocked = new Set(DEFAUT);
@@ -551,16 +549,22 @@ const active = k => !off.has(k.u), ACT = () => CARTES.filter(active);   /* nombr
 const valid = n => n in BY;
 const merge = d => {
   if (Array.isArray(d?.off) && (d.updated || 0) >= offStamp) { off.clear(); d.off.filter(k => k in UNIVERS && k !== "globales").forEach(k => off.add(k)); offStamp = d.updated || 0; }
+  (d?.qcm || []).filter(id => typeof id === "string").forEach(id => qcmDone.add(id));
   const add = (n, c) => { owned.add(n); copies[n] = Math.max(copies[n] || 0, c); };
   (d?.owned || []).filter(valid).forEach(n => add(n, 1));
   (d?.unlocked || []).filter(valid).forEach(n => { unlocked.add(n); add(n, 1); });
   Object.entries(d?.copies || {}).filter(([n]) => valid(n)).forEach(([n, c]) => add(n, c | 0));
 };
-const stateOf = k => unlocked.has(k.nom) ? "open" : owned.has(k.nom) ? (k.pre.every(n => unlocked.has(n)) ? "ready" : "locked") : "none";
+/* Une carte est découverte (« ready ») dès que tous ses prérequis sont débloqués ; sinon « none » (non découverte) */
+const stateOf = k => unlocked.has(k.nom) ? "open" : k.pre.every(n => unlocked.has(n)) ? "ready" : "none";
+function discover() {
+  owned.clear();
+  CARTES.forEach(k => { if (stateOf(k) !== "none") { owned.add(k.nom); copies[k.nom] ||= 1; } });
+}
 const storage = {
   remote: null, status: "navigateur",
   save() {
-    const data = { owned: [...owned], unlocked: [...unlocked], copies, off: [...off], updated: Date.now() };
+    const data = { owned: [...owned], unlocked: [...unlocked], copies, off: [...off], qcm: [...qcmDone], updated: Date.now() };
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch {}
     this.remote?.set(data).catch(() => {});
   },
@@ -582,7 +586,7 @@ const $ = s => document.querySelector(s);
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const cardHTML = (k, i = 0, show = false) => {
   const r = RARETES[k.r], u = UNIVERS[k.u];
-  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">${stateOf(k) === "ready" ? "🔑" : "🔒"}</span>`}${!show && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
+  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">${stateOf(k) === "ready" ? "🔑" : "🔒"}</span>`}${!show && stateOf(k) !== "none" && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
     <div class="in">
       <div class="top"><h3>${k.nom}</h3><span class="qi"><b>${k.qi}</b> QI</span></div>
       <div class="art l${k.icone.length <= 2 ? 1 : k.icone.length <= 3 ? 2 : k.icone.length <= 5 ? 3 : 4}">${k.icone}</div>
@@ -1054,12 +1058,12 @@ document.addEventListener("pointerover", e => {
 /* ---------- Filtres : Inventaire et Catalogue ---------- */
 const opt = (v, t) => `<option value="${v}">${t}</option>`;
 const ui = {};
-["inventaire", "catalogue"].forEach(id => {
+["inventaire"].forEach(id => {
   const bar = $(`#${id} .bar`);
   bar.innerHTML = `<input type="search" placeholder="Rechercher une carte…" aria-label="Rechercher">
     <select aria-label="Rareté">${opt("", "Toutes les raretés")}${Object.entries(RARETES).map(([k, r]) => opt(k, r.label)).join("")}</select>
     <select aria-label="Univers">${opt("", "Tous les univers")}${Object.entries(UNIVERS).map(([k, u]) => opt(k, u.nom)).join("")}</select>
-    ${id === "catalogue" ? `<select aria-label="Statut">${opt("", "Tous les statuts")}${opt("open", "Débloquées")}${opt("owned", "Verrouillées")}${opt("none", "Non obtenues")}</select>` : ""}
+    ${id === "catalogue" ? `<select aria-label="Statut">${opt("", "Tous les statuts")}${opt("open", "Débloquées")}${opt("ready", "Quiz disponible")}${opt("none", "Non découvertes")}</select>` : ""}
     <button class="btn ghost" type="button">Réinitialiser</button><span class="count"></span>`;
   const [q, fr, fu, fs] = bar.querySelectorAll("input,select");
   ui[id] = { q, fr, fu, fs, count: bar.querySelector(".count"), grid: $(`#${id} .grid`) };
@@ -1073,12 +1077,12 @@ function render(id) {
   if (s.fu.dataset.set !== want) { const cur = s.fu.value; s.fu.innerHTML = opt("", "Tous les univers") + want.split(",").map(k => opt(k, UNIVERS[k].nom)).join(""); s.fu.dataset.set = want; s.fu.value = want.split(",").includes(cur) ? cur : ""; }
   const q = norm(s.q.value.trim()), pos = s.fs?.value, A = ACT(), mine = A.filter(k => owned.has(k.nom)), nU = A.filter(k => unlocked.has(k.nom)).length;
   const src = id === "inventaire" ? mine : A;
-  const okPos = k => { if (!pos) return true; const st = stateOf(k); return pos === "owned" ? (st === "ready" || st === "locked") : st === pos; };
+  const okPos = k => { if (!pos) return true; return stateOf(k) === pos; };
   const list = src.filter(k => (!s.fr.value || k.r === s.fr.value) && (!s.fu.value || k.u === s.fu.value) && okPos(k)
     && (!q || norm(`${k.nom} ${k.desc} ${UNIVERS[k.u].nom}`).includes(q)));
   s.grid.innerHTML = list.length ? list.map((k, i) => cardHTML(k, Math.min(i, 12))).join("") : `<p class="empty">Aucune carte ne correspond.</p>`;
   s.count.textContent = id === "inventaire" ? `${list.length} / ${mine.length} cartes · ${mine.reduce((a, k) => a + copies[k.nom], 0)} exemplaires`
-    : `${list.length} cartes · ${mine.length} obtenues (dont ${mine.length - mine.filter(k => unlocked.has(k.nom)).length} verrouillées) · ${nU} / ${A.length} débloquées`;
+    : `${list.length} cartes · ${mine.length} découvertes (dont ${mine.length - nU} à débloquer) · ${nU} / ${A.length} débloquées`;
 }
 
 function refreshHome() {
@@ -1097,7 +1101,7 @@ function renderLast() {
   $("#lastPack").innerHTML = spin.last.map((k, i) => cardHTML(k, i)).join("");
 }
 function refreshAll() {
-  renderLast(); refreshHome(); renderUniverses(); renderExamen(); render("inventaire"); render("catalogue");
+  discover(); renderLast(); refreshHome(); renderUniverses(); renderQcm(); render("inventaire");
   if (location.hash === "#progression") renderTree();
   $("#saveInfo").textContent = storage.status === "compte" ? "Sauvegarde : ce navigateur + ton compte Claude" : "Sauvegarde : ce navigateur uniquement";
 }
@@ -1114,7 +1118,7 @@ document.addEventListener("pointerout", e => { const el = e.target.closest?.(".g
 /* ---------- Arbre de progression (SVG) ---------- */
 const NW = 196, NH = 52, GX = 64, GY = 16, PAD = 24;
 const layoutTree = () => {
-  const depth = {}, L = ACT();
+  const depth = {}, L = ACT().filter(k => stateOf(k) !== "none");   /* cartes non découvertes : cachées */
   const d = k => depth[k.nom] ??= k.pre.length ? 1 + Math.max(...k.pre.map(n => d(BY[n]))) : 0;
   L.forEach(d);
   const layers = [];
@@ -1124,15 +1128,15 @@ const layoutTree = () => {
   reindex();
   for (let r = 0; r < 4; r++) {   /* réduit les croisements d’arêtes */
     for (let i = 1; i < layers.length; i++) { layers[i].sort((a, b) => bary(a, n => BY[n].pre) - bary(b, n => BY[n].pre)); reindex(); }
-    for (let i = layers.length - 2; i >= 0; i--) { layers[i].sort((a, b) => bary(a, n => KIDS[n] || []) - bary(b, n => KIDS[n] || [])); reindex(); }
+    for (let i = layers.length - 2; i >= 0; i--) { layers[i].sort((a, b) => bary(a, n => (KIDS[n] || []).filter(m => m in idx)) - bary(b, n => (KIDS[n] || []).filter(m => m in idx))); reindex(); }
   }
   const H = Math.max(...layers.map(l => l.length)) * (NH + GY) - GY, pos = {};
   layers.forEach((l, i) => l.forEach((n, j) => pos[n] = { x: PAD + i * (NW + GX), y: PAD + (H - (l.length * (NH + GY) - GY)) / 2 + j * (NH + GY) }));
   return { pos, W: PAD * 2 + layers.length * NW + (layers.length - 1) * GX, H: H + PAD * 2 };
 };
-const STLAB = { open: "✓ débloquée", ready: "🔑 quiz disponible", locked: "🔒 prérequis manquants", none: "non obtenue" };
+const STLAB = { open: "✓ débloquée", ready: "🔑 quiz disponible", locked: "🔒 verrouillée", none: "non découverte" };
 function renderTree() {
-  const { pos, W, H } = layoutTree(), A = ACT(); let edges = "", nodes = "";
+  const { pos, W, H } = layoutTree(), A = ACT().filter(k => stateOf(k) !== "none"); let edges = "", nodes = "";
   A.forEach(k => k.pre.forEach(p => {
     const a = pos[p], b = pos[k.nom], x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, dx = Math.max(40, (x2 - x1) * .45), on = unlocked.has(p);
     edges += `<path class="edge${on ? " on" : ""}"${on ? ' pathLength="1"' : ""} data-a="${p}" data-b="${k.nom}" style="--u:${UNIVERS[BY[p].u].color}" d="M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}"/>`;
@@ -1146,7 +1150,7 @@ function renderTree() {
   });
   $("#tree").innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges}${nodes}</svg>`;
   const ready = A.filter(k => stateOf(k) === "ready").length;
-  $("#treeInfo").textContent = `${A.filter(k => unlocked.has(k.nom)).length} / ${A.length} cartes débloquées · ${ready} quiz disponible${ready > 1 ? "s" : ""}`;
+  $("#treeInfo").textContent = `${A.filter(k => unlocked.has(k.nom)).length} / ${ACT().length} cartes débloquées · ${ready} quiz disponible${ready > 1 ? "s" : ""}`;
 }
 function focusNode(name) {
   const svg = $("#tree svg"); if (!svg) return;
@@ -1183,8 +1187,8 @@ const sheet = $(".sheet");
 const replay = () => { sheet.classList.remove("settled"); clearTimeout(sheet._t); sheet._t = setTimeout(() => sheet.classList.add("settled"), 1200); modal.classList.remove("go"); requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("go"))); };
 const quiz = { qs: [], i: 0, good: 0, tok: 0 };
 let cur = null;
-const PRELAB = { open: "débloquée", ready: "verrouillée", locked: "verrouillée", none: "non obtenue" };
-const CHIP = { open: "Débloquée", ready: "Verrouillée · quiz disponible", locked: "Verrouillée · prérequis manquants", none: "Non obtenue" };
+const PRELAB = { open: "débloquée", ready: "quiz disponible", locked: "verrouillée", none: "non découverte" };
+const CHIP = { open: "Débloquée", ready: "Découverte · quiz disponible", locked: "Verrouillée", none: "Non découverte · prérequis manquants" };
 
 function sideHTML(k, note = "") {
   const st = stateOf(k), r = RARETES[k.r], n = copies[k.nom] || 0;
@@ -1192,8 +1196,7 @@ function sideHTML(k, note = "") {
     return `<button class="pre ${ok ? "ok" : "ko"}" data-go="${p}"><span>${ok ? "✓" : "✗"}</span>${p}<small>${PRELAB[s]}</small></button>`; }).join("");
   const act = st === "open" ? `<p class="mut">✓ Carte débloquée${n > 1 ? ` : tes ${n} exemplaires comptent` : ""}</p>`
     : st === "ready" ? `<button class="btn" data-act="quiz">Passer le quiz</button><p class="mut">5 questions · une seule erreur et le quiz s’arrête</p>`
-    : st === "locked" ? `<p class="mut">Débloque d’abord les prérequis manquants pour passer le quiz.</p>`
-    : spin.cards.some(c => c.nom === k.nom) ? `<p class="mut">Clique sur « Récupérer les 3 cartes » pour l’ajouter à ton inventaire.</p>` : `<p class="mut">Tu n’as pas encore cette carte. Tente ta chance au <a href="#spin" data-act="close"><u>Spin</u></a>.</p>`;
+    : `<p class="mut">Carte non découverte : débloque d’abord tous ses prérequis (✗ ci-dessus) pour la découvrir et passer son quiz.</p>`;
   return `${note ? `<p class="note">${note}</p>` : ""}<h3>${k.nom}</h3><p class="mut">${UNIVERS[k.u].nom} · ${r.label} · ${k.qi} QI</p>
     <p><span class="chip s-${st}">${CHIP[st]}</span>${n > 1 ? ` <span class="chip">×${n}</span>` : ""}</p><h4>Prérequis</h4>${rows || `<p class="mut">Aucun prérequis.</p>`}<div class="act">${act}</div>`;
 }
@@ -1220,7 +1223,10 @@ function showQ() {
 }
 function endQuiz() {
   const k = cur, n = copies[k.nom] || 1;
+  const avant = new Set(owned);
   unlocked.add(k.nom); owned.add(k.nom); copies[k.nom] = n; storage.save(); refreshAll();
+  const nouv = CARTES.filter(c => active(c) && owned.has(c.nom) && !avant.has(c.nom));
+  if (nouv.length) toast(`${nouv.length > 1 ? "Nouvelles cartes découvertes" : "Nouvelle carte découverte"} : ${nouv.map(c => c.nom).join(", ")}`);
   $("#stage").innerHTML = flipHTML(k, false); replay(); sfx("win");
   $("#side").innerHTML = `<h3>Bravo !</h3><p>5 / 5 : « ${k.nom} » est débloquée${n > 1 ? ` (${n} exemplaires)` : ""}.</p><div class="act"><button class="btn" data-act="close">Super</button></div>`;
 }
@@ -1297,13 +1303,13 @@ $("#claim").addEventListener("click", () => {
   toast(`${n} cartes ajoutées à ton inventaire`);
 });
 $("#wipe").addEventListener("click", () => {
-  spin.last = []; owned.clear(); unlocked.clear(); Object.keys(copies).forEach(n => delete copies[n]);
+  spin.last = []; qcmDone.clear(); owned.clear(); unlocked.clear(); Object.keys(copies).forEach(n => delete copies[n]);
   DEFAUT.forEach(n => { owned.add(n); unlocked.add(n); copies[n] = 1; });
   storage.save(); refreshAll(); toast("Collection réinitialisée");
 });
 
 /* ---------- Onglets (via #accueil, #inventaire, #catalogue, #progression, #spin) ---------- */
-/* ---------- Examen : exercices corrigés (banque à compléter avec les annales) ---------- */
+/* ---------- Examen : onglet retiré de la page, banque d’exercices conservée (inutilisée) ---------- */
 const EXO = (id, u, titre, notions, enonce, correction, source) => ({ id, u, titre, notions, enonce, correction, source, td: +source.match(/TD (\d+)/)[1] });
 const EXOS = [
 /* ===== TD 3 : mesurabilité ===== */
@@ -1407,7 +1413,7 @@ String.raw`Dans $L^1=L^1(\mathbb{R})$, $\mathcal{F}$ désigne la transformée de
 String.raw`1) Par le lemme de Riemann–Lebesgue, $\mathcal{F}f(x)\to0$ quand $|x|\to\infty$ pour $f\in L^1$ : la constante $1$ n’est pas une transformée de Fourier.<br>2) $f*f=f$ donne $\sqrt{2\pi}\,(\mathcal{F}f)^2=\mathcal{F}f$, donc $\mathcal{F}f$ vaut $0$ ou $\frac1{\sqrt{2\pi}}$ en chaque point ; étant continue, c’est une constante, et la valeur non nulle est exclue par 1) : $f=0$.<br>3) Si $g*f=f$ pour tout $f$, alors $\sqrt{2\pi}\,\mathcal{F}g\,\mathcal{F}f=\mathcal{F}f$, donc $\mathcal{F}g\equiv\frac1{\sqrt{2\pi}}$, impossible d’après 1).<br>4) $\int|\mathcal{F}f|\le2\|\mathcal{F}f\|_\infty+\|y\,\mathcal{F}f\|_1<+\infty$. Par la formule d’inversion, $f(t)=\frac1{\sqrt{2\pi}}\int\mathcal{F}f(x)e^{itx}\lambda(dx)$ presque partout ; la dérivation sous l’intégrale est justifiée par la domination $|x\,\mathcal{F}f(x)|$ (intégrable), d’où un représentant de classe $C^1$.`, "TD 8 · Ex. VIII.4")
 ];
 const exoUi = { u: $("#exoU"), s: $("#exoS"), all: $("#exoAll"), count: $("#exoCount"), list: $("#exoList") };
-exoUi.s.innerHTML = opt("", "Toutes les séances") + [...new Set(EXOS.map(e => e.td))].sort((a, b) => a - b).map(n => opt(n, `TD ${n}`)).join("");
+if (exoUi.s) exoUi.s.innerHTML = opt("", "Toutes les séances") + [...new Set(EXOS.map(e => e.td))].sort((a, b) => a - b).map(n => opt(n, `TD ${n}`)).join("");
 const exoHTML = e => `<article class="exo" style="--u:${UNIVERS[e.u].color}"><header><h3>${e.titre}</h3><span class="src">${e.source} · ${UNIVERS[e.u].nom}</span></header>
   <p class="chips">${e.notions.map(n => `<span class="chip s-${stateOf(BY[n])}">${n}</span>`).join(" ")}</p>
   <div class="txt">${e.enonce}</div>
@@ -1422,8 +1428,31 @@ function renderExamen() {
     : `<p class="empty">${pool.length ? "Aucun exercice ne correspond à tes cartes débloquées. Coche « Tout le deck » pour t’entraîner sur toutes les notions." : "Aucun exercice pour l’instant."}</p>`;
   tex(exoUi.list);
 }
-$("#exoBar").addEventListener("change", renderExamen);
 const pl = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+/* ---------- Onglet QCM ---------- */
+const qcmById = id => QCMS.find(q => q.id === id);   /* données complètes : nom, univers, questions[] (enonce, choix, reponse, explication) */
+const completeQcm = id => { qcmDone.add(id); storage.save(); refreshAll(); };   /* à appeler à la fin d’un QCM réussi */
+const openQcm = id => toast("L’interface du QCM arrive bientôt.");   /* qcmById(id).questions contient déjà les questions */   /* à remplacer par l’interface de passage */
+async function loadQcms() {
+  try {
+    const fichiers = await (await fetch("qcm/index.json", { cache: "no-cache" })).json();
+    const L = await Promise.all(fichiers.map(async f => { const r = await fetch(`qcm/${f}`, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.json(); }));
+    QCMS = L.filter(q => q?.id && q.univers in UNIVERS && Array.isArray(q.questions));
+    qcmEtat = "ok";
+  } catch { QCMS = []; qcmEtat = "erreur"; }
+  renderQcm();
+}
+function renderQcm() {
+  const L = QCMS.filter(q => !off.has(q.univers)), n = L.filter(q => qcmDone.has(q.id)).length;
+  $("#qcmCount").textContent = qcmEtat === "ok" ? `${n} / ${L.length} complété${n > 1 ? "s" : ""}.` : "";
+  $("#qcmList").innerHTML = qcmEtat === "chargement" ? `<p class="empty">Chargement des QCM…</p>`
+    : qcmEtat === "erreur" ? `<p class="empty">Impossible de charger le dossier <b>qcm/</b>. Ouvre le site via un serveur (GitHub Pages, ou <code>python3 -m http.server</code> dans le dossier du projet) : les navigateurs bloquent la lecture des fichiers JSON quand la page est ouverte directement depuis le disque.</p>`
+    : L.length ? L.map(q => { const u = UNIVERS[q.univers], ok = qcmDone.has(q.id), nq = q.questions.length;
+      return `<button class="qcm${ok ? " done" : ""}" type="button" data-id="${q.id}" style="--u:${u.color}"><span class="qu">${u.nom}</span><strong>${q.nom}</strong><span class="qs">${ok ? "✓ Complété" : "À faire"} · ${nq} question${nq > 1 ? "s" : ""}</span></button>`; }).join("")
+    : `<p class="empty">Aucun QCM : active un univers dans l’onglet Univers.</p>`;
+}
+loadQcms();
+$("#qcmList").addEventListener("click", e => { const b = e.target.closest(".qcm"); if (b) openQcm(b.dataset.id); });
 function renderUniverses() {
   $("#uniTab").innerHTML = Object.entries(UNIVERS).map(([key, u]) => {
     const all = CARTES.filter(k => k.u === key), by = r => all.filter(k => k.r === r).length;
@@ -1441,7 +1470,7 @@ function setUniverse(key, on) {
   toast(`${UNIVERS[key].nom} ${on ? "activé" : "désactivé"}${also.length ? ` (${on ? "nécessaire" : "dépend de lui"} : ${also.join(", ")}, aussi ${on ? "activé" : "désactivé"})` : ""}`);
 }
 $("#uniTab").addEventListener("change", e => { const cb = e.target.closest("input[data-u]"); if (cb) setUniverse(cb.dataset.u, cb.checked); });
-const TABS = ["accueil", "inventaire", "catalogue", "progression", "spin", "examen", "univers"];
+const TABS = ["accueil", "inventaire", "progression", "qcm", /* "spin", */ "univers"];   /* Spin masqué : le remettre ici pour le réactiver */
 function route() {
   const h = location.hash.slice(1), tab = TABS.includes(h) ? h : "accueil";
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === tab));

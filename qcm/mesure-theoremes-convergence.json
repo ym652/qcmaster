@@ -1,0 +1,96 @@
+{
+  "id": "mesure-theoremes-convergence",
+  "univers": "mesure",
+  "nom": "Théorèmes de convergence",
+  "ordre": 3,
+  "questions": [
+    {
+      "enonce": "Soit $f_n=-\\mathbf{1}_{[n,+\\infty[}$ sur $\\mathbb{R}$ : la suite est croissante et converge simplement vers $0$. Que constate-t-on ?",
+      "choix": [
+        "$\\int f_n=-\\infty$ pour tout $n$ alors que $\\int 0=0$ : la positivité est nécessaire",
+        "$\\int f_n\\to 0$, comme le prédit le théorème de convergence monotone",
+        "La suite ne converge pas simplement",
+        "$\\int f_n=0$ pour tout $n$"
+      ],
+      "reponse": 0,
+      "explication": "Le théorème de convergence monotone exige des fonctions positives (ou $f_0$ intégrable). Ici $\\int f_n=-\\infty$ pour tout $n$, donc la limite des intégrales n’est pas l’intégrale de la limite."
+    },
+    {
+      "enonce": "Soit $f_n=n\\,\\mathbf{1}_{]0,1/n[}$, de $[0,1]$ dans $\\mathbb{R}$. Que valent $\\int\\liminf f_n\\,d\\lambda$ et $\\liminf\\int f_n\\,d\\lambda$ ?",
+      "choix": [
+        "$1$ et $1$",
+        "$0$ et $0$",
+        "$0$ et $1$",
+        "$1$ et $0$"
+      ],
+      "reponse": 2,
+      "explication": "$f_n(x)\\to0$ pour tout $x$, donc $\\int\\liminf f_n=0$, tandis que $\\int f_n=n\\cdot\\tfrac1n=1$. L’inégalité de Fatou $0\\le1$ est stricte."
+    },
+    {
+      "enonce": "Pour la même suite $f_n=n\\,\\mathbf{1}_{]0,1/n[}$ sur $[0,1]$, pourquoi ne peut-on pas appliquer la convergence dominée ?",
+      "choix": [
+        "Les $f_n$ ne convergent pas simplement",
+        "Les $f_n$ ne sont pas mesurables",
+        "Les $f_n$ ne sont pas positives",
+        "Aucune fonction intégrable ne domine tous les $f_n$"
+      ],
+      "reponse": 3,
+      "explication": "On a $\\sup_n f_n\\approx \\tfrac1x$ près de $0$, qui n’est pas intégrable sur $]0,1]$ : il n’existe pas de domination intégrable."
+    },
+    {
+      "enonce": "Que vaut $\\lim_{n\\to\\infty}\\int_{[0,1]}x^n\\,d\\lambda(x)$ ?",
+      "choix": [
+        "$1$",
+        "$0$",
+        "$\\tfrac12$",
+        "$+\\infty$"
+      ],
+      "reponse": 1,
+      "explication": "$x^n\\to0$ pour tout $x\\in[0,1[$ et $0\\le x^n\\le1$, intégrable sur $[0,1]$ : par convergence dominée la limite vaut $0$ (on retrouve $\\tfrac1{n+1}\\to0$)."
+    },
+    {
+      "enonce": "Que vaut $\\lim_{n\\to\\infty}\\int_{\\mathbb{R}}e^{-x^2}\\cos\\left(\\tfrac{x}{n}\\right)d\\lambda(x)$ ?",
+      "choix": [
+        "$\\sqrt{\\pi}$",
+        "$0$",
+        "$1$",
+        "$+\\infty$"
+      ],
+      "reponse": 0,
+      "explication": "$\\cos(x/n)\\to1$ et $|e^{-x^2}\\cos(x/n)|\\le e^{-x^2}$, intégrable : par convergence dominée la limite est $\\int e^{-x^2}d\\lambda=\\sqrt\\pi$."
+    },
+    {
+      "enonce": "Que vaut $\\int_{[0,1]}\\sum_{n\\ge0}x^n\\,d\\lambda(x)$ ?",
+      "choix": [
+        "$1$",
+        "$2$",
+        "$+\\infty$",
+        "$\\ln 2$"
+      ],
+      "reponse": 2,
+      "explication": "Pour des termes positifs, on peut intervertir : $\\sum_{n\\ge0}\\int_0^1x^n dx=\\sum\\tfrac1{n+1}=+\\infty$ (série harmonique)."
+    },
+    {
+      "enonce": "Soit $f_n=\\mathbf{1}_{[n,n+1]}$ sur $\\mathbb{R}$. Laquelle de ces affirmations est vraie ?",
+      "choix": [
+        "$f_n\\to0$ simplement mais $\\int f_n=1$ pour tout $n$",
+        "$f_n\\to1$ simplement",
+        "$f_n\\to0$ uniformément, donc $\\int f_n\\to0$",
+        "$f_n\\to0$ dans $L^1$"
+      ],
+      "reponse": 0,
+      "explication": "Le « bloc » de masse $1$ s’échappe vers l’infini : convergence simple vers $0$, mais pas uniforme ($\\sup f_n=1$) et pas dans $L^1$ ($\\|f_n\\|_1=1$)."
+    },
+    {
+      "enonce": "Soient $f_n\\ge0$ mesurables avec $\\int f_n\\,d\\lambda\\le1$ pour tout $n$, et $f_n\\to f$ presque partout. Que peut-on conclure ?",
+      "choix": [
+        "$\\int f\\,d\\lambda=1$",
+        "$\\int f\\,d\\lambda\\le1$",
+        "$\\int f\\,d\\lambda\\ge1$",
+        "$f$ est bornée par $1$"
+      ],
+      "reponse": 1,
+      "explication": "Lemme de Fatou : $\\int f=\\int\\liminf f_n\\le\\liminf\\int f_n\\le1$. L’égalité peut être fausse (exemple $n\\mathbf{1}_{]0,1/n[}$ pour une masse qui disparaît)."
+    }
+  ]
+}
