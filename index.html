@@ -188,6 +188,42 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .opts button:disabled { cursor:default; color:var(--text); }
 .opts button.good { background:#16a34a33; border-color:#16a34a; } .opts button.bad { background:#dc262633; border-color:#dc2626; }
 .side mjx-container svg { vertical-align:middle; }
+/* Interface plein écran des QCM */
+.qrun { --qbg:color-mix(in srgb,var(--bg) 45%,var(--surface)); position:fixed; inset:0; z-index:50; display:none; flex-direction:column; overflow:auto; padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  background-color:var(--qbg); background-image:radial-gradient(circle at 50% -12%,color-mix(in srgb,var(--u) 16%,transparent),transparent 55%); }
+.qrun.on { display:flex; animation:qrOpen .3s ease both; }
+.qrun::before { content:""; position:fixed; inset:0; pointer-events:none; background-image:linear-gradient(color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px); background-size:48px 48px; -webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 20%,transparent 80%); mask-image:radial-gradient(ellipse at 50% 42%,#000 20%,transparent 80%); }
+.qrun > * { position:relative; }
+.qr-top { display:flex; align-items:center; gap:14px; padding:16px clamp(16px,4vw,40px); }
+.qr-top .btn.ghost { background:var(--surface); flex:none; }
+.qr-title { min-width:0; display:flex; flex-direction:column; line-height:1.25; }
+.qr-title small { font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--u); }
+.qr-title strong { font-family:var(--serif); font-size:1.05rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.qr-bar { height:4px; margin:0 clamp(16px,4vw,40px); border-radius:9px; background:color-mix(in srgb,var(--text) 9%,transparent); overflow:hidden; }
+.qr-bar span { display:block; height:100%; width:0; background:var(--u); transition:width .45s ease; }
+.qr-main { flex:1; width:100%; max-width:780px; margin:0 auto; padding:clamp(24px,6vh,64px) clamp(16px,4vw,32px) 48px; display:flex; flex-direction:column; justify-content:center; }
+.qr-q { animation:qrIn .35s ease both; }
+.qr-n { margin:0 0 10px; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.qr-t { margin:0 0 28px; font-size:clamp(1.2rem,2.6vw,1.65rem); font-weight:500; line-height:1.4; }
+.qr-opts button { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:15px 18px; margin-bottom:12px; border-radius:14px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:1.02rem; transition:border-color .2s,background .2s,transform .15s; }
+.qr-opts button b { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--bg2); color:var(--muted); font-size:.85rem; }
+.qr-opts button:hover:not(:disabled) { border-color:var(--u); transform:translateX(3px); }
+.qr-opts button:disabled { cursor:default; color:var(--text); }
+.qr-opts button.dim { opacity:.5; }
+.qr-opts button.good { background:#16a34a33; border-color:#16a34a; opacity:1; } .qr-opts button.good b { background:#16a34a; color:#fff; }
+.qr-opts button.bad { background:#dc262633; border-color:#dc2626; opacity:1; } .qr-opts button.bad b { background:#dc2626; color:#fff; }
+.qr-corr { margin-top:8px; padding:20px 22px; border-radius:14px; background:var(--surface); border:1px solid #dc262666; border-left:6px solid #dc2626; animation:qrIn .35s ease both; }
+.qr-corr h3 { margin:0 0 8px; font-family:var(--serif); font-size:1.2rem; }
+.qr-corr p { margin:6px 0; } .qr-corr .btn { margin-top:14px; }
+.qr-win { text-align:center; animation:qrIn .4s ease both; }
+.qr-big { display:grid; place-items:center; width:84px; height:84px; margin:0 auto 18px; border-radius:50%; background:var(--u); color:#fff; font-size:2.6rem; box-shadow:0 12px 40px color-mix(in srgb,var(--u) 45%,transparent); }
+.qr-win h2 { margin:0 0 6px; font-family:var(--serif); font-size:2rem; } .qr-win .btn { margin-top:20px; }
+.qrun mjx-container svg { vertical-align:middle; }
+body.noscroll { overflow:hidden; }
+@keyframes qrOpen { from { opacity:0; } to { opacity:1; } }
+@keyframes qrIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .qrun.on,.qr-q,.qr-corr,.qr-win { animation:none; } }
+
 .flipper .card.locked { filter:none; opacity:1; } .flipper .card.locked .in { filter:grayscale(.8); }
 
 .trio { display:flex; gap:clamp(8px,2vw,20px); justify-content:center; align-items:flex-start; }
@@ -370,6 +406,14 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
   </div>
 </div>
 
+<div class="qrun" id="qcmRun" role="dialog" aria-modal="true" aria-label="QCM" tabindex="-1">
+  <div class="qr-top">
+    <button class="btn ghost" id="qrQuit" type="button">✕ Quitter</button>
+    <div class="qr-title"><small id="qrUni"></small><strong id="qrNom"></strong></div>
+  </div>
+  <div class="qr-bar"><span id="qrBar"></span></div>
+  <div class="qr-main" id="qrBody"></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1432,7 +1476,60 @@ const pl = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 /* ---------- Onglet QCM ---------- */
 const qcmById = id => QCMS.find(q => q.id === id);   /* données complètes : nom, univers, questions[] (enonce, choix, reponse, explication) */
 const completeQcm = id => { qcmDone.add(id); storage.save(); refreshAll(); };   /* à appeler à la fin d’un QCM réussi */
-const openQcm = id => toast("L’interface du QCM arrive bientôt.");   /* qcmById(id).questions contient déjà les questions */   /* à remplacer par l’interface de passage */
+/* ---------- Interface de passage d’un QCM (plein écran) ---------- */
+const run = { q: null, qs: [], i: 0, tok: 0, busy: false };
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function openQcm(id) {
+  const q = qcmById(id); if (!q?.questions.length) return toast("Ce QCM n’a pas encore de questions.");
+  run.q = q; run.i = 0; run.busy = false; run.tok++;
+  run.qs = q.questions.map(x => { const ord = shuffle(x.choix.map((_, j) => j)); return { t: x.enonce, o: ord.map(j => x.choix[j]), a: ord.indexOf(x.reponse), e: x.explication || "" }; });
+  const u = UNIVERS[q.univers], el = $("#qcmRun");
+  el.style.setProperty("--u", u.color); $("#qrUni").textContent = u.nom; $("#qrNom").textContent = q.nom;
+  el.classList.add("on"); document.body.classList.add("noscroll"); sfx("open"); showRunQ(); el.focus({ preventScroll: true });
+}
+function closeRun() {
+  const el = $("#qcmRun"); if (!el.classList.contains("on")) return;
+  run.tok++; el.classList.remove("on"); document.body.classList.remove("noscroll"); sfx("close");
+}
+function showRunQ() {
+  const q = run.qs[run.i], n = run.qs.length; run.busy = false;
+  $("#qrBar").style.width = `${100 * run.i / n}%`;
+  $("#qrBody").innerHTML = `<div class="qr-q"><p class="qr-n">Question ${run.i + 1} / ${n}</p><h2 class="qr-t">${esc(q.t)}</h2>
+    <div class="qr-opts">${q.o.map((x, j) => `<button type="button" data-j="${j}"><b>${"ABCDEF"[j]}</b><span>${esc(x)}</span></button>`).join("")}</div></div>`;
+  tex($("#qrBody")); $("#qcmRun").scrollTo(0, 0);
+}
+function winRun() {
+  const n = run.qs.length; completeQcm(run.q.id);
+  $("#qrBar").style.width = "100%";
+  $("#qrBody").innerHTML = `<div class="qr-win"><div class="qr-big">✓</div><h2>QCM réussi !</h2><p>${n} / ${n} · « ${esc(run.q.nom)} »</p><button class="btn" type="button" data-act="end">Terminer</button></div>`;
+  sfx("win"); $("#qrBody button")?.focus();
+}
+async function answerRun(b) {
+  if (run.busy) return; run.busy = true;
+  const q = run.qs[run.i], tok = run.tok, ok = +b.dataset.j === q.a, btns = [...$("#qrBody").querySelectorAll(".qr-opts button")];
+  btns.forEach(x => { x.disabled = true; x.classList.add("dim"); });
+  b.classList.remove("dim"); b.classList.add(ok ? "good" : "bad"); sfx(ok ? "good" : "bad");
+  if (ok) {
+    await wait(950); if (tok !== run.tok) return;
+    run.i++; run.i < run.qs.length ? showRunQ() : winRun(); return;
+  }
+  const bonne = btns[q.a]; bonne.classList.remove("dim"); bonne.classList.add("good");   /* la correction est donnée */
+  $("#qrBody").insertAdjacentHTML("beforeend", `<div class="qr-corr"><h3>❌ Mauvaise réponse : le QCM s’arrête</h3>
+    <p><b>Bonne réponse :</b> ${esc(q.o[q.a])}</p>${q.e ? `<p>${esc(q.e)}</p>` : ""}<button class="btn" type="button" data-act="end">Quitter le QCM</button></div>`);
+  tex($("#qrBody")); $("#qrBody .qr-corr").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("#qrBody .qr-corr .btn").focus({ preventScroll: true });
+}
+$("#qrBody").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.act === "end") return closeRun();
+  if (b.dataset.j !== undefined) answerRun(b);
+});
+$("#qrQuit").addEventListener("click", closeRun);
+document.addEventListener("keydown", e => {
+  if (!$("#qcmRun").classList.contains("on")) return;
+  if (e.key === "Escape") return closeRun();
+  const k = e.key.toLowerCase(), j = /^[1-6]$/.test(k) ? +k - 1 : "abcdef".indexOf(k);
+  if (k.length === 1 && j >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) $(`#qrBody .qr-opts button[data-j="${j}"]`)?.click();
+});
 async function loadQcms() {
   try {
     const fichiers = await (await fetch("qcm/index.json", { cache: "no-cache" })).json();
