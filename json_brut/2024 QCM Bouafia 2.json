@@ -1,0 +1,69 @@
+{
+  "metadata": { "source": "2024 Quizz Bouafia 2.pdf" },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "La fonction indicatrice de \\([0,1] \\cup ]2,3[\\) est borélienne.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Les ensembles [0,1] et ]2,3[ sont des parties respectivement fermées et ouvertes de R, donc elles sont boréliennes. Leur union reste borélienne, par les propriétés de stabilité des tribus. La fonction 1\\( _{[0,1]\\cup]2,3[} \\) est donc borélienne."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X\\) un ensemble, que l'on munit de sa tribu des parties \\(\\mathcal{P}(X)\\). La mesure de comptage sur \\(X\\) est \\(\\sigma\\)-finie.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Cela est faux lorsque \\(X\\) est indénombrable. En effet, supposons par l'absurde que l'on puisse décomposer \\(X = \\bigcup_{n \\in \\mathbb{N}} A_n\\) en une union de parties \\(A_n\\) de mesure finie pour la mesure de comptage, c'est-à-dire que les \\(A_n\\) sont finies. Dans ce cas, \\(X\\) est dénombrable."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "On considère un ensemble \\(X\\), que l'on munit de sa tribu des parties \\(\\mathcal{P}(X)\\). Toute application \\(h: X \\to E\\) à valeurs dans un espace mesurable \\((E, \\mathcal{E})\\) est mesurable (pour les tribus \\(\\mathcal{P}(X)\\) et \\(\\mathcal{E}\\)).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, pour tout \\(A \\in \\mathcal{E}\\), l'image réciproque \\(h^{-1}(A)\\) est bien un sous-ensemble de \\(X\\)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X\\) une variable aléatoire réelle (définie sur un espace de probabilité \\((\\Omega, \\mathcal{T}, \\mathbb{P})\\)). Si \\(X\\) suit la loi \\(\\delta_0\\) (mesure de Dirac en 0), alors \\(\\mathbb{P}(X = 0) = 1\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Car \\(\\mathbb{P}(X = 0) = \\mathbb{P}(X\\in \\{0\\}) = \\delta_0(\\{0\\}) = 1\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,\\mathcal{T})\\) un espace mesurable. L'application \\(\\mu \\colon \\mathcal{T}\\to [0,\\infty ]\\) définie par\n\\[\n\\forall A \\in \\mathcal {T}, \\qquad \\mu (A) = \\left\\{ \\begin{array}{l l} 0 & \\text {si} A = \\emptyset \\\\ \\infty & \\text {si} A \\neq \\emptyset \\end{array} \\right.\n\\]",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, on a tout d'abord \\(\\mu(\\emptyset)=0\\), par définition. Vérifions maintenant la \\(\\sigma\\)-additivité. Si \\((A_{n})_{n\\in\\mathbb{N}}\\) est une famille dénombrable de parties mesurables disjointes de \\(X\\), alors\n— soit les \\(A_{n}\\) sont tous vides, et dans ce cas\n\\[\n\\mu \\left(\\bigcup_ {n \\in \\mathbb {N}} A _ {n}\\right) = \\mu (\\emptyset) = \\sum_ {n = 0} ^ {\\infty} \\mu (A _ {n}) = \\sum_ {n = 0} ^ {\\infty} 0\n\\]\n— ou bien l'un au moins des \\(A_{n}\\) est non vide, ce qui implique que \\(\\sum_{n=0}^{\\infty} \\mu(A_{n}) = \\infty\\) et de même, \\(\\bigcup_{n=0}^{\\infty} A_{n}\\), étant non vide, a une mesure infinie.\nLa mesure ainsi construite est cependant très pathologique (lorsque l'on aura introduit la théorie de l'intégration, vous pourrez montrer que la seule fonction intégrable par rapport à \\(\\mu\\) est la fonction nulle)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "On note \\(X\\) un ensemble et \\(\\mathcal{C}\\) un sous-ensemble de \\(\\mathcal{P}(X)\\). Alors tout élément de la tribu engendrée \\(\\sigma(\\mathcal{C})\\) s'écrit comme une union dénombrable d'éléments de \\(\\mathcal{C}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Un contre-exemple est donnée par la tribu borélienne \\(\\mathcal{B}(\\mathbb{R}) = \\sigma(\\mathcal{T})\\) de \\(\\mathbb{R}\\), engendrée par la topologie (usuelle) \\(\\mathcal{T}\\) de \\(\\mathbb{R}\\) (l'ensemble des ouverts de \\(\\mathbb{R}\\)). Ici, on voit bien que toute union (même indénombrable) d'ouverts reste ouverte. Or, il existe des boréliens qui ne sont pas des ouverts, par exemple [0,1]."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X,\\mathcal{T},\\mu)\\) un espace mesuré, \\((E,\\mathcal{C})\\) un espace mesurable et \\(h\\colon X\\to E\\) une application mesurable. Alors la fonction \\(\\nu\\colon\\mathcal{C}\\to[0,\\infty]\\) définie par \\(\\nu(A)=\\mu(h^{-1}(A))\\) est une mesure.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Remarquons que \\(\\nu\\) est bien défini, puisque \\(h^{-1}(A) \\in \\mathcal{T}\\) dès lors que \\(A \\in \\mathcal{C}\\). On vérifie que :\n— \\(\\nu (\\emptyset) = \\mu (h^{-1}(\\emptyset)) = \\mu (\\emptyset) = 0.\\)\n— Si \\(A_0, A_1, A_2, \\ldots\\) est une famille dénombrable des parties mesurables de \\(E\\) deux à deux disjointes, d'union \\(A\\), alors\n\\[\nh ^ {- 1} (A) = h ^ {- 1} \\left(\\bigcup_ {n = 0} ^ {\\infty} A _ {n}\\right) = \\bigcup_ {n = 0} ^ {\\infty} h ^ {- 1} (A _ {n})\n\\]\nest une union dénombrable disjointe, et donc\n\\[\n\\nu (A) = \\mu \\left(\\bigcup_ {n = 0} ^ {\\infty} h ^ {- 1} (A _ {n})\\right) = \\sum_ {n = 0} ^ {\\infty} \\mu (h ^ {- 1} (A _ {n})) = \\sum_ {n = 0} ^ {\\infty} \\nu (A _ {n}).\n\\]\nOn dit que \\(\\nu\\) est la mesure image de \\(\\mu\\) par \\(h\\). Un cas important est la construite de la loi d'une variable aléatoires \\(X: \\Omega \\to E\\) définie sur un espace de probabilité \\((\\Omega, \\mathcal{T}, \\mathbb{P})\\). En effet, la loi \\(P_X\\) (de \\(X\\)) a été définie comme étant la mesure image de \\(\\mathbb{P}\\) par \\(X\\)."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Si \\(\\mathcal{T}_1\\) et \\(\\mathcal{T}_2\\) sont deux tribus sur un même ensemble \\(X\\), alors \\(\\mathcal{T}_1 \\cup \\mathcal{T}_2\\) est une tribu sur \\(X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Considérons le contre-exemple suivant :\n\\[\nX = \\{1, 2, 3 \\}\n\\]\n\\[\n\\mathscr {T} _ {1} = \\{\\emptyset , \\{1 \\}, \\{2, 3 \\}, X \\}\n\\]\n\\[\n\\mathscr {T} _ {2} = \\{\\emptyset , \\{1, 2 \\}, \\{3 \\}, X \\}\n\\]\nLa collection \\(\\mathcal{T}_1 \\cup \\mathcal{T}_2\\) contient les ensembles \\(\\{1\\}\\) et \\(\\{3\\}\\), mais pas \\(\\{1,3\\}\\). Elle n'est donc pas stable par union finie et ne peut pas être une tribu."
+    }
+  ]
+}

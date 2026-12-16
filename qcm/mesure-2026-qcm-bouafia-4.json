@@ -1,0 +1,100 @@
+{
+  "id": "mesure-2026-qcm-bouafia-4",
+  "univers": "mesure",
+  "nom": "2026 QCM Bouafia 4",
+  "ordre": 8,
+  "metadata": {
+    "source": "2026 Quizz Bouafia 4.pdf",
+    "note": "QCM – Mesures sur un espace produit (Corrigé)."
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Tout élément de $\\mathcal{B}(\\mathbb{R})\\otimes \\mathcal{B}(\\mathbb{R})$ est une réunion dénombrable d'ensembles de la forme $A\\times B$, avec $A,B\\in \\mathcal{B}(\\mathbb{R})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La diagonale $\\Delta = \\{(x,x):x\\in\\mathbb{R}\\}$ est fermée, donc dans $\\mathcal{B}(\\mathbb{R}^{2})=\\mathcal{B}(\\mathbb{R})\\otimes\\mathcal{B}(\\mathbb{R})$. Supposons $\\Delta=\\bigcup_{n}A_{n}\\times B_{n}$. Si $A_{n}\\times B_{n}$ est non vide, alors pour tous $a\\in A_{n}$ et $b\\in B_{n}$ on a $(a,b)\\in\\Delta$, donc $a=b$ : ceci force $A_{n}=B_{n}=\\{c_{n}\\}$. La diagonale serait alors dénombrable, ce qui est absurde.\nL'animation du cours montre que les ouverts (par exemple les boules) sont réunions dénombrables de pavés ; ce n'est pas le cas de tous les boréliens."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "On a $\\lambda^{(2)}(\\mathbb{Q} \\times \\mathbb{R}) = 0$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Par définition de la mesure produit, $\\lambda^{(2)}(\\mathbb{Q} \\times \\mathbb{R}) = \\lambda(\\mathbb{Q}) \\lambda(\\mathbb{R}) = 0 \\times (+\\infty) = 0$, avec la convention habituelle $0 \\times \\infty = 0$ de la théorie de la mesure. On le retrouve avec la formule par sections : pour tout $y$, la section horizontale est $\\mathbb{Q}$, donc\n$$\\lambda^{(2)}(\\mathbb{Q} \\times \\mathbb{R}) = \\int_{\\mathbb{R}} \\lambda(\\mathbb{Q}) \\mathrm{d}\\lambda(y) = \\int_{\\mathbb{R}} 0 \\mathrm{d}\\lambda(y) = 0.$$"
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "On note $\\lambda$ la mesure de Lebesgue et $\\nu$ la mesure de comptage sur $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$, et $\\Delta = \\{(x,x): x\\in \\mathbb{R}\\}$. Alors\n$$\\int_{\\mathbb{R}} \\nu(\\{y \\in \\mathbb{R}: (x, y) \\in \\Delta\\}) \\mathrm{d}\\lambda(x) = \\int_{\\mathbb{R}} \\lambda(\\{x \\in \\mathbb{R}: (x, y) \\in \\Delta\\}) \\mathrm{d}\\nu(y).$$",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Les sections de $\\Delta$ sont des singletons : $\\{y:(x,y)\\in\\Delta\\}=\\{x\\}$ et $\\{x:(x,y)\\in\\Delta\\}=\\{y\\}$. Le membre de gauche vaut $\\int_{\\mathbb{R}}1\\mathrm{d}\\lambda=+\\infty$, celui de droite $\\int_{\\mathbb{R}}0\\mathrm{d}\\nu=0$.\nIl n'y a pas de contradiction avec le théorème 2 : la mesure de comptage sur $\\mathbb{R}$ n'est pas $\\sigma$-finie (ses parties de mesure finie sont les parties finies, et $\\mathbb{R}$ n'est pas dénombrable)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soit $f \\in \\mathcal{L}^1(\\mathbb{R}^2, \\mathcal{B}(\\mathbb{R}^2), \\lambda^{(2)})$. Alors pour tout $x \\in \\mathbb{R}$, la fonction $y \\mapsto f(x, y)$ appartient à $\\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Le théorème de Fubini–Lebesgue n'affirme cela que pour $\\lambda$-presque tout $x$. Contre-exemple : $f = \\mathbb{1}_{\\{0\\} \\times \\mathbb{R}}$. Elle est borélienne et\n$$\\int_{\\mathbb{R}^2} |f| \\mathrm{d}\\lambda^{(2)} = \\lambda^{(2)}(\\{0\\} \\times \\mathbb{R}) = \\lambda(\\{0\\}) \\lambda(\\mathbb{R}) = 0,$$\ndonc $f \\in \\mathcal{L}^1(\\mathbb{R}^2, \\mathcal{B}(\\mathbb{R}^2), \\lambda^{(2)})$. Mais pour $x = 0$, la fonction $y \\mapsto f(0, y)$ est constante égale à 1, non intégrable sur $\\mathbb{R}$."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soit $f\\colon \\mathbb{R}^2\\to \\mathbb{R}$ une fonction borélienne vérifiant\n$$\\int_{\\mathbb{R}} \\left(\\int_{\\mathbb{R}} |f(x, y)| \\mathrm{d}\\lambda(y)\\right) \\mathrm{d}\\lambda(x) < +\\infty.$$\nAlors $f\\in \\mathcal{L}^1(\\mathbb{R}^2,\\mathcal{B}(\\mathbb{R}^2),\\lambda^{(2)})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La fonction $|f|$ est borélienne positive, et $\\lambda$ est $\\sigma$-finie. Le théorème de Fubini–Tonelli s'applique sans autre hypothèse :\n$$\\int_{\\mathbb{R}^2} |f| \\mathrm{d}\\lambda^{(2)} = \\int_{\\mathbb{R}} \\left(\\int_{\\mathbb{R}} |f(x, y)| \\mathrm{d}\\lambda(y)\\right) \\mathrm{d}\\lambda(x) < +\\infty.$$\nC'est la manière usuelle de vérifier l'hypothèse du théorème de Fubini–Lebesgue : on calcule une intégrale itérée de $|f|$ grâce à Tonelli."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soit $(X,Y)$ un couple aléatoire de densité $f_{(X,Y)} = \\frac{1}{\\pi} \\mathbb{1}_D$, où $D = \\{(x,y) \\in \\mathbb{R}^2 : x^2 + y^2 \\leq 1\\}$. Alors $X$ et $Y$ sont indépendantes.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Comme $0{,}8^{2} + 0{,}8^{2} = 1{,}28 > 1$, le carré $[0{,}8\\,;1]^{2}$ ne rencontre pas $D$, donc\n$$\\mathbb{P}(X > 0{,}8 \\text{ et } Y > 0{,}8) = 0.$$\nEn revanche, $\\mathbb{P}(X > 0{,}8) > 0$ (la bande $\\{x > 0{,}8\\}$ rencontre $D$ selon un ensemble de mesure $\\lambda^{(2)}$ strictement positive), et de même $\\mathbb{P}(Y > 0{,}8) > 0$. Le produit $\\mathbb{P}(X > 0{,}8)\\mathbb{P}(Y > 0{,}8)$ est donc non nul, et $X$, $Y$ ne sont pas indépendantes.\nOn peut aussi invoquer la proposition 4 : les densités marginales valent $\\frac{2}{\\pi}\\sqrt{1 - t^2}$ sur $[-1,1]$, donc $f_{X}(x)f_{Y}(y) > 0$ sur tout $]-1,1[^2$, alors que $f_{(X,Y)}$ est nulle sur les quatre coins de ce carré, qui sont de mesure non nulle."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soient $X, Y$ deux v.a. indépendantes à valeurs dans $[0, +\\infty[$. Alors $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Par le théorème 4, $P_{(X,Y)} = P_X \\otimes P_Y$ ; les mesures de probabilité sont finies, donc $\\sigma$-finies. Par transfert, puis par Fubini–Tonelli appliqué à la fonction positive $(x,y) \\mapsto xy$ :\n$$\\mathbb{E}(XY) = \\int_{[0, \\infty[^{2}} xy \\mathrm{d}(P_X \\otimes P_Y)(x, y) = \\int_{[0, \\infty[} x \\left(\\int_{[0, \\infty[} y \\mathrm{d}P_Y(y)\\right) \\mathrm{d}P_X(x) = \\mathbb{E}(X)\\mathbb{E}(Y),$$\navec la convention $0 \\times \\infty = 0$.\nLe théorème 7 suppose l'intégrabilité parce qu'il traite des variables de signe quelconque (Fubini–Lebesgue). Pour des variables positives, Tonelli suffit et aucune hypothèse d'intégrabilité n'est nécessaire."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soit $A \\subset \\mathbb{R}$ tel que $A \\times \\mathbb{R} \\in \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})$. Alors $A \\in \\mathcal{B}(\\mathbb{R})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Posons $C = A \\times \\mathbb{R}$. Pour tout $y \\in \\mathbb{R}$, la section horizontale est\n$$C^{y} = \\{x \\in \\mathbb{R}: (x, y) \\in A \\times \\mathbb{R}\\} = A.$$\nComme $C \\in \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})$, la proposition 2 (mesurabilité des sections) donne $C^y \\in \\mathcal{B}(\\mathbb{R})$, c'est-à-dire $A \\in \\mathcal{B}(\\mathbb{R})$."
+    }
+  ]
+}

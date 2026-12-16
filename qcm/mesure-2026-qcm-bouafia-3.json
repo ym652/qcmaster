@@ -1,0 +1,99 @@
+{
+  "id": "mesure-2026-qcm-bouafia-3",
+  "univers": "mesure",
+  "nom": "2026 QCM Bouafia 3",
+  "ordre": 7,
+  "metadata": {
+    "source": "2026 Quizz Bouafia 3.pdf"
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Pour tout $f \\in H = L_{\\mathbb{C}}^{2}([0,2\\pi],\\mathcal{B}([0,2\\pi]),\\lambda /2\\pi)$, la suite des coefficients de Fourier $(c_n(f))_{n\\in \\mathbb{Z}}$ tend vers 0 lorsque $n\\to \\infty$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. D'après la formule de Parseval,\n$$\\sum_{n \\in \\mathbb{Z}} |c_n(f)|^2 = \\|f\\|_2^2 < \\infty.$$\nLe terme général d'une série convergente tend vers 0, donc $c_n(f) \\to 0$ lorsque $|n| \\to \\infty$ (c'est-à-dire lorsque $n \\to +\\infty$ et lorsque $n \\to -\\infty$)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit $(f_n)$ une suite de fonctions $[0,1] \\to [0,1]$ Riemann-intégrables, qui converge simplement vers une fonction $f\\colon [0,1] \\to [0,1]$. Alors $f$ est Riemann-intégrable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. L'ensemble $\\mathbb{Q} \\cap [0,1]$ est dénombrable et infini ; notons $(q_k)_{k \\in \\mathbb{N}}$ une énumération de ses éléments, et posons $f_n = \\mathbb{1}_{\\{q_0, \\ldots, q_n\\}}$.\nChaque $f_n$ est en escalier, et vaut 0 partout sauf en un nombre fini de points : elle est donc Riemann-intégrable, d'intégrale nulle.\nLa suite $(f_n)$ converge simplement vers $f = \\mathbb{1}_{\\mathbb{Q} \\cap [0,1]}$ : si $x = q_k$ est rationnel, $f_n(x) = 1$ dès que $n \\geqslant k$ ; si $x$ est irrationnel, $f_n(x) = 0$ pour tout $n$.\nOr $f$ n'est pas Riemann-intégrable. Soient $\\varphi \\leqslant f \\leqslant \\psi$ des fonctions en escalier, et $0 = x_0 < x_1 < \\cdots < x_p = 1$ une subdivision adaptée aux deux. Chaque intervalle ouvert $]x_{j-1}, x_j[$ contient un irrationnel et un rationnel, donc la valeur constante de $\\varphi$ sur cet intervalle est $\\leqslant 0$ et celle de $\\psi$ est $\\geqslant 1$. Les valeurs aux points $x_j$ n'intervenant pas dans l'intégrale, on obtient $\\int_0^1 \\varphi \\leqslant 0$ et $\\int_0^1 \\psi \\geqslant 1$, d'où $\\int_0^1 (\\psi - \\varphi) \\geqslant 1$ pour tout encadrement.\nEn revanche, $f$ est intégrable au sens de Lebesgue, et le théorème de convergence dominée (avec la domination $|f_n| \\leqslant \\mathbb{1}_{[0,1]}$) donne $\\int f_n \\, \\mathrm{d}\\lambda \\to \\int f \\, \\mathrm{d}\\lambda = 0$. Pour l'intégrale de Riemann, il faut une hypothèse plus forte : une limite uniforme de fonctions Riemann-intégrables est Riemann-intégrable."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit $p \\in [1, \\infty[$. On note $\\ell^p$ l'espace des suites réelles $u = (u_n)_{n \\in \\mathbb{N}}$ telles que $\\sum_{n=0}^{\\infty} |u_n|^p < \\infty$, muni de la norme\n$$\\|u\\|_p = \\Big(\\sum_{n=0}^{\\infty} |u_n|^p\\Big)^{1/p}.$$\nAlors $(\\ell^p, \\|\\cdot\\|_p)$ est un espace de Banach.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Il suffit d'appliquer le théorème de Riesz–Fischer à l'espace mesuré $(\\mathbb{N}, \\mathcal{P}(\\mathbb{N}), \\mu)$, où $\\mu$ est la mesure de comptage. Toute suite $u\\colon \\mathbb{N} \\to \\mathbb{R}$ est mesurable, et $\\int_{\\mathbb{N}} |u|^p \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} |u_n|^p$, donc $\\ell^p = \\mathcal{L}^p(\\mathbb{N}, \\mathcal{P}(\\mathbb{N}), \\mu)$, avec la même norme. De plus, le seul ensemble $\\mu$-négligeable est $\\emptyset$ (car $\\mu(A) \\geqslant 1$ si $A \\neq \\emptyset$), donc l'égalité presque partout est l'égalité : le passage au quotient ne change rien, et\n$$\\ell^p = L^p(\\mathbb{N}, \\mathscr{P}(\\mathbb{N}), \\mu).$$\nD'après le théorème de Riesz–Fischer, cet espace est complet."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "On a l'inclusion $\\mathcal{L}^2(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda) \\subseteq \\mathcal{L}^1(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$, où $\\lambda$ désigne la mesure de Lebesgue.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Soit $f(x) = \\frac{1}{1 + |x|}$. Elle est continue, donc mesurable, et paire. Par convergence monotone (avec les fonctions $f^2 \\mathbb{1}_{[0,k]}$, $k \\in \\mathbb{N}$), puis en utilisant l'égalité des intégrales de Lebesgue et de Riemann sur un segment pour une fonction continue,\n$$\\int_{\\mathbb{R}} f^2 \\mathrm{d}\\lambda = 2 \\lim_{k \\to \\infty} \\int_0^k \\frac{\\mathrm{d}x}{(1+x)^2} = 2 \\lim_{k \\to \\infty} \\left(1 - \\frac{1}{1+k}\\right) = 2 < \\infty,$$\ndonc $f \\in \\mathcal{L}^2(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$. Mais, de même,\n$$\\int_{\\mathbb{R}} |f| \\mathrm{d}\\lambda = 2 \\lim_{k \\to \\infty} \\int_0^k \\frac{\\mathrm{d}x}{1+x} = 2 \\lim_{k \\to \\infty} \\ln(1+k) = +\\infty,$$\ndonc $f \\notin \\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$. Le problème vient du comportement à l'infini : $f$ décroît assez vite pour que $f^2$ soit intégrable, mais pas $f$.\nL'inclusion réciproque est fausse également : $x \\mapsto \\frac{1}{\\sqrt{x}} \\mathbb{1}_{]0,1[}(x)$ est intégrable, mais son carré $\\frac{1}{x} \\mathbb{1}_{]0,1[}$ ne l'est pas. Le problème vient cette fois du comportement au voisinage de 0.\nEn revanche, si $\\mu$ est une mesure finie sur $(X,\\mathcal{T})$, l'inégalité de Cauchy-Schwarz donne, pour $f \\in \\mathcal{L}^2$,\n$$\\int_X |f| \\mathrm{d}\\mu = \\int_X |f| \\cdot 1 \\mathrm{d}\\mu \\leqslant \\|f\\|_2 \\mu(X)^{1/2} < \\infty,$$\ndonc $\\mathcal{L}^2(X,\\mathcal{T},\\mu) \\subseteq \\mathcal{L}^1(X,\\mathcal{T},\\mu)$. C'est le cas sur $[0,2\\pi]$ muni de $\\lambda /2\\pi$. Pour la mesure de comptage sur $\\mathbb{N}$, c'est au contraire l'inclusion $\\ell^1 \\subseteq \\ell^2$ qui est vraie."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $f \\in \\mathcal{L}^{\\infty}(X,\\mathcal{T},\\mu)$. On rappelle que\n$$\\|f\\|_{\\infty} = \\inf \\{C \\in [0, \\infty] : |f| \\leqslant C \\text{ } \\mu\\text{-presque partout}\\}.$$\nAlors $|f| \\leqslant \\|f\\|_{\\infty}$ $\\mu$-presque partout.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Notons $C = \\|f\\|_{\\infty}$, qui est fini puisque $f \\in \\mathscr{L}^{\\infty}$, et soit $k \\geqslant 1$. Comme $C + 1/k > C$ et que $C$ est une borne inférieure, il existe $C_k < C + 1/k$ tel que $|f| \\leqslant C_k$ presque partout. L'ensemble\n$$N_k = \\{|f| > C + 1/k\\} \\subseteq \\{|f| > C_k\\}$$\nest mesurable (car $f$ l'est) et de mesure nulle. Posons $N = \\bigcup_{k \\geqslant 1} N_k$ ; par $\\sigma$-sous-additivité, $\\mu(N) \\leqslant \\sum_{k \\geqslant 1} \\mu(N_k) = 0$. Pour $x \\notin N$, on a $|f(x)| \\leqslant C + 1/k$ pour tout $k \\geqslant 1$, donc $|f(x)| \\leqslant C$. Ainsi $|f| \\leqslant \\|f\\|_\\infty$ en dehors de l'ensemble négligeable $N$ : la borne inférieure dans la définition est atteinte.\nC'est ce qui permet d'écrire, pour $g \\in \\mathcal{L}^1$, l'inégalité $|fg| \\leqslant \\|f\\|_{\\infty}|g|$ presque partout, puis $\\int |fg| \\, \\mathrm{d}\\mu \\leqslant \\|f\\|_{\\infty}\\|g\\|_1$. Notons enfin que $\\|f\\|_{\\infty}$ peut être strictement inférieur à $\\sup_X |f|$ : pour la mesure de Lebesgue, $\\|\\mathbb{1}_{\\mathbb{Q}}\\|_{\\infty} = 0$ alors que $\\sup_{\\mathbb{R}} \\mathbb{1}_{\\mathbb{Q}} = 1$."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "L'application $f \\mapsto \\int_{\\mathbb{R}} |f| \\, \\mathrm{d}\\lambda$ est une norme sur l'espace vectoriel $\\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$ des fonctions intégrables pour la mesure de Lebesgue $\\lambda$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Notons $N(f) = \\int_{\\mathbb{R}} |f| \\, \\mathrm{d}\\lambda$. Par linéarité et croissance de l'intégrale, on a bien $N(\\alpha f) = |\\alpha| N(f)$ et $N(f + g) \\leqslant N(f) + N(g)$ : $N$ est une semi-norme. Mais elle n'est pas séparante : la fonction $f = \\mathbb{1}_{\\{0\\}}$ est mesurable, non nulle, et\n$$N(f) = \\int_{\\mathbb{R}} \\mathbb{1}_{\\{0\\}} \\mathrm{d}\\lambda = \\lambda(\\{0\\}) = 0.$$\nPlus précisément, on a $N(f) = 0$ si et seulement si $f = 0$ presque partout (appliquer à $|f|$ le fait qu'une fonction mesurable positive d'intégrale nulle est nulle presque partout). C'est pourquoi on introduit l'espace quotient $L^1 = \\mathcal{L}^1 / \\sim$, où $f \\sim g$ si $f = g$ presque partout. La quantité $N(f)$ ne dépend que de la classe de $f$, et elle définit une norme sur $L^1$."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soit $f \\colon [0,1] \\to \\mathbb{R}$ une fonction bornée telle que, pour tout $n \\geqslant 1$, la fonction $f$ soit Riemann-intégrable sur $[1/n, 1]$. Alors $f$ est Riemann-intégrable sur $[0,1]$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soit $M$ tel que $|f| \\leqslant M$ sur $[0,1]$, et soit $\\varepsilon > 0$. Choisissons $n \\geqslant 1$ tel que $1/n \\leqslant \\varepsilon$. Comme $f$ est Riemann-intégrable sur $[1/n,1]$, il existe des fonctions en escalier $\\varphi_1 \\leqslant f \\leqslant \\psi_1$ sur $[1/n,1]$ telles que $\\int_{1/n}^{1} (\\psi_1 - \\varphi_1) \\leqslant \\varepsilon$. Définissons sur $[0,1]$\n$$\\varphi = \\left\\{ \\begin{array}{cc} -M & \\text{sur } [0, 1/n[, \\\\ \\varphi_1 & \\text{sur } [1/n, 1], \\end{array} \\right. \\quad \\psi = \\left\\{ \\begin{array}{cc} M & \\text{sur } [0, 1/n[, \\\\ \\psi_1 & \\text{sur } [1/n, 1]. \\end{array} \\right.$$\nCe sont des fonctions en escalier sur $[0,1]$, elles vérifient $\\varphi \\leqslant f \\leqslant \\psi$, et\n$$\\int_0^1 (\\psi - \\varphi) = \\frac{2M}{n} + \\int_{1/n}^1 (\\psi_1 - \\varphi_1) \\leqslant (2M + 1)\\varepsilon.$$\nComme $\\varepsilon$ est arbitraire, $f$ est Riemann-intégrable sur $[0,1]$.\nPar exemple, la fonction définie par $f(x) = \\sin(1/x)$ pour $x > 0$ et $f(0) = 0$ est bornée par 1 et continue sur chaque segment $[1/n, 1]$, donc Riemann-intégrable sur $[0, 1]$, bien qu'elle n'admette pas de limite en 0. L'hypothèse « bornée » est indispensable : la fonction définie par $f(x) = 1/x$ pour $x > 0$ et $f(0) = 0$ est Riemann-intégrable sur chaque $[1/n, 1]$, mais pas sur $[0, 1]$, puisqu'une fonction Riemann-intégrable est encadrée par des fonctions en escalier, donc bornée."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Notons $H = L_{\\mathbb{C}}^{2}([0,2\\pi],\\mathcal{B}([0,2\\pi]),\\lambda /2\\pi)$. Pour toute suite $(a_n)_{n\\in \\mathbb{Z}}$ de nombres complexes telle que $a_n\\to 0$ lorsque $|n|\\to \\infty$, il existe $f\\in H$ telle que $c_n(f) = a_n$ pour tout $n\\in \\mathbb{Z}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Posons $a_n = (|n| + 1)^{-1/2}$ pour $n \\in \\mathbb{Z}$. On a bien $a_n \\to 0$ lorsque $|n| \\to \\infty$. Supposons qu'il existe $f \\in H$ telle que $c_n(f) = a_n$ pour tout $n$. D'après le cours, l'application $f \\mapsto (c_n(f))_{n \\in \\mathbb{Z}}$ est une isométrie de $H$ sur $\\ell^2(\\mathbb{Z})$ ; en particulier, la suite des coefficients de Fourier de $f$ est dans $\\ell^2(\\mathbb{Z})$, c'est-à-dire\n$$\\sum_{n \\in \\mathbb{Z}} |a_n|^2 = \\|f\\|_2^2 < \\infty.$$\nOr $\\sum_{n\\in \\mathbb{Z}} |a_n|^2 = \\sum_{n\\in \\mathbb{Z}} \\frac{1}{|n| + 1} \\geqslant \\sum_{n=0}^{\\infty} \\frac{1}{n + 1} = +\\infty$ (série harmonique), d'où une contradiction.\nComme cette isométrie est bijective, la bonne condition est la suivante : une suite $(a_n)_{n\\in\\mathbb{Z}}$ est la suite des coefficients de Fourier d'une fonction $f\\in H$ si et seulement si elle est dans $\\ell^2(\\mathbb{Z})$."
+    }
+  ]
+}

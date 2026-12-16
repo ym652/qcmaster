@@ -1,0 +1,69 @@
+{
+  "metadata": { "source": "2024 Quizz Bouafia 1.pdf" },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Un espace métrique fini est compact.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, si \\( (u_{n}) \\) est une suite à termes dans un espace métrique fini X, alors par le principe des tiroirs, \\( (u_{n}) \\) admet une sous-suite constante, donc convergente. Cela montre que X est compact."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Une base de Hilbert d'un espace de Hilbert séparable est une famille génératrice.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Soit \\((e_n)_{n\\in \\mathbb{N}}\\) une base de Hilbert d'un espace de Hilbert \\(X\\). Alors la série\n\\[\nx = \\sum_ {n = 1} ^ {\\infty} \\frac {e _ {n}}{n + 1}\n\\]\nconverge dans \\(H\\), puisque la série\n\\[\n\\sum_ {n = 0} ^ {\\infty} \\left(\\frac {1}{n + 1}\\right) ^ {2}\n\\]\nconverge. Or x ne peut s'écrire comme une combinaison linéaire finie d'éléments de la base de Hilbert (par unicité de la décomposition de x dans la base de Hilbert). Cela montre que \\( (e_{n})_{n\\in\\mathbb{N}} \\) n'est pas génératrice."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit \\( f \\colon X \\to Y \\) une application continue entre deux espaces métriques. Alors pour toute partie compacte \\( K \\subseteq Y \\), l'image réciproque \\( f^{-1}(K) \\) est compacte.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, prendre \\(X = Y = \\mathbb{R}\\), définir \\(f: \\mathbb{R} \\to \\mathbb{R}\\) comme étant la fonction (constante) nulle et \\(K = \\{0\\}\\). Dans ce cas \\(f^{-1}(K) = \\mathbb{R}\\) n'est pas compact."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soit \\((u_{n})\\) une suite à termes dans \\([- \\infty, \\infty]\\). Alors \\(\\liminf u_{n} \\geqslant \\limsup u_{n}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. N'importe quelle suite non-convergente donnera un contre-exemple. Par exemple, prendre \\( u_n = (-1)^n \\), auquel cas \\( \\liminf u_n = -1 \\) et \\( \\limsup u_n = 1 \\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Un espace métrique compact est complet.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Cela a été vu en ambi. Soit \\( (u_{n}) \\) une suite de Cauchy à termes dans un espace compact X. La compacité permet d'obtenir une sous-suite \\( (u_{\\varphi(n)}) \\) convergent vers un élément \\( \\ell \\in X \\) . Pour tout \\( \\varepsilon > 0 \\) , on peut trouver un rang N à partir duquel on a à la fois\n\\[\n\\forall n, m \\geqslant N, \\quad d (u _ {n}, u _ {m}) < \\varepsilon\n\\]\n\\[\n\\forall n \\geqslant N, \\quad d (u _ {\\varphi (n)}, \\ell) < \\varepsilon\n\\]\nDonc, pour un \\(n \\geqslant N\\), sachant qu'on a \\(\\varphi(n) \\geqslant n \\geqslant N\\), on a\n\\[\nd (u _ {n}, \\ell) \\leqslant d (u _ {n}, u _ {\\varphi_ {n}}) + d (u _ {\\varphi (n)}, \\ell) < 2 \\varepsilon\n\\]\nd'où la convergence \\(\\lim u_{n} = \\ell\\)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Toute famille finie \\(e_0, \\ldots, e_{n-1}\\) orthonormale d'un espace de Hilbert séparable \\(X\\) peut être complétée en une base de Hilbert \\(e_0, \\ldots, e_{n-1}, e_n, e_{n+1}, \\ldots\\) de \\(X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. On définit le sous-espace vectoriel \\(F = \\text{Vect}(e_0, \\ldots, e_{n-1})\\) (pour lequel \\(e_0, \\ldots, e_{n-1}\\) est une base orthonormée). Comme \\(F\\) est de dimension finie, il est donc fermé dans \\(X\\). Ainsi, par un résultat de cours, on peut décomposer \\(X\\) en somme orthogonale \\(X = F \\oplus F^\\perp\\). Or \\(F^\\perp\\) est fermé dans \\(X\\), c'est donc un espace de Hilbert, qui plus est séparable, puisque \\(X\\) l'est, ce qui implique que \\(F^\\perp\\) possède une base de Hilbert \\(e_n, e_{n+1}, \\ldots\\). On vérifie facilement que la famille \\(e_0, \\ldots, e_{n-1}, e_n, e_{n+1}, \\ldots\\) est orthonormale et complète. C'est donc une base de Hilbert de \\(X\\)."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soient \\(F\\) et \\(G\\) deux parties fermées non vides d'un espace de Banach \\(X\\). On définit la distance de \\(F\\) à \\(G\\) par \\(d(F, G) = \\inf\\{\\|u - v\\| : u \\in F \\text{ et } v \\in G\\}\\). Alors l'infimum est atteint, c'est-à-dire qu'il existe \\(u \\in F\\) et \\(v \\in G\\) tel que \\(d(F, G) = \\|u - v\\|\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, on choisit \\(X = \\mathbb{R}^2\\), pour \\(F\\), on prend l'hyperbole\n\\[\nF = \\{(x, y) \\in \\mathbb {R} ^ {2}: x y = 1 \\}\n\\]\net pour \\(G\\) la droite horizontale\n\\[\nG = \\{(x, 0): x \\in \\mathbb {R} \\}\n\\]\nIl est clair que \\( F \\cap G = \\emptyset \\), donc \\( \\| u - v \\| > 0 \\) si \\( u \\in F \\) et \\( v \\in G \\). Or on prétend que \\( d(F, G) = 0 \\), ce qui se voit facilement. En effet, comme pour tout \\( x > 0 \\), on a \\( (x, 1/x) \\in F \\) et \\( (x, 0) \\in G \\), on a\n\\[\nd (F, G) \\leqslant \\| (x, 1 / x) - (x, 0) \\| = 1 / x\n\\]\nEn faisant tendre \\(x \\to \\infty\\), on déduit que \\(d(F, G) = 0\\)."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "On considère l'espace vectoriel \\(X = C([0,1];\\mathbb{C})\\) des fonctions continues \\([0,1] \\to \\mathbb{C}\\) muni du produit scalaire \\(\\langle \\cdot ,\\cdot \\rangle\\)\n\\[\n\\langle f, g \\rangle = \\int_ {0} ^ {1} f (t) \\overline {{g (t)}} \\mathrm{d} t\n\\]\nAlors la forme linéaire\n\\[\n\\varphi \\colon f \\mapsto \\int_ {0} ^ {1 / 2} f (t) \\mathrm{d} t\n\\]\nadmet un représentant, c'est-à-dire qu'il existe \\(g \\in X\\) tel que \\(\\varphi(f) = \\langle f, g \\rangle\\) pour tout \\(f \\in X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Supposons par l'absurde l'existence d'un représentant \\( g \\in X \\). Alors, pour tout \\( f \\in X \\), on a\n\\[\n\\varphi (f) = \\int_ {0} ^ {1} \\mathbb {1} _ {[ 0, 1 / 2 ]} f = \\int_ {0} ^ {1} f \\bar {g}\n\\]\ndonc\n\\[\n\\int_ {0} ^ {1} \\left(\\mathbb {1} _ {[ 0, 1 / 2 ]} - \\bar {g}\\right) f = 0\n\\]\nLa fonction \\(\\mathbb{1}_{[0,1/2]} - g\\) possède potentiellement une discontinuité au point \\(1/2\\), mais si on la multiplie par \\(x \\mapsto (x - 1/2)^2\\), elle devient continue, même en \\(1/2\\). On choisit donc\n\\[\nf \\colon x \\mapsto \\left(\\mathbb {1} _ {[ 0, 1 / 2 ]} (x) - g (x)\\right) \\left(x - \\frac {1}{2}\\right) ^ {2}\n\\]\nqui est bien un élément de \\(X\\). On obtient donc\n\\[\n\\int_ {0} ^ {1} \\left(\\mathbb {1} _ {[ 0, 1 / 2 ]} - \\bar {g}\\right) f = \\int_ {0} ^ {1} \\left| \\mathbb {1} _ {[ 0, 1 / 2 ]} (x) - g (x) \\right| ^ {2} \\left(x - \\frac {1}{2}\\right) ^ {2} \\mathrm{d} x = 0\n\\]\nComme la fonction intégrée est réelle positive et continue, on en déduit que\n\\[\n\\left| \\mathbb {1} _ {[ 0, 1 / 2 ]} (x) - g (x) \\right| ^ {2} \\left(x - \\frac {1}{2}\\right) ^ {2} = 0 \\text {pour tout} x \\in [ 0, 1 ]\n\\]\nAinsi,\n\\[\ng (x) = \\mathbb {1} _ {[ 0, 1 / 2 ]} (x) \\text {pour tout} x \\in [ 0, 1 ] \\setminus \\{1 / 2 \\}\n\\]\nCela empêche \\(g\\) d'être continue (en \\(1/2\\), la fonction \\(g\\) possède des limites à gauche et à droite différentes), ce qui constitue une contradiction (\\(g \\notin X\\))."
+    }
+  ]
+}

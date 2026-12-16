@@ -1,0 +1,99 @@
+{
+  "id": "proba-2026-qcm-bouafia-7",
+  "univers": "proba",
+  "nom": "2026 QCM Bouafia 7",
+  "ordre": 4,
+  "metadata": {
+    "source": "2026 Quizz Bouafia 7.pdf"
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Si $(X_{1}, X_{2}, X_{3})$ est un vecteur gaussien dont les composantes sont deux à deux indépendantes, alors $X_{1}, X_{2}, X_{3}$ sont indépendantes.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Les $X_{i}$ sont gaussiennes, donc de carré intégrable. Pour $i \\neq j$, l'indépendance de $X_{i}$ et $X_{j}$ donne $\\mathbb{E}[X_{i}X_{j}] = \\mathbb{E}[X_{i}]\\mathbb{E}[X_{j}]$, c'est-à-dire $\\mathrm{Cov}(X_{i}, X_{j}) = 0$. La matrice de covariances de $(X_{1}, X_{2}, X_{3})$ est donc diagonale. Comme $(X_{1}, X_{2}, X_{3})$ est un vecteur gaussien, un théorème du cours affirme que ses composantes sont indépendantes.\nCe résultat est propre aux vecteurs gaussiens : en général, l'indépendance deux à deux n'entraîne pas l'indépendance. Le contre-exemple du cours est le vecteur $(X, Y, Z)$ de loi uniforme sur $\\{(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)\\}$."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soient $X$ une variable aléatoire de loi $\\mathcal{N}(0,1)$ et $\\varepsilon$ une variable aléatoire indépendante de $X$ telle que $P(\\varepsilon = 1) = P(\\varepsilon = -1) = \\frac{1}{2}$. Alors $(X,\\varepsilon X)$ est un vecteur gaussien.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Remarquons d'abord que $\\varepsilon X$ suit la loi $\\mathcal{N}(0,1)$. En effet, par indépendance et par symétrie de la loi de $X$ (c'est-à-dire $-X$ a même loi que $X$), pour tout $x \\in \\mathbb{R}$,\n$$P(\\varepsilon X \\leqslant x) = \\frac{1}{2} P(X \\leqslant x) + \\frac{1}{2} P(-X \\leqslant x) = P(X \\leqslant x).$$\nLes deux composantes sont donc gaussiennes. Pourtant, la combinaison linéaire $X + \\varepsilon X = (1 + \\varepsilon)X$ n'est pas gaussienne. Elle est nulle sur l'événement $\\{\\varepsilon = -1\\}$, donc\n$$P(X + \\varepsilon X = 0) \\geqslant \\frac{1}{2}.$$\nSupposons par l'absurde que $X + \\varepsilon X$ suive une loi $\\mathcal{N}(\\mu, \\sigma^2)$.\n— Si $\\sigma > 0$, cette loi admet une densité, donc ne charge pas les points : $P(X + \\varepsilon X = 0) = 0$, ce qui est absurde.\n— Si $\\sigma = 0$, alors $X + \\varepsilon X$ est presque sûrement constante. Comme elle vaut 0 avec probabilité au moins $1/2$, cette constante est 0. Or, sur l'événement $\\{\\varepsilon = 1\\}$, on a $X + \\varepsilon X = 2X$, d'où\n$$P(X + \\varepsilon X \\neq 0) \\geqslant P(\\varepsilon = 1, X \\neq 0) = \\frac{1}{2} P(X \\neq 0) = \\frac{1}{2},$$\nce qui est encore absurde.\nC'est l'exemple classique illustrant la remarque du cours : un vecteur dont toutes les composantes sont gaussiennes n'est pas nécessairement un vecteur gaussien."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Si $(X,Y)$ est un vecteur gaussien tel que $X$ et $Y$ ont même loi, alors $X + Y$ et $X - Y$ sont indépendantes.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Le couple $(X + Y, X - Y)$ est l'image de $(X, Y)$ par l'application linéaire de matrice $\\begin{pmatrix}1 & 1 \\\\ 1 & -1\\end{pmatrix}$. C'est donc un vecteur gaussien. Par bilinéarité et symétrie de la covariance,\n$$\\mathrm{Cov}(X + Y, X - Y) = \\mathrm{Var}(X) - \\mathrm{Cov}(X, Y) + \\mathrm{Cov}(Y, X) - \\mathrm{Var}(Y) = \\mathrm{Var}(X) - \\mathrm{Var}(Y) = 0,$$\npuisque $X$ et $Y$ ont même loi, donc même variance. La matrice de covariances de $(X + Y, X - Y)$ est diagonale, et le cours permet de conclure."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Il existe un vecteur gaussien à valeurs dans $\\mathbb{R}^2$ de matrice de covariance $D = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La matrice de covariance $D$ d'un vecteur aléatoire $Z = (Z_1, Z_2)$ de carré intégrable est toujours positive : pour tout $t \\in \\mathbb{R}^2$, par bilinéarité de la covariance,\n$$\\langle t, D t \\rangle = \\sum_{j, k} t_{j} t_{k} \\operatorname{Cov}(Z_{j}, Z_{k}) = \\operatorname{Var}(t_{1} Z_{1} + t_{2} Z_{2}) \\geqslant 0.$$\nOr, pour $t = (1, -1)$, on trouve\n$$\\langle t, D t \\rangle = 1 - 2 \\cdot 2 + 1 = -2 < 0.$$\nCela signifierait que $\\mathrm{Var}(Z_1 - Z_2) = -2$, ce qui est absurde. De manière équivalente, $\\det D = -3 < 0$, donc $D$ a une valeur propre strictement négative (ses valeurs propres sont 3 et $-1$).\nRappelons que, réciproquement, toute matrice symétrique positive est la matrice de covariances d'un vecteur gaussien."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Si $(X,Y)$ est un vecteur gaussien centré de matrice de covariance $D = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, alors la loi de $(X,Y)$ admet une densité par rapport à la mesure de Lebesgue $\\lambda^{(2)}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La matrice $D$ est symétrique et $\\det D = 2 - 1 = 1 \\neq 0$. D'après la proposition 8, la loi $\\mathcal{N}(0, D)$ admet une densité, donnée par\n$$(x, y) \\mapsto \\frac{1}{2\\pi \\sqrt{\\det D}} \\exp\\left(-\\frac{1}{2} \\langle (x, y), D^{-1} (x, y) \\rangle\\right) = \\frac{1}{2\\pi} \\exp\\left(-\\frac{x^2 - 2xy + 2y^2}{2}\\right),$$\npuisque $D^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.\nOn peut aussi construire explicitement un tel vecteur : si $Z_{1}, Z_{2}$ sont indépendantes de loi $\\mathcal{N}(0,1)$, alors $(Z_{1} + Z_{2}, Z_{2})$ est un vecteur gaussien centré, avec $\\operatorname{Var}(Z_{1} + Z_{2}) = 2$, $\\operatorname{Var}(Z_{2}) = 1$ et $\\operatorname{Cov}(Z_{1} + Z_{2}, Z_{2}) = 1$. Il est l'image du vecteur gaussien standard $(Z_{1}, Z_{2})$, qui a une densité, par une application linéaire inversible."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "La fonction $(t_1, t_2) \\in \\mathbb{R}^2 \\mapsto e^{-t_1^2 - t_2^2}$ est la fonction caractéristique d'un vecteur gaussien dont les composantes sont indépendantes.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. On a\n$$e^{-t_1^2 - t_2^2} = \\exp\\left(-\\frac{1}{2} \\langle t, D t \\rangle\\right) \\qquad \\text{avec } D = \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}.$$\nC'est la fonction caractéristique de la loi $\\mathcal{N}(0,D)$. Cette loi existe, puisque $D$ est symétrique positive (proposition 7). Comme $D$ est diagonale, les composantes d'un vecteur de loi $\\mathcal{N}(0,D)$ sont indépendantes. Plus concrètement, si $X_{1}$ et $X_{2}$ sont indépendantes de loi $\\mathcal{N}(0,2)$, alors $(X_{1},X_{2})$ est un vecteur gaussien (toute combinaison linéaire $\\lambda_{1}X_{1} + \\lambda_{2}X_{2}$ est une somme de deux gaussiennes indépendantes, donc gaussienne). Par indépendance,\n$$\\varphi_{(X_{1}, X_{2})}(t) = \\varphi_{X_{1}}(t_{1}) \\varphi_{X_{2}}(t_{2}) = e^{-t_{1}^{2}} e^{-t_{2}^{2}}.$$"
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Si $X$ suit la loi $\\mathcal{N}(0,1)$, alors $(X,X^2)$ est un vecteur gaussien.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si $(X, X^{2})$ était un vecteur gaussien, sa seconde composante $X^{2}$ serait une variable gaussienne. Or $X^{2}$ n'est pas constante (elle est d'espérance 1 et n'est pas presque sûrement égale à 1). Si elle suivait une loi $\\mathcal{N}(\\mu, \\sigma^{2})$, on aurait donc $\\sigma > 0$, et sa densité serait strictement positive sur $\\mathbb{R}$, ce qui donnerait $P(X^{2} < 0) > 0$. C'est absurde, puisque $X^{2} \\geqslant 0$.\nRemarquons que $\\operatorname{Cov}(X, X^2) = \\mathbb{E}[X^3] - \\mathbb{E}[X]\\mathbb{E}[X^2] = 0$, par imparité de la densité de $X$. Pourtant, $X$ et $X^2$ ne sont pas indépendantes, puisque\n$$P(|X| \\leqslant 1, X^{2} \\leqslant 1) = P(|X| \\leqslant 1) \\neq P(|X| \\leqslant 1)^{2}.$$\nC'est une nouvelle illustration de la mise en garde du cours : pour un couple qui n'est pas gaussien, non-corrélation n'implique pas indépendance."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Si $(X,Y)$ est un vecteur gaussien de matrice de covariance $D$, alors $(2X,2Y)$ est un vecteur gaussien de matrice de covariance $2D$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Le couple $(2X, 2Y)$ est bien un vecteur gaussien, comme image de $(X, Y)$ par l'application linéaire de matrice $A = 2I_2$. Mais sa matrice de covariance est\n$$A D A^{T} = 4D,$$\nce que l'on retrouve directement par bilinéarité : $\\operatorname{Cov}(2X, 2Y) = 4\\operatorname{Cov}(X, Y)$, et de même pour les variances. Dès que $D \\neq 0$, on a $4D \\neq 2D$. Par exemple, si $X$ et $Y$ sont indépendantes de loi $\\mathcal{N}(0, 1)$, alors $\\operatorname{Var}(2X) = 4 \\neq 2$."
+    }
+  ]
+}

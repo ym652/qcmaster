@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "source": "2026 Quizz Bouafia 1.pdf",
+    "note": "Les noms exacts des fichiers images n'ont pas été fournis ; conformément à la consigne, aucun nom de fichier n'est inventé. La question 1 fait référence à un graphique de fonction triangle."
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "On considère l'espace $C([0,1])$ des fonctions continues définies sur $[0,1]$, muni de la norme $\\|f\\|_1 = \\int_0^1 |f(x)|\\mathrm{d}x$. L'application $f \\mapsto f(0)$ est une forme linéaire continue sur $C([0,1])$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. L'application $\\varphi : f \\mapsto f(0)$ est bien linéaire, mais elle n'est pas continue pour $\\| \\cdot \\|_1$. Pour tout entier $n \\geqslant 1$, définissons $f_n$ la fonction dont le graphe est un triangle de hauteur 1 en $x=0$ sur l'intervalle $[0, 1/n]$ et nul sur $[1/n, 1]$ (représenté sur le schéma).\nAlors $\\|f_n\\|_1$ est l'aire d'un triangle :\n$$\\|f_n\\|_1 = \\int_0^1 |f_n(x)|\\,\\mathrm{d}x = \\frac{1}{2n} \\xrightarrow[n\\to\\infty]{} 0.$$\nDonc $f_n \\to 0$ dans $(C([0,1]), \\|\\cdot\\|_1)$. Or $\\varphi(f_n) = 1$ pour tout $n$, ce qui ne tend pas vers $\\varphi(0) = 0$. Donc $\\varphi$ n'est pas continue.\nRemarquons en revanche que $\\varphi$ est continue pour la norme $\\|\\cdot\\|_\\infty$, puisque $|\\varphi(f)| = |f(0)| \\leqslant \\|f\\|_\\infty$ : la continuité d'une forme linéaire dépend de la norme choisie."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Un espace métrique compact est complet.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soit $(X,d)$ un espace métrique compact et $(x_n)$ une suite de Cauchy dans $X$. Par compacité, il existe une sous-suite $(x_{\\varphi(n)})$ convergeant vers un point $x \\in X$. Montrons que toute la suite converge vers $x$. Soit $\\varepsilon > 0$. Il existe $N$ tel que $d(x_n, x_m) \\leqslant \\varepsilon$ pour tous $n,m \\geqslant N$, et il existe $k$ tel que $\\varphi(k) \\geqslant N$ et $d(x_{\\varphi(k)}, x) \\leqslant \\varepsilon$. Alors, pour tout $n \\geqslant N$,\n$$d(x_n, x) \\leqslant d(x_n, x_{\\varphi(k)}) + d(x_{\\varphi(k)}, x) \\leqslant 2\\varepsilon.$$\nDonc $x_n \\to x$, et $X$ est complet.\nLa réciproque est fausse : $\\mathbb{R}$ est complet mais n'est pas compact."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit $\\mu$ une mesure borélienne sur $\\mathbb{R}$ (c'est-à-dire définie sur la tribu borélienne $\\mathcal{B}(\\mathbb{R})$). Si $\\mu(\\{x\\}) = 0$ pour tout $x \\in \\mathbb{R}$, alors $\\mu = 0$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La mesure de Lebesgue $\\lambda$ fournit un contre-exemple : pour tout $x \\in \\mathbb{R}$, on a $\\lambda(\\{x\\}) = \\lambda([x, x]) = 0$, alors que $\\lambda([0, 1]) = 1$. Une mesure vérifiant $\\mu(\\{x\\}) = 0$ pour tout $x$ est dite diffuse. Par $\\sigma$-additivité, une telle mesure donne une masse nulle à toute partie dénombrable, mais rien n'impose qu'elle soit nulle sur les ensembles non dénombrables."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "La distance entre deux fermés non vides $F, G \\subseteq \\mathbb{R}^2$ est définie par\n$$d(F, G) = \\inf \\left\\{\\|x - y\\| : x \\in F \\text{ et } y \\in G\\right\\},$$\noù $\\|\\cdot\\|$ désigne la norme euclidienne sur $\\mathbb{R}^2$. Quels que soient $F, G$ des fermés non vides, l'infimum est atteint.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Considérons\n$$F = \\{(s, t) \\in \\mathbb{R}^2 : t \\leqslant 0\\}, \\qquad G = \\{(s, t) \\in \\mathbb{R}^2 : t \\geqslant e^s\\}.$$\nCe sont des fermés non vides, comme images réciproques de fermés de $\\mathbb{R}$ par les applications continues $(s,t) \\mapsto t$ et $(s,t) \\mapsto t - e^s$. Ils sont disjoints, car $e^s > 0$.\nPour tout $s \\in \\mathbb{R}$, on a $(s,0) \\in F$ et $(s,e^s) \\in G$, d'où $d(F,G) \\leqslant e^s$. En faisant $s \\to -\\infty$, on obtient $d(F,G) = 0$. Si l'infimum était atteint, il existerait $x \\in F$ et $y \\in G$ tels que $\\|x - y\\| = 0$, soit $x = y \\in F \\cap G$, ce qui est impossible.\nEn revanche, l'infimum est atteint dès que l'un des deux fermés est borné (donc compact, puisqu'on est en dimension finie)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "L'espace $C([0,1])$ des fonctions continues, muni de la norme du suprémum $\\|\\cdot\\|_\\infty$, est séparable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Montrons que l'ensemble $\\mathbb{Q}[X]$ des polynômes à coefficients rationnels, qui est dénombrable, est dense dans $(C([0,1]), \\|\\cdot\\|_\\infty)$.\nSoient $f \\in C([0,1])$ et $\\varepsilon > 0$. D'après le théorème de Weierstrass, il existe un polynôme $P = \\sum_{k=0}^d a_k X^k$ à coefficients réels tel que $\\|f - P\\|_\\infty \\leqslant \\varepsilon/2$. Par densité de $\\mathbb{Q}$ dans $\\mathbb{R}$, choisissons pour tout $k$ un rationnel $q_k$ tel que $|a_k - q_k| \\leqslant \\varepsilon/(2(d+1))$, et posons $Q = \\sum_{k=0}^d q_k X^k \\in \\mathbb{Q}[X]$. Pour tout $x \\in [0,1]$, on a $|x^k| \\leqslant 1$, donc\n$$|P(x) - Q(x)| \\leqslant \\sum_{k=0}^d |a_k - q_k| \\leqslant \\frac{\\varepsilon}{2}.$$\nAinsi $\\|f - Q\\|_\\infty \\leqslant \\|f - P\\|_\\infty + \\|P - Q\\|_\\infty \\leqslant \\varepsilon$."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Si $X$ est un espace de Hilbert séparable et $(e_n)_{n\\in\\mathbb{N}}$ est une base de Hilbert, alors pour tout $x \\in X$\n$$\\|x\\|^2 = \\sum_{n=0}^{\\infty} |\\langle x, e_n \\rangle|^2.$$",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. C'est l'égalité de Parseval, dont nous rappelons la preuve. Par définition, $(e_n)$ est une famille orthonormée dont l'espace vectoriel engendré est dense dans $X$.\nPour $N \\in \\mathbb{N}$, notons $F_N = \\operatorname{Vect}(e_0, \\ldots, e_N)$ et $x_N = \\sum_{n=0}^N \\langle x, e_n \\rangle e_n$. Pour tout $k \\leqslant N$, on a $\\langle x - x_N, e_k \\rangle = 0$, donc $x - x_N \\in F_N^\\perp$ : $x_N$ est la projection orthogonale de $x$ sur $F_N$. Par Pythagore,\n$$\\|x\\|^2 = \\|x_N\\|^2 + \\|x - x_N\\|^2 = \\sum_{n=0}^N |\\langle x, e_n \\rangle|^2 + \\|x - x_N\\|^2.$$\nIl suffit donc de montrer que $\\|x - x_N\\| \\to 0$. Soit $\\varepsilon > 0$. Par densité, il existe $y \\in \\operatorname{Vect}(e_n : n \\in \\mathbb{N})$ tel que $\\|x - y\\| \\leqslant \\varepsilon$, et il existe $M$ tel que $y \\in F_M$. Pour $N \\geqslant M$, on a $y \\in F_M \\subseteq F_N$, et comme la projection orthogonale réalise la distance à $F_N$,\n$$\\|x - x_N\\| = d(x, F_N) \\leqslant \\|x - y\\| \\leqslant \\varepsilon.$$\nD'où $\\|x - x_N\\| \\to 0$ et le résultat en passant à la limite."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soit $H$ un espace de Hilbert et $F \\subseteq H$ un sous-espace vectoriel. Alors $H = F \\oplus F^\\perp$, où l'orthogonal $F^\\perp$ est défini par\n$$F^\\perp = \\left\\{x \\in H : \\langle x, y \\rangle = 0 \\text{ pour tout } y \\in F\\right\\}.$$",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. (Comme cette question contenait une erreur d'énoncé, tous les points vous ont été attribués, quelle que soit votre réponse). Il manque l'hypothèse que $F$ soit fermé : le théorème du supplémentaire orthogonal affirme que $H = F \\oplus F^\\perp$ pour tout sous-espace vectoriel fermé $F$.\nPour un contre-exemple, prenons $H = \\ell^2(\\mathbb{N})$ et $F$ le sous-espace des suites n'ayant qu'un nombre fini de termes non nuls. Notons $(e_n)$ la base canonique, dont les éléments appartiennent à $F$. Si $x \\in F^\\perp$, alors $x_n = \\langle x, e_n \\rangle = 0$ pour tout $n$, donc $F^\\perp = \\{0\\}$. Ainsi $F \\oplus F^\\perp = F$, qui est différent de $H$ : par exemple, la suite $(1/(n+1))_n$ appartient à $\\ell^2(\\mathbb{N})$ mais pas à $F$.\nEn général, on a $F^\\perp = \\overline{F}^\\perp$ et $H = \\overline{F} \\oplus F^\\perp$."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soit $f \\colon X \\to Y$ une application continue entre deux espaces métriques. Alors pour toute partie compacte $K \\subseteq X$, l'image directe $f(K)$ est compacte.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. C'est une proposition de cours, dont nous rappelons la preuve. Soit $(u_n)$ une suite à termes dans $f(K)$. Par définition de l'image directe, il existe une suite $(x_n)$ à termes dans $K$ telle que $u_n = f(x_n)$ pour tout $n$. Comme $K$ est compact, il existe une sous-suite $(x_{\\varphi(n)})_n$ de $(x_n)$ convergeant vers un point $x \\in K$. Par continuité de $f$, on a $u_{\\varphi(n)} = f(x_{\\varphi(n)}) \\to f(x) \\in f(K)$.\nPour les lecteurs intéressés, le résultat est également valable si $X$ et $Y$ sont seulement des espaces topologiques. En effet, pour montrer que $f(K)$ est compacte, considérons une famille d'ouverts $(U_i)_{i \\in I}$ telle que\n$$f(K) \\subseteq \\bigcup_{i \\in I} U_i.$$\nOn a donc\n$$K \\subseteq f^{-1}(f(K)) \\subseteq \\bigcup_{i \\in I} f^{-1}(U_i).$$\nPar continuité de $f$, les $f^{-1}(U_i)$ sont tous ouverts. On a donc un recouvrement ouvert de $K$. Par compacité de $K$, il existe une partie finie $J \\subseteq I$ telle que\n$$K \\subseteq \\bigcup_{i \\in J} f^{-1}(U_i).$$\nD'où\n$$f(K) \\subseteq \\bigcup_{i \\in J} f(f^{-1}(U_i)) \\subseteq \\bigcup_{i \\in J} U_i.$$\nCeci exhibe un sous-recouvrement fini de $(U_i)_{i \\in I}$ pour $f(K)$ et établit la compacité de $f(K)$."
+    }
+  ]
+}

@@ -227,6 +227,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .qr-opts button.good { background:#16a34a33; border-color:#16a34a; opacity:1; } .qr-opts button.good b { background:#16a34a; color:#fff; }
 .qr-opts button.bad { background:#dc262633; border-color:#dc2626; opacity:1; } .qr-opts button.bad b { background:#dc2626; color:#fff; }
 .qr-corr { margin-top:8px; padding:20px 22px; border-radius:14px; background:var(--surface); border:1px solid #dc262666; border-left:6px solid #dc2626; animation:qrIn .35s ease both; }
+.qr-img { display:block; max-width:min(100%, 480px); height:auto; margin:14px auto; padding:8px; background:#fff; border-radius:10px; }
 .qr-corr.ok { border-color:#16a34a66; border-left-color:#16a34a; }
 .qr-corr h3 { margin:0 0 8px; font-family:var(--serif); font-size:1.2rem; }
 .qr-corr p { margin:6px 0; } .qr-corr .btn { margin-top:14px; }
@@ -1554,10 +1555,18 @@ const completeQcm = id => { qcmDone.add(id); storage.save(); refreshAll(); };   
 /* ---------- Interface de passage d’un QCM (plein écran) ---------- */
 const run = { q: null, qs: [], i: 0, tok: 0, busy: false };
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+/* Figures : « enonce_images » / « explication_images » listent des noms de fichiers de qcm/images/ (sans .png) */
+const figures = L => (L || []).map(n => `<img class="qr-img" src="${esc(window.QCM_IMAGES?.[n] || `qcm/images/${n}.png`)}" alt="Figure">`).join("");
+/* La figure de la correction se place après le paragraphe qui l’annonce, sinon à la fin */
+const correction = q => {
+  const L = (q.e || "").split("\n"), i = L.findIndex(l => /schéma|ci-dessous/.test(l)), k = i < 0 ? L.length : i + 1;
+  const txt = a => a.length ? `<p>${esc(a.join("\n")).replace(/\n/g, "<br>")}</p>` : "";
+  return txt(L.slice(0, k)) + figures(q.img) + txt(L.slice(k));
+};
 function openQcm(id) {
   const q = qcmById(id); if (!q?.questions.length) return toast("Ce QCM n’a pas encore de questions.");
   run.q = q; run.i = 0; run.busy = false; run.tok++;
-  run.qs = q.questions.map(x => { const ord = x.type === "question_fermee" ? x.choix.map((_, j) => j) : shuffle(x.choix.map((_, j) => j)); return { t: x.enonce, o: ord.map(j => x.choix[j]), a: ord.indexOf(x.reponse), e: x.explication || "" }; });
+  run.qs = q.questions.map(x => { const ord = x.type === "question_fermee" ? x.choix.map((_, j) => j) : shuffle(x.choix.map((_, j) => j)); return { t: x.enonce, o: ord.map(j => x.choix[j]), a: ord.indexOf(x.reponse), e: x.explication || "", img: x.explication_images, imgQ: x.enonce_images }; });
   const u = UNIVERS[q.univers], el = $("#qcmRun");
   el.style.setProperty("--u", u.color); $("#qrUni").textContent = u.nom; $("#qrNom").textContent = q.nom;
   el.classList.add("on"); document.body.classList.add("noscroll"); sfx("open"); showRunQ(); el.focus({ preventScroll: true });
@@ -1569,7 +1578,7 @@ function closeRun() {
 function showRunQ() {
   const q = run.qs[run.i], n = run.qs.length; run.busy = false;
   $("#qrBar").style.width = `${100 * run.i / n}%`;
-  $("#qrBody").innerHTML = `<div class="qr-q"><p class="qr-n">Question ${run.i + 1} / ${n}</p><h2 class="qr-t">${esc(q.t).replace(/\n/g, "<br>")}</h2>
+  $("#qrBody").innerHTML = `<div class="qr-q"><p class="qr-n">Question ${run.i + 1} / ${n}</p><h2 class="qr-t">${esc(q.t).replace(/\n/g, "<br>")}</h2>${figures(q.imgQ)}
     <div class="qr-opts">${q.o.map((x, j) => `<button type="button" data-j="${j}"><b>${"ABCDEF"[j]}</b><span>${esc(x)}</span></button>`).join("")}</div></div>`;
   tex($("#qrBody")); $("#qcmRun").scrollTo(0, 0);
 }
@@ -1590,7 +1599,7 @@ async function answerRun(b) {
   const titre = ok ? "✅ Bonne réponse" : "❌ Mauvaise réponse : le QCM s’arrête";
   const bouton = !ok ? ["end", "Quitter le QCM"] : ["next", dernier ? "Voir le résultat" : "Question suivante"];
   $("#qrBody").insertAdjacentHTML("beforeend", `<div class="qr-corr${ok ? " ok" : ""}"><h3>${titre}</h3>
-    <p><b>Bonne réponse :</b> ${esc(q.o[q.a])}</p>${q.e ? `<p>${esc(q.e).replace(/\n/g, "<br>")}</p>` : ""}<button class="btn" type="button" data-act="${bouton[0]}">${bouton[1]}</button></div>`);
+    <p><b>Bonne réponse :</b> ${esc(q.o[q.a])}</p>${correction(q)}<button class="btn" type="button" data-act="${bouton[0]}">${bouton[1]}</button></div>`);
   tex($("#qrBody")); $("#qrBody .qr-corr").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("#qrBody .qr-corr .btn").focus({ preventScroll: true });
 }
 $("#qrBody").addEventListener("click", e => {

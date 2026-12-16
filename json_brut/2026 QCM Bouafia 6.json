@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "source": "2026 Quizz Bouafia 6.pdf",
+    "note": "Toutes les variables aléatoires sont définies sur un même espace de probabilité $(\\Omega, \\mathcal{F}, P)$, et $\\varphi_X$ désigne la fonction caractéristique de $X$."
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Si $X$ et $Y$ sont deux variables aléatoires réelles admettant chacune une densité, alors le couple $(X, Y)$ admet une densité.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Soit $X$ une variable aléatoire à densité (par exemple de loi $\\mathcal{N}(0,1)$), et posons $Y = X$. Les deux composantes admettent une densité. Notons $\\Delta = \\{(x,x): x \\in \\mathbb{R}\\}$ la diagonale de $\\mathbb{R}^2$, qui est un fermé $\\lambda^{(2)}$-négligeable (c'est une droite). Si le couple $(X,X)$ admettait une densité $f$, on aurait\n$$1 = P\\big((X, X) \\in \\Delta\\big) = \\int_{\\Delta} f(x, y)\\,\\mathrm{d}x\\,\\mathrm{d}y = 0,$$\nce qui est absurde."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit $d \\geqslant 2$. Si $X$ est un vecteur aléatoire à valeurs dans $\\mathbb{R}^d$ de densité $f$, alors $2X$ admet pour densité $x \\mapsto \\frac{1}{2} f\\left(\\frac{x}{2}\\right)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Soit $B \\in \\mathcal{B}(\\mathbb{R}^d)$. On a\n$$P(2X \\in B) = P\\left(X \\in \\frac{1}{2}B\\right) = \\int_{\\mathbb{R}^d} \\mathbb{1}_{\\frac{1}{2}B}(x) f(x)\\,\\mathrm{d}x.$$\nAppliquons la formule de changement de variables avec le $C^1$-difféomorphisme $\\Phi: y \\mapsto y/2$ de $\\mathbb{R}^d$ dans lui-même. Sa matrice jacobienne est $\\frac{1}{2} I_d$, donc $J\\Phi = 2^{-d}$. Comme $\\mathbb{1}_{\\frac{1}{2}B}(y/2) = \\mathbb{1}_B(y)$, on obtient\n$$P(2X \\in B) = \\int_{\\mathbb{R}^d} \\mathbb{1}_B(y) f\\left(\\frac{y}{2}\\right) 2^{-d} \\mathrm{d}y.$$\nLa densité de $2X$ est donc $x \\mapsto 2^{-d}f(x/2)$, et non $\\frac{1}{2}f(x/2)$. Ces deux fonctions ne sont pas égales presque partout. Sinon, en intégrant sur $\\mathbb{R}^d$, on aurait $2^{-d} \\cdot 2^d = \\frac{1}{2} \\cdot 2^d$, c'est-à-dire $1 = 2^{d-1}$, ce qui est faux pour $d \\geqslant 2$.\nL'énoncé est vrai pour $d=1$ : c'est l'oubli de la puissance $d$ du facteur d'échelle qui est piégé ici."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Si trois événements $A, B, C$ vérifient $P(A \\cap B \\cap C) = P(A)P(B)P(C)$, alors ils sont indépendants.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Prenons $C = \\emptyset$ et $A = B$ un événement de probabilité $\\frac{1}{2}$ (par exemple, l'événement « obtenir pile » lors d'un lancer de pièce équilibrée). Alors\n$$P(A \\cap B \\cap C) = 0 = P(A)P(B)P(C),$$\nmais\n$$P(A \\cap B) = P(A) = \\frac{1}{2} \\neq \\frac{1}{4} = P(A)P(B).$$\nLes événements $A$ et $B$ ne sont donc pas indépendants, et a fortiori $A, B, C$ ne le sont pas.\nPar définition, l'indépendance de $A, B, C$ exige que la formule produit soit vérifiée pour toute sous-famille : les trois paires $\\{A, B\\}$, $\\{B, C\\}$, $\\{A, C\\}$ ainsi que le triplet $\\{A, B, C\\}$. Inversement, l'indépendance deux à deux ne suffit pas non plus (voir l'exemple du cours)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Si une variable aléatoire réelle $X$ est indépendante d'elle-même, alors $X$ est presque sûrement constante.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Notons $F$ la fonction de répartition de $X$. Pour tout $x \\in \\mathbb{R}$, l'indépendance de $X$ avec elle-même, appliquée aux boréliens $A_1 = A_2 = ]-\\infty, x]$, donne\n$$F(x) = P(X \\leqslant x) = P(X \\leqslant x, X \\leqslant x) = P(X \\leqslant x)^2 = F(x)^2.$$\nDonc $F(x) \\in \\{0,1\\}$ pour tout $x$. Comme $F$ est croissante, continue à droite, de limites 0 en $-\\infty$ et 1 en $+\\infty$, l'ensemble $\\{x : F(x) = 1\\}$ est un intervalle non vide minoré, de la forme $[c, +\\infty[$ par continuité à droite. Ainsi $F(x) = 0$ pour $x < c$ et $F(x) = 1$ pour $x \\geqslant c$, d'où\n$$P(X = c) = F(c) - \\lim_{x \\to c^-} F(x) = 1.$$\nOn peut aussi raisonner avec les fonctions caractéristiques : l'indépendance donne $\\varphi_{2X}(t) = \\varphi_{X + X}(t) = \\varphi_X(t)^2$, mais cette approche est moins directe."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Si $X$ et $Y$ suivent toutes deux la loi $\\mathcal{N}(0,1)$, alors $X + Y$ suit la loi $\\mathcal{N}(0,2)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Prenons $Y = -X$. Par symétrie de la densité de la loi $\\mathcal{N}(0,1)$, $Y$ suit encore la loi $\\mathcal{N}(0,1)$. Mais $X + Y = 0$, de loi $\\delta_0 \\neq \\mathcal{N}(0,2)$.\nDe même, avec $Y = X$, on obtient $X + Y = 2X$, de fonction caractéristique $\\varphi_X(2t) = e^{-2t^2}$, c'est-à-dire de loi $\\mathcal{N}(0,4)$.\nLe résultat du cours (corollaire 1) suppose que $X$ et $Y$ sont indépendantes. Cette hypothèse permet d'écrire $\\varphi_{X+Y} = \\varphi_X\\varphi_Y = e^{-t^2}$, puis de conclure par le théorème d'unicité."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "La fonction $t \\mapsto \\cos t$ est la fonction caractéristique d'une variable aléatoire réelle.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soit $X$ une variable aléatoire de loi uniforme sur $\\{-1,1\\}$, c'est-à-dire $P_X = \\frac{1}{2}\\delta_{-1} + \\frac{1}{2}\\delta_1$. Alors, pour tout $t \\in \\mathbb{R}$,\n$$\\varphi_X(t) = \\mathbb{E}\\left[e^{itX}\\right] = \\frac{1}{2} e^{-it} + \\frac{1}{2} e^{it} = \\cos t.$$\nRemarquons que $\\cos t$ ne tend pas vers 0 quand $|t| \\to \\infty$. C'est cohérent avec la proposition 4 : la loi de $X$ n'admet pas de densité. Comme pour la loi de Poisson, la fonction caractéristique est $2\\pi$-périodique, ce qui est le cas de toute variable aléatoire à valeurs entières."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Si la fonction caractéristique d'une variable aléatoire réelle $X$ est dans $L^1(\\mathbb{R})$, alors $X$ admet une densité continue.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. D'après le théorème d'inversion (théorème 12), $X$ admet la densité\n$$f_X(x) = \\frac{1}{2\\pi} \\int_{\\mathbb{R}} e^{-itx} \\varphi_X(t)\\,\\mathrm{d}t.$$\nMontrons que $f_X$ est continue par convergence dominée. Soit $x_n \\to x$. Pour tout $t$, $e^{-itx_n}\\varphi_X(t) \\to e^{-itx}\\varphi_X(t)$, et\n$$\\left| e^{-itx_n} \\varphi_X(t) \\right| = \\left| \\varphi_X(t) \\right|,$$\nqui est intégrable par hypothèse. Donc $f_X(x_n) \\to f_X(x)$. On obtient de plus que $f_X$ est bornée, par $\\frac{1}{2\\pi}\\|\\varphi_X\\|_1$.\nLa réciproque est fausse : la loi uniforme sur $[0,1]$ admet une densité, mais sa fonction caractéristique $t \\mapsto \\frac{e^{it}-1}{it}$ n'est pas intégrable. Il fallait s'y attendre : si $\\varphi_X$ était intégrable, la densité serait continue, alors que toute densité de la loi uniforme sur $[0,1]$ est discontinue (à modification sur un ensemble négligeable près)."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Si $X \\in L^2(\\Omega, \\mathcal{F}, P)$ est une variable aléatoire réelle, alors $\\operatorname{Var}(X) = -\\varphi_X''(0)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. D'après la proposition 8, $\\varphi_X$ est de classe $C^2$ et $\\varphi_X''(0) = i^2\\mathbb{E}[X^2] = -\\mathbb{E}[X^2]$. Donc\n$$-\\varphi_X''(0) = \\mathbb{E}[X^2] = \\operatorname{Var}(X) + \\mathbb{E}[X]^2,$$\nqui diffère de $\\operatorname{Var}(X)$ dès que $\\mathbb{E}[X] \\neq 0$. Par exemple, si $X = 1$ presque sûrement, alors $\\varphi_X(t) = e^{it}$, donc $-\\varphi_X''(0) = 1$, alors que $\\operatorname{Var}(X) = 0$.\nLa formule correcte s'obtient en utilisant aussi $\\varphi_X'(0) = i\\mathbb{E}[X]$, d'où $\\varphi_X'(0)^2 = -\\mathbb{E}[X]^2$ et\n$$\\operatorname{Var}(X) = \\mathbb{E}[X^2] - \\mathbb{E}[X]^2 = \\varphi_X'(0)^2 - \\varphi_X''(0).$$\nL'énoncé est donc vrai pour une variable centrée."
+    }
+  ]
+}
