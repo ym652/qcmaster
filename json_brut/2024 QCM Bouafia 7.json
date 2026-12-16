@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "source": "2024 Quizz Bouafia 7.pdf",
+    "remarques": [
+      "Aucune image.",
+      "Q1 : \\(L^2(\\mathbb{R}^\\flat)\\) semble une coquille dans le PDF."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "La transformée d'une fonction dans \\(L^2 (\\mathbb{R})\\) est continue",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Non, car on a vu que la transformée de Fourier établit une bijection (isométrie surjective) de \\(L^2(\\mathbb{R}^\\flat)\\) dans \\(L^2(\\mathbb{R})\\). Donc, n'importe quelle fonction \\(L^2\\) est la transformée de Fourier d'une fonction \\(L^2\\). Et il existe des fonctions \\(L^2\\) qui ne sont pas continues..."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "La transformée de Fourier d'une fonction dans \\(L^{1}(\\mathbb{R})\\) est dans \\(L^{\\infty}(\\mathbb{R})\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, si \\(f \\in L^{1}(\\mathbb{R})\\), alors par la formule\n\\[\n\\mathcal {F} f (y) = \\frac {1}{\\sqrt {2 \\pi}} \\int f (x) e ^ {- i x y} \\mathrm{d} x\n\\]\non voit que \\(\\mathcal{F}f\\) est bornée et \\(\\| \\mathcal{F}f\\|_{\\infty}\\leqslant \\| f\\|_{1} / \\sqrt{2\\pi}\\)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Si \\( X \\) est une variable aléatoire réelle admettant une densité de probabilité, alors sa fonction caractéristique \\( \\varphi_X \\) vérifie \\( \\varphi_X(t) \\to 0 \\) lorsque \\( t \\to \\infty \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Par la formule de transfert, on a\n\\[\n\\varphi_ {X} (t) = \\mathbb {E} (e ^ {i t X}) = \\int_ {\\mathbb {R}} f _ {X} (x) e ^ {i t x} \\mathrm{d} x\n\\]\npour tout \\(t \\in \\mathbb{R}\\), où \\(f_X\\) est la densité de \\(X\\). On reconnaît (à des choix de normalisation près), que \\(\\varphi_X\\) est la transformée de Fourier d'une fonction \\(L^1\\), plus précisément\n\\[\n\\varphi_ {X} (t) = \\mathcal {F} \\left(\\sqrt {2 \\pi} f _ {X}\\right) (- t)\n\\]\nDonc, par un résultat du cours, \\(\\varphi_{X}\\to 0\\) en \\(\\pm \\infty\\)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soient \\( X \\) et \\( Y \\) deux variables aléatoires réelles ayant la même fonction caractéristique. Alors \\( X = Y \\) presque sûrement.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, considérer deux v.a. de même loi telles que \\(\\mathbb{P}(X \\neq Y) > 0\\). Par exemple choisir \\(\\Omega = [0,1]^2\\) avec la tribu borélienne et la mesure de Lesbesgue restreinte à \\([0,1]^2\\), puis définir les v.a. \\(X: (x,y) \\mapsto x\\) et \\(Y: (x,y) \\mapsto y\\)."
+    }
+  ]
+}

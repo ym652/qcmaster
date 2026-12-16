@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "source": "2024 Quizz Bouafia 4.pdf",
+    "remarques": [
+      "Aucune image.",
+      "Q3 : le tuple (X,T,mu) = (R,B(R),mu) semble contenir une coquille : la mesure est notée mu au lieu de lambda.",
+      "Q5 : la phrase « Le résultat serait faux si on se limitait au cas p = ∞ » est erronée : pour p = ∞, le produit de deux fonctions L∞ reste dans L∞.",
+      "Q8 : la définition de g_n utilise [b_{n+1}, ell] et les deux intégrales sont notées ∫ f_n ; la seconde devrait porter sur g_n ; le choix de b_{n+1} semble incorrect pour encadrer f."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soient \\((\\Omega, \\mathcal{T}, \\mathbb{P})\\) un espace de probabilité et \\(X \\in L^{2}(\\Omega, \\mathcal{T}, \\mathbb{P})\\) une variable aléatoire réelle, dont la variance est notée \\(\\operatorname{Var} X\\) et l'écart-type est noté \\(\\sigma(X)\\). Alors \\(\\operatorname{Var}(X) = \\sqrt{\\sigma(X)}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Non, c'est plutôt \\(\\sigma(X) = \\sqrt{\\operatorname{Var}(X)}\\)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,\\mathcal{T},\\mu)\\) un espace mesuré. Alors \\(L^2 (X,\\mathcal{T},\\mu)\\) est un espace de Hilbert.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Oui, la norme de \\(L^2(X, \\mathcal{T}, \\mu)\\) découle du produit scalaire\n\\[\n\\langle f, g \\rangle = \\int f g \\mathrm{d} \\mu\n\\]\net la complétude de \\(L^2 (X,\\mathcal{T},\\mu)\\) est donnée par le théorème de Riesz-Fischer."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,\\mathcal{T},\\mu)\\) est un espace mesuré. Alors \\(L^{\\infty}(X,\\mathcal{T},\\mu)\\subseteq L^{1}(X,\\mathcal{T},\\mu)\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Prenons \\((X, \\mathcal{T}, \\mu) = (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\mu)\\). Alors la fonction constante égale à 1 est dans \\(L^{\\infty}\\) mais n'étant pas intégrable (car \\(\\lambda(\\mathbb{R}) = \\infty\\)), elle n'est pas dans \\(L^{1}\\)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Toute fonction continue \\(\\mathbb{R} \\to \\mathbb{R}\\) est localement intégrable.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Sur tout segment \\([a, b]\\), la fonction \\(f\\) est bornée, c'est-à-dire \\(|f\\mathbb{1}_{[a,b]}| \\leqslant C\\mathbb{1}_{[a,b]}\\) pour un certain \\(C \\geqslant 0\\). La fonction de droite étant intégrable, il en va de même pour \\(f\\mathbb{1}_{[a,b]}\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X,\\mathcal{T},\\mu)\\) un espace mesuré et \\(p\\in [1,\\infty ]\\). Si \\(f,g\\in L^{p}(X,\\mathcal{T},\\mu)\\), alors le produit \\(fg\\) est lui-aussi dans \\(L^{p}(X,\\mathcal{T},\\mu)\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Le résultat serait faux si on se limitait au cas \\( p = \\infty \\). Pour un contre-exemple, prenons \\( p = 1 \\) et \\( (X, \\mathcal{T}, \\mu) = ([0,1], \\mathcal{B}([0,1]), \\lambda) \\). Alors la fonction\n\\[\nf \\colon x \\mapsto \\left\\{ \\begin{array}{l l} 1 / \\sqrt {x} & \\text {si} x \\neq 0 \\\\ 0 & \\text {sinon} \\end{array} \\right.\n\\]\nest dans \\(L^1\\), mais son carré ne l'est pas."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,\\mathcal{T},\\mu)\\) un espace mesuré et \\(f\\colon X\\to \\mathbb{R}\\) une fonction mesurable (pour les tribus \\(\\mathcal{T}\\) et la tribu borélienne de \\(\\mathbb{R}\\)). Alors \\(|f(x)|\\leqslant \\| f\\|_{\\infty}\\) pour \\(\\mu\\)-presque tout \\(x\\in X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. On rappelle que \\(\\| f\\|_{\\infty}\\) est défini comme\n\\[\n\\| f \\| _ {\\infty} = \\inf \\left\\{C \\in [ 0, \\infty ]: | f | \\leqslant C \\mu \\text {-presque partout} \\right\\}\n\\]\nL'énoncé de cette question revient à dire que cet inf est en fait un min. En effet, tout inf pouvant être approché, il existe une suite \\( (C_{n}) \\) telle que pour tout \\( n \\in N \\) , on ait \\( |f| \\leqslant C_{n} \\mu \\) -presque partout, c'est-à-dire que l'ensemble\n\\[\nN _ {n} = \\{x \\in X: | f (x) | > C _ {n} \\}\n\\]\nsoit \\(\\mu\\)-négligeable. On note alors\n\\[\nN = \\bigcup_ {n = 0} ^ {\\infty} N _ {n}\n\\]\nComme \\(N\\) est réunion dénombrable d'ensembles négligeables, il est lui-même négligeable. On voit que pour tout \\(x \\notin N\\), on a \\(|f(x)| \\leqslant C_n\\) pour tout \\(n \\in \\mathbb{N}\\). En faisant tendre \\(n \\to \\infty\\), on voit donc que, pour un tel \\(x\\), on a \\(|f(x)| \\leqslant \\|f\\|_{\\infty}\\)."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "On considère la fonction \\(f\\colon [0,1]\\to \\mathbb{R}\\) qui envoie tout rationnel de \\([0,1]\\) sur 1, et tout irrationnel de \\([0,1]\\) sur 0. Alors \\(f\\) est Riemann-intégrable.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Soit \\(h\\) une fonction en escalier telle que \\(h \\geqslant f\\). Il existe une subdivision \\(0 = a_0 < a_1 < \\cdots < a_n = 1\\) telle que \\(f\\) soit constante égale à \\(\\alpha_i\\) sur chaque intervalle ouvert \\(]a_i, a_{i+1}[\\) (pour \\(0 \\leqslant i \\leqslant n-1\\)). Par densité de \\(\\mathbb{Q}\\), l'intervalle \\(]a_i, a_{i+1}[\\) contient un rationnel \\(q_i \\in \\mathbb{Q}\\), et donc \\(\\alpha_i \\leqslant f(x) = 1\\). Et donc l'intégrale de Riemann de \\(h\\) vérifie\n\\[\n\\int_ {0} ^ {1} h (x) \\mathrm{d} x = \\sum_ {i = 0} ^ {n - 1} \\alpha_ {i} (a _ {i + 1} - a _ {i}) \\geqslant 1.\n\\]\nDe la même manière, on montre (cette fois en utilisant la densité de \\(\\mathbb{R} \\setminus \\mathbb{Q}\\), que toute fonction en escalier \\(h\\) inférieure à \\(f\\) vérifie \\(\\int_0^1 h(x) \\, \\mathrm{d}x \\leqslant 0\\). Cela empêche \\(f\\) d'être Riemann-intégrable."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soient \\((a_{n})\\) et \\((b_{n})\\) deux suites à termes dans \\([0,1]\\) telles que\n\\[\n0 \\leqslant a _ {0} < b _ {0} < a _ {1} < b _ {1} < a _ {2} < b _ {2} < \\dots\n\\]\nOn appelle \\(f\\colon [0,1]\\to \\mathbb{R}\\) la fonction indicatrice de \\(\\bigcup_{n = 0}^{\\infty}[a_n,b_n]\\). Alors \\(f\\) est Riemann-intégrable.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La suite \\((b_{n})\\) est croissante et admet donc une limite \\(\\ell \\in [0,1]\\). Notons, pour tout entier \\(n\\),\n\\[\nf _ {n} = \\sum_ {k = 0} ^ {n} \\mathbb {1} _ {[ a _ {k}, b _ {k} ]} \\qquad \\text {et} \\qquad g _ {n} = f _ {n} + \\mathbb {1} _ {[ b _ {n + 1}, \\ell ]}\n\\]\nAlors \\(f_{n}\\) et \\(g_{n}\\) sont des fonctions en escalier qui encadrent \\(f\\) (c'est-à-dire \\(f_{n} \\leqslant f \\leqslant g_{n}\\)). Par ailleurs, les intégrales (au sens de Riemann ou Lebesgue) de \\(f_{n}\\) et \\(g_{n}\\) sont\n\\[\n\\int_ {0} ^ {1} f _ {n} (x) \\mathrm{d} x = \\sum_ {k = 0} ^ {n} (b _ {k} - a _ {k}) \\qquad \\text {et} \\qquad \\int_ {0} ^ {1} f _ {n} (x) \\mathrm{d} x = \\sum_ {k = 0} ^ {n} (b _ {k} - a _ {k}) + (\\ell - b _ {n + 1})\n\\]\nCes deux quantités tendent, lorsque \\(n \\to \\infty\\), vers \\(I = \\sum_{k=0}^{\\infty}(b_k - a_k)\\). Ceci montre que\n\\[\n\\sup \\left\\{\\int_ {0} ^ {1} h (x) \\mathrm{d} x: h \\leqslant f, h \\text {fonction en escalier} \\right\\} \\geqslant I\n\\]\net\n\\[\n\\inf \\left\\{\\int_ {0} ^ {1} h (x) \\mathrm{d} x: f \\leqslant h, h \\text {fonction en escalier} \\right\\} \\leqslant I\n\\]\nCela implique\n\\[\n\\sup \\left\\{\\int_ {0} ^ {1} h (x) \\mathrm{d} x: h \\leqslant f, h \\text {fonction en escalier} \\right\\} = \\inf \\left\\{\\int_ {0} ^ {1} h (x) \\mathrm{d} x: f \\leqslant h, h \\text {fonction en escalier} \\right\\} = I\n\\]\nd'où la Riemann-intégrabilité de \\(f\\)."
+    }
+  ]
+}

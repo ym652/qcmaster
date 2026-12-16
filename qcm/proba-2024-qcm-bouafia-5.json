@@ -1,0 +1,107 @@
+{
+  "id": "proba-2024-qcm-bouafia-5",
+  "univers": "proba",
+  "nom": "2024 QCM Bouafia 5",
+  "ordre": 5,
+  "metadata": {
+    "source": "2024 Quizz Bouafia 5.pdf",
+    "corrections": [
+      "Q5 : « (| −∞, t ] » corrigé en « (]−∞, t] ».",
+      "Q6 : « 0, 0 5 » corrigé en 0,05.",
+      "Q8 : graphe de h_n ajouté (extrait du PDF), placé après « de graphe »."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soient $X$ une variable aléatoire réelle de fonction de répartition $F_{X}$ et $a, b \\in \\mathbb{R}$ tels que $a \\leqslant b$. Alors $\\mathbb{P}(X \\in [a, b]) = F_{X}(b) - F_{X}(a)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. En réalité, la bonne formule est\n$$\nF _ {X} (b) - F _ {X} (a) = \\mathbb {P} (X \\in ] - \\infty , b ]) - \\mathbb {P} (X \\in ] - \\infty , a ]) = \\mathbb {P} (X \\in ] a, b ])\n$$\nPour un contre-exemple, prendre $a = b = 0$ et $X$ la variable aléatoire nulle."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Si deux variables aléatoires $X, Y$ ont la même loi, alors $X = Y$ presque sûrement.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si on jette deux dés, les résultats des lancers ne seront pas identiques avec probabilité 1 (seulement probabilité 1/6). Pour formaliser un peu plus cet exemple, prendre $\\Omega = \\{1, 2, 3, 4, 5, 6\\}^2$, muni de la tribu des parties et de la mesure de probabilité uniforme, et choisir $X, Y: \\Omega \\to \\mathbb{R}$ les deux projections ($X(i,j) = i$ et $Y(i,j) = j$ pour tout ($i,j$) $\\in \\Omega$)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit $X$ une variable aléatoire réelle de densité $f_{X}: x \\mapsto \\frac{1}{\\pi(1 + x^{2})}$. Alors $X \\in L^{1}(\\Omega, \\mathcal{F}, \\mathbb{P})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. En effet, par la formule de transfert,\n$$\n\\mathbb {E} | X | = \\frac {1}{\\pi} \\int_ {\\mathbb {R}} \\frac {| x |}{1 + x ^ {2}} \\mathrm{d} x = \\infty\n$$"
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soient $\\mu, \\nu: \\mathcal{B}(\\mathbb{R}^2) \\to [0,1]$ deux mesures de probabilité sur $\\mathbb{R}^2$ (muni de sa tribu borélienne $\\mathcal{B}(\\mathbb{R}^2)$) telles que $\\mu(U) = \\nu(U)$ pour tout ouvert $U$ de $\\mathbb{R}^2$. Alors $\\mu = \\nu$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La collection $\\{U \\subseteq \\mathbb{R}^2 : U \\text{ ouvert}\\}$ des ouverts de $\\mathbb{R}^2$ est stable par intersection finie et elle engendre la tribu $\\mathcal{B}(\\mathbb{R}^2)$. Le résultat découle donc de la proposition 1 (slide 7/17) du cours Probabilités."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soit $a \\in \\mathbb{R}$. La fonction de répartition associée à la masse de Dirac $\\delta_a$ est $\\mathbb{1}_{[a,\\infty[}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. En effet, pour tout $t \\in \\mathbb{R}$,\n$$\n\\delta_ {a} (] - \\infty , t ]) = \\mathbb {1} _ {[ a, \\infty [} (t)\n$$"
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soit $X$ une variable aléatoire de loi gaussienne $\\mathcal{N}(m,\\sigma^2)$ avec $m\\in \\mathbb{R}$ et $\\sigma >0$. Alors\n$$\n\\mathbb {P} (| X - \\mathbb {E} (X) | \\geqslant 2 \\sigma) = \\sqrt {\\frac {2}{\\pi}} \\int_ {2} ^ {\\infty} \\exp \\left(- \\frac {x ^ {2}}{2}\\right) \\mathrm{d} x.\n$$",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. En effet,\n$$\n\\mathbb {P} (| X - \\mathbb {E} (X) | \\geqslant 2 \\sigma) = \\frac {1}{\\sigma \\sqrt {2 \\pi}} \\int_ {[ - \\infty , \\mathbb {E} (X) - 2 \\sigma ] \\cup [ \\mathbb {E} (X) + 2 \\sigma , \\infty [} \\exp \\left(- \\frac {(x - m) ^ {2}}{2 \\sigma^ {2}}\\right) \\mathrm{d} x\n$$\net le changement de variable $y \\leftarrow (x - m)/\\sigma$ (et la parité de $x \\mapsto x^2$) permet de se ramener à l'expression voulue.\nIl est bon par ailleurs de connaître l'ordre de grandeur\n$$\n\\sqrt {\\frac {2}{\\pi}} \\int_ {2} ^ {\\infty} \\exp \\left(- \\frac {x ^ {2}}{2}\\right) \\mathrm{d} x \\simeq 0{,}05\n$$"
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soient $X, Y$ deux variables aléatoires réelles telles que $\\mathbb{E}(h(X)) = \\mathbb{E}(h(Y))$ pour toute fonction borélienne bornée $h: \\mathbb{R} \\to \\mathbb{R}$. Alors $X$ et $Y$ ont la même loi.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soit $A \\subseteq \\mathbb{R}$ un borélien quelconque. En appliquant la propriété de l'énoncé à $h = \\mathbb{1}_A$, on obtient\n$$\n\\mathbb {P} (X \\in A) = \\mathbb {E} (\\mathbb {1} _ {A} (X)) = \\mathbb {E} (\\mathbb {1} _ {A} (Y)) = \\mathbb {P} (Y \\in A).\n$$\nD'où $P_{X} = P_{Y}$."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soient $X, Y$ deux variables aléatoires réelles telles que $\\mathbb{E}(h(X)) = \\mathbb{E}(h(Y))$ pour toute fonction continue bornée $h: \\mathbb{R} \\to \\mathbb{R}$. Alors $X$ et $Y$ ont la même loi.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. On va montrer que les fonctions de répartition $F_{X}$ et $F_{Y}$ sont égales. Comme elles caractérisent les lois de $X$ et $Y$, on obtiendra le résultat.\nSoit $t \\in \\mathbb{R}$. Pour tout $n \\in \\mathbb{N}^*$, on définit $h_n: \\mathbb{R} \\to \\mathbb{R}$ la fonction continue bornée de graphe ci-dessous :\nTout d'abord,\n$$\nF _ {X} (t) = \\mathbb {P} (X \\leqslant t) = \\mathbb {E} (\\mathbb {1} _ {[ - \\infty , t ]} (X))\n$$\net par le théorème de convergence dominée,\n$$\nF _ {X} (t) = \\lim _ {n \\to \\infty} \\mathbb {E} (h _ {n} (X))\n$$\n(les v.a. $|h_n(X)|$ sont toutes dominées par 1). Le même raisonnement peut être appliqué à la variable aléatoire $Y$. Comme $\\mathbb{E}(h_n(X)) = \\mathbb{E}(h_n(Y))$ pour tout $n \\in \\mathbb{N}^*$, on en déduit que $F_X(t) = F_Y(t)$. Comme $t$ est quelconque, $F_X = F_Y$.",
+      "explication_images": [
+        "proba-2024-qcm-bouafia-5_image1"
+      ]
+    }
+  ]
+}

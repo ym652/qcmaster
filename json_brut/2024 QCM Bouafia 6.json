@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "source": "2024 Quizz Bouafia 6.pdf",
+    "remarques": [
+      "Aucune image.",
+      "Q1 : la conclusion dit « on en déduit que f est mesurable » alors qu'il s'agit de (f,g).",
+      "Q2 : il manque un signe « = » avant la deuxième ligne du calcul Fubini-Tonelli.",
+      "Q8 : dans la preuve, « On montre comme précédemment que C est une tribu » devrait viser C' ; le choix B(q_a,3r_a) dans l'union finale semble incohérent avec B(q_a,2r_a) ⊆ U."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X, \\mathcal{A})\\), \\((Y, \\mathcal{B})\\) et \\((Z, \\mathcal{C})\\) trois espaces mesurables et \\(f: X \\to Y\\), \\(g: X \\to Z\\) deux applications mesurables. Alors l'application \\((f, g): X \\to Y \\times Z\\) définie par\n\\[\n(f, g) \\colon x \\mapsto (f (x), g (x))\n\\]\nest mesurable, pour les tribus \\(\\mathcal{A}\\) et \\(\\mathcal{B} \\otimes \\mathcal{C}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Soit \\(B \\in \\mathcal{B}\\) et \\(C \\in \\mathcal{C}\\). On calcule l'image réciproque\n\\[\n(f, g) ^ {- 1} (B \\times C) = f ^ {- 1} (B) \\cap g ^ {- 1} (C)\n\\]\nComme \\(f, g\\) sont mesurables, \\(f^{-1}(B)\\) et \\(g^{-1}(C)\\) sont dans \\(\\mathcal{A}\\) et donc \\((f, g)^{-1}(B \\times C) \\in \\mathcal{A}\\). De plus, les ensembles de la forme \\(B \\times C\\) engendrent la tribu produit \\(\\mathcal{B} \\otimes \\mathcal{C}\\). Par le résultat Proposition 2, slide 7/29 du chapitre Tribus et mesures, on en déduit que \\(f\\) est mesurable."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soient \\(f, g: \\mathbb{R} \\to [0, \\infty]\\) deux fonctions boréliennes. Alors\n\\[\n\\int_ {\\mathbb {R} ^ {2}} f (x) g (y) \\mathrm{d} \\lambda^ {\\otimes 2} (x, y) = \\left(\\int_ {\\mathbb {R}} f (x) \\mathrm{d} \\lambda (x)\\right) \\left(\\int_ {\\mathbb {R}} g (y) \\mathrm{d} \\lambda (y)\\right)\n\\]",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La fonction \\( (x,y)\\mapsto f(x)g(y) \\) est mesurable. En effet, on peut l'écrire comme la composée de \\( (f,g) \\) (voir question précédente) avec l'application produit \\( \\pi:(x,y)\\mapsto xy \\) . Elle est de plus positive. On peut donc lui appliquer le théorème de Fubini-Tonelli\n\\[\n\\begin{array}{l} \\int_ {\\mathbb {R} ^ {2}} f (x) g (y) \\mathrm{d} \\lambda^ {\\otimes 2} (x, y) = \\int_ {\\mathbb {R}} \\left(\\int_ {\\mathbb {R}} f (x) g (y) \\mathrm{d} \\lambda (x)\\right) \\mathrm{d} \\lambda (y) \\\\ \\int_ {\\mathbb {R}} g (y) \\left(\\int_ {\\mathbb {R}} f (x) \\mathrm{d} \\lambda (x)\\right) \\mathrm{d} \\lambda (y) \\\\ = \\left(\\int_ {\\mathbb {R}} f (x) \\mathrm{d} \\lambda (x)\\right) \\left(\\int_ {\\mathbb {R}} g (y) \\mathrm{d} \\lambda (y)\\right) \\\\ \\end{array}\n\\]"
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X, \\mathcal{A}, \\mu)\\) et \\((Y, \\mathcal{B}, \\nu)\\) deux espaces mesurés \\(\\sigma\\)-finis. Si \\(N \\in \\mathcal{A}\\) est une partie de \\(\\mu\\)-mesure nulle, alors \\(N \\times Y\\) est \\((\\mathcal{A} \\otimes \\mathcal{B})\\)-mesurable et \\((\\mu \\otimes \\nu)(N \\times Y) = 0\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, \\(N \\times Y\\) est bien mesurable, en tant que produit cartésien d'un ensemble \\(\\mathcal{A}\\)-mesurable avec un ensemble \\(\\mathcal{B}\\)-mesurable. Par définition, sa mesure produit vaut \\((\\mu \\otimes \\nu)(N \\times Y) = \\mu(N)\\nu(Y) = 0\\) (même si \\(\\nu(Y) = \\infty\\))."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "On appelle \\( X \\) et \\( Y \\) des variables aléatoires réelles indépendantes suivant la loi uniforme sur [0,1]. Alors le vecteur aléatoire \\( (X,Y) \\) suit la loi de densité \\( \\mathbb{1}_{[0,1]^2} \\) (par rapport à la mesure de Lebesgue 2-dimensionnelle).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Comme \\(X\\) et \\(Y\\) sont indépendantes et suivent chacune une loi à densité, le couple \\((X,Y)\\) admet la densité\n\\[\nf _ {(X, Y)} (x, y) = f _ {X} (x) f _ {Y} (y) = \\mathbb {1} _ {[ 0, 1 ]} (x) \\mathbb {1} _ {[ 0, 1 ]} (y) = \\mathbb {1} _ {[ 0, 1 ] ^ {2}} (x, y)\n\\]\npour presque tout \\((x,y)\\in \\mathbb{R}^2\\)"
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X, \\mathcal{A})\\) et \\((Y, \\mathcal{B})\\) deux espaces mesurables. Tout élément de la tribu produit \\(\\mathcal{A} \\otimes \\mathcal{B}\\) est de la forme \\(A \\times B\\), avec \\(A \\in \\mathcal{A}\\) et \\(B \\in \\mathcal{B}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Les ensembles de la forme \\(A \\times B\\), avec \\(A \\in \\mathcal{A}\\) et \\(B \\in \\mathcal{B}\\), engendrent la tribu \\(\\mathcal{A} \\otimes \\mathcal{B}\\), mais en général, cette tribu est loin de se résumer à eux.\nComme contre-exemple minimaliste, on peut prendre \\( X = Y = \\{1,2\\} \\) muni des tribus des parties \\( \\mathcal{P}(X) = \\mathcal{P}(Y) \\). On peut remarquer que \\( \\mathcal{P}(X) \\otimes \\mathcal{P}(Y) = \\mathcal{P}(\\{1,2\\}^2) \\) (montrez d'abord que tout singleton appartient à \\( \\mathcal{P}(X) \\otimes \\mathcal{P}(Y) \\) puis remarquez que \\( \\{1,2\\}^2 \\) est fini). Ainsi,\n\\[\n\\{(1, 2), (2, 1) \\}\n\\]\nest \\((\\mathcal{P}(X)\\otimes \\mathcal{P}(Y))\\)-mesurable mais ne s'écrit pas comme un produit.\nAutre contre-exemple, \\(\\mathcal{B}(\\mathbb{R})\\otimes\\mathcal{B}(\\mathbb{R})=\\mathcal{B}(\\mathbb{R}^{2})\\), or l'on sait bien que les boréliens de \\(\\mathbb{R}^{2}\\) ne sont pas tous des produits de boréliens de \\(\\mathbb{R}\\) (considérer par exemple un disque dans \\(\\mathbb{R}^{2}\\))."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Si \\(f\\colon \\mathbb{R}^2\\to \\mathbb{R}\\) est une fonction borélienne, alors \\(x\\mapsto f(x,0)\\) est une fonction borélienne.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est une application du théorème 3, slide 8/19, du chapitre sur les mesures produit et les intégrales multiples."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Si \\( X \\) et \\( Y \\) sont des variables aléatoires réelles admettant une espérance, alors \\( XY \\) admet une espérance et \\( \\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y) \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Il manque l'hypothèse que \\( X \\) et \\( Y \\) sont indépendantes. Si le résultat était juste, en l'appliquant à \\( X = Y \\), on obtient que toute variable aléatoire \\( X \\in L^{1}(\\Omega) \\) serait dans \\( L^{2}(\\Omega) \\) (ce qui est déjà une absurdité) et que \\( \\operatorname{Var} X = \\mathbb{E}(X^{2}) - \\mathbb{E}(X)^{2} = 0... \\) donc toute variable aléatoire intégrable serait constante. Facile de trouver un contre-exemple à cela!"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "On note \\(\\mathcal{B}(\\mathbb{R})\\) et \\(\\mathcal{B}(\\mathbb{R}^2)\\) les tribus boréliennes de \\(\\mathbb{R}\\) et \\(\\mathbb{R}^2\\). Alors \\(\\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R}) = \\mathcal{B}(\\mathbb{R}^2)\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. L'argument a été esquissé en amphi. Voici une preuve détaillée. On commence par montrer l'inclusion directe. Soit \\(U\\) un ouvert de \\(\\mathbb{R}\\). Considérons la collection\n\\[\n\\mathcal {C} = \\{B \\in \\mathcal {B} (\\mathbb {R}): U \\times B \\in \\mathcal {B} (\\mathbb {R} ^ {2}) \\}\n\\]\nAlors \\(\\mathcal{C}\\) contient les ouverts de \\(\\mathbb{R}\\), car un produit d'ouverts de \\(\\mathbb{R}\\) est un ouvert de \\(\\mathbb{R}^2\\), donc élément de \\(\\mathcal{B}(\\mathbb{R}^2)\\). Par ailleurs, \\(\\mathcal{C}\\) est une tribu :\n— Clairement, \\(\\emptyset \\in \\mathcal{C}\\)\n— Si \\(B \\in \\mathcal{C}\\), alors \\(\\mathbb{R} \\setminus B \\in \\mathcal{C}\\), car\n\\[\nU \\times (\\mathbb {R} \\setminus B) = \\mathbb {R} ^ {2} \\setminus ((U \\times B) \\cup (\\mathbb {R} \\setminus U \\times \\mathbb {R}))\n\\]\nor \\( U \\times B \\in \\mathcal{B}(\\mathbb{R}^2) \\) par hypothèse sur \\( B \\) et \\( R \\setminus U \\times \\mathbb{R} \\in \\mathcal{B}(\\mathbb{R}^2) \\) car c'est un fermé de \\( \\mathbb{R}^2 \\). Ceci montre donc que \\( R \\setminus B \\in \\mathcal{C} \\).\n— Si \\(B_{1}, B_{2}, \\ldots\\) est une suite dans \\(\\mathcal{C}\\), alors\n\\[\nU \\times \\left(\\bigcup_ {i = 1} ^ {\\infty} B _ {i}\\right) = \\bigcup_ {i = 1} ^ {\\infty} U \\times B _ {i} \\in \\mathcal {B} (\\mathbb {R} ^ {2})\n\\]\net donc \\(\\bigcup_{i=1}^{\\infty} B_i \\in \\mathcal{C}\\).\nCes points montrent que \\(\\mathcal{C} = \\mathcal{B}(\\mathbb{R})\\). Maintenant, on fixe un borélien \\(B \\in \\mathcal{B}(\\mathbb{R})\\) et on définit\n\\[\n\\mathcal {C} ^ {\\prime} = \\{A \\in \\mathcal {B} (\\mathbb {R}): A \\times B \\in \\mathcal {B} (\\mathbb {R} ^ {2}) \\}\n\\]\nPar ce qui précède, \\(\\mathcal{C}'\\) contient tous les ouverts de \\(\\mathbb{R}\\). On montre comme précédemment que \\(\\mathcal{C}\\) est une tribu, ce qui établit que \\(A \\times B \\in \\mathcal{B}(\\mathbb{R}^2)\\) pour tous boréliens \\(A, B\\) de \\(\\mathbb{R}\\). Comme la tribu engendrée par les ensembles de cette forme est \\(\\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})\\), on en conclut que \\(\\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R}) \\subseteq \\mathcal{B}(\\mathbb{R}^2)\\).\nPour l'inclusion réciproque, on munit \\(\\mathbb{R}^2\\) de la norme \\(\\| \\cdot \\|_{\\infty}\\). La topologie induite par cette norme est la topologie usuelle, mais on gagne que les boules ouvertes sont des produits d'intervalles :\n\\[\nB (a, r) = ] a _ {1} - r, a _ {1} + r [ \\times ] a _ {2} - r, a _ {2} + r [\n\\]\npour \\(a = (a_{1}, a_{2}) \\in \\mathbb{R}^{2}\\) et \\(r > 0\\), et donc \\(B(a, r) \\in \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})\\).\nFixons un ouvert \\(U\\) de \\(\\mathbb{R}^2\\) et \\(a \\in U\\). Il existe un rationnel \\(r_a > 0\\) tel que \\(B(a, 3r_a) \\subseteq U\\). Comme \\(\\mathbb{Q}^2\\) est dense dans \\(\\mathbb{R}^2\\), on peut trouver un point \\(q_a \\in Q^2\\) tel que \\(\\|a - q_a\\|_\\infty < r_a\\). La boule \\(B(q_a, 2r_a)\\) contient donc \\(a\\) et il est facile de voir qu'elle est totalement incluse dans \\(B(a, 3r_a)\\), donc dans \\(U\\). Ainsi, on peut écrire\n\\[\nU = \\bigcup_ {a \\in U} B (q _ {a}, 3 r _ {a})\n\\]\nPar ailleurs, il n'existe qu'un nombre dénombrables de boules à centre dans \\(\\mathbb{Q}^2\\) et à rayon dans \\(\\mathbb{Q}\\). Une fois qu'on a enlevé les redondances, l'union précédente décrivant \\(U\\) est dénombrable. Donc \\(U \\in \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})\\). La plus petite tribu contenant les ouverts de \\(\\mathbb{R}^2\\) étant \\(\\mathcal{B}(\\mathbb{R}^2)\\), on a bien montré que \\(\\mathcal{B}(\\mathbb{R}^2) \\subseteq \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})\\)."
+    }
+  ]
+}

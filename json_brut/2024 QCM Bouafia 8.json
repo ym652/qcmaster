@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "source": "2024 Quizz Bouafia 8.pdf",
+    "remarques": [
+      "Aucune image.",
+      "Q1 : le vecteur moyenne est écrit (E(X1),E(X2),E(X3)) alors que les variables sont X,Y,Z.",
+      "Q2 : le PDF écrit P(ε=1)=P(ε=-1)=0, ce qui est impossible (probablement 1/2) ; il écrit aussi Y1 = ε X puis Y1 = ε X1.",
+      "Q4 : l'énoncé contient lui-même la mention d'erreur « remplacer par X0,...,Xn ».",
+      "Q6 : le texte conclut que h(Y,Z) est F3-mesurable, ce qui est incorrect (il est σ(Y,Z)-mesurable).",
+      "Q7 : dans la preuve, μ est défini par μ_{X+Y} - μ_X alors que le calcul donne μ_{X+Y} - μ_Y."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,Y,Z)\\) un vecteur gaussien, tel que les variables aléatoires \\(X\\), \\(Y\\) et \\(Z\\) soient deux à deux indépendantes. Alors \\(X,Y,Z\\) sont indépendantes.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, indépendance deux à deux implique décorrélation, et donc la matrice de covariance de \\( (X,Y,Z) \\) est diagonale :\n\\[\nD = \\left( \\begin{array}{c c c} \\sigma_ {X} ^ {2} & 0 & 0 \\\\ 0 & \\sigma_ {Y} ^ {2} & 0 \\\\ 0 & 0 & \\sigma_ {Z} ^ {2} \\end{array} \\right)\n\\]\nEn notant \\(\\mu = (\\mu_1, \\mu_2, \\mu_3) = (\\mathbb{E}(X_1), \\mathbb{E}(X_2), \\mathbb{E}(X_3))\\), la fonction caractéristique du vecteur gaussien \\((X, Y, Z)\\) s'écrit, pour tout \\(t = (t_1, t_2, t_3) \\in \\mathbb{R}^3\\),\n\\[\n\\begin{array}{l} \\varphi_ {(X, Y, Z)} (t _ {1}, t _ {2}, t _ {3}) = \\exp \\left(i \\langle \\mu , t \\rangle - \\frac {1}{2} \\langle t, D t \\rangle\\right) \\\\ = \\exp \\left(i \\mu_ {1} t _ {1} + i \\mu_ {2} t _ {2} + i \\mu_ {3} t _ {3} - \\frac {\\sigma_ {X} ^ {2} t _ {1} ^ {2} + \\sigma_ {Y} ^ {2} t _ {2} ^ {2} + \\sigma_ {Z} ^ {2} t _ {3} ^ {2}}{2}\\right) \\\\ = \\varphi_ {X} (t _ {1}) \\varphi_ {Y} (t _ {2}) \\varphi_ {Z} (t _ {3}) \\\\ \\end{array}\n\\]\nce qui caractérise l'indépendance de \\(X, Y, Z\\)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Si \\( X = (X_{1}, X_{2}) \\) et \\( Y = (Y_{1}, Y_{2}) \\) sont deux vecteurs gaussiens, alors \\( X + Y = (X_{1} + Y_{1}, X_{2} + Y_{2}) \\) est un couple gaussien.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Le résultat serait vrai si \\(X, Y\\) étaient conjointement gaussiens, c'est-à-dire si \\((X_1, X_2, Y_1, Y_2)\\) était un vecteur gaussien, mais on fait remarquer que les hypothèses en jeu ici ne permettent pas de maîtriser la loi conjointe de \\(X\\) et \\(Y\\), et donc de pouvoir déduire quoi que ce soit sur \\(X + Y\\).\nPour un contre-exemple, on prend \\(X_{1} \\rightsquigarrow \\mathcal{N}(0,1)\\) et \\(\\varepsilon\\) une variable aléatoire de loi donnée par \\(\\mathbb{P}(\\varepsilon = 1) = \\mathbb{P}(\\varepsilon = -1) = 0\\).\nOn a vu en amphi que la v.a. \\( Y_{1} = \\varepsilon X \\). Montrons-le différemment. Soit \\( h \\) une fonction mesurable bornée quelconque. On calcule\n\\[\n\\begin{array}{l} \\mathbb {E} (h (\\varepsilon X _ {1})) = \\mathbb {E} (h (X _ {1}) \\mathbb {1} _ {\\{\\varepsilon = 1 \\}}) + \\mathbb {E} (h (- X _ {1}) \\mathbb {1} _ {\\{\\varepsilon = - 1 \\}}) \\\\ = \\frac {\\mathbb {E} (h (X _ {1})) + \\mathbb {E} (h (- X _ {1}))}{2} \\\\ = \\frac {\\mathbb {E} (h (X _ {1})) + \\mathbb {E} (h (X _ {1}))}{2} \\\\ = \\mathbb {E} (h (X _ {1})) \\\\ \\end{array}\n\\]\nLa deuxième ligne utilise l'indépendance de \\(X_{1}\\) et \\(\\varepsilon\\), et la troisième le fait que \\(X_{1}\\) et \\(-X_{1}\\) ont la même loi. Ceci montre que \\(Y_{1} = \\varepsilon X_{1}\\) est distribuée comme \\(X_{1}\\).\nOn en déduit donc, qu'en posant \\(X_{2}=Y_{2}=0\\), les vecteurs \\(X=(X_{1},0)\\) et \\(Y=(Y_{1},0)\\) sont gaussiens. Or \\(X+Y=(X_{1}+Y_{1},0)\\) ne peut pas être gaussien, car la première composante \\(X_{1}+Y_{1}=X_{1}(1+\\varepsilon)\\) n'est pas gaussien. Elle a en effet un atome, puisque\n\\[\n\\mathbb {P} (X _ {1} + Y _ {1} = 0) = \\frac {1}{2}.\n\\]"
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,Y)\\) un couple gaussien. Si \\(\\operatorname{Cov}(X,Y) = 0\\), alors \\(X\\) et \\(Y\\) sont indépendantes.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir l'argument de la question 1."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soit  \\( (X_{n})_{n\\in\\mathbb{N}} \\)  une suite de variables aléatoires. On suppose que pour tout n, les variables aléatoires  \\( X_{1},\\ldots,X_{n} \\) sont indépendantes (erreur énoncé : remplacer par  \\( X_{0},\\ldots,X_{n} \\) ). Alors les  \\( (X_{n})_{n\\in\\mathbb{N}} \\)  sont indépendantes.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. (En raison de l'erreur d'énoncé, tous les points ont été attribués, quelle que soit votre réponse).\nCela découle de la définition de l'indépendance d'une famille infinie de variables aléatoires : des v.a.  \\( (X_{n})_{n\\in\\mathbb{N}} \\)  sont indépendantes si et seulement si toute sous-famille finie de ces v.a. est indépendantes."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X: \\Omega \\to \\mathbb{R}^n\\) un vecteur gaussien, de vecteur moyenne \\(\\mu\\) et de matrice de covariance \\(D\\) inversible. Sa fonction caractéristique est donnée par\n\\[\n\\forall t \\in \\mathbb {R} ^ {n}, \\qquad \\varphi_ {X} (t) = \\exp \\left(i \\langle \\mu , t \\rangle - \\frac {1}{2} \\langle t, D ^ {- 1} t \\rangle\\right)\n\\]",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Il faut remplacer la matrice  \\( D^{-1} \\)  apparaissant dans le membre de droite par D. (Au passage, cette formule, une fois corrigée, vaut pour tout vecteur gaussien, même lorsque D n'est pas inversible)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soit \\((\\Omega, \\mathcal{F}, \\mathbb{P})\\) un espace de probabilité. On suppose que \\(\\mathcal{F}_1, \\mathcal{F}_2, \\mathcal{F}_3\\) sont trois sous-tribus de \\(\\mathcal{F}\\) indépendantes. Alors \\(\\mathcal{F}_1\\) est indépendante de \\(\\sigma(\\mathcal{F}_2 \\cup \\mathcal{F}_3)\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Fixons un événement \\(A \\in \\mathcal{F}_1\\). Notons\n\\[\n\\mathcal {E} = \\{B \\cap C: B \\in \\mathcal {F} _ {2} \\text {et} C \\in \\mathcal {F} _ {3} \\}\n\\]\nClairement \\(\\mathcal{E} \\subseteq \\sigma(\\mathcal{F}_2 \\cup \\mathcal{F}_3)\\). On remarque également que \\(\\mathcal{F}_2 \\subseteq \\mathcal{E}\\) puisque tout élément \\(B\\) de \\(\\mathcal{F}_2\\) s'écrit \\(B = B \\cap \\Omega\\). De même \\(\\mathcal{F}_3 \\subseteq \\mathcal{E}\\). Donc \\(\\mathcal{E}\\) engendre la tribu \\(\\sigma(\\mathcal{F}_2 \\cup \\mathcal{F}_3)\\).\nPar ailleurs, pour tout \\(D = B \\cap C \\in \\mathcal{E}\\), avec \\(B \\in \\mathcal{F}_2\\) et \\(C \\in \\mathcal{F}_3\\), on a\n\\[\n\\mathbb {P} (A \\cap D) = \\mathbb {P} (A \\cap B \\cap C) = \\mathbb {P} (A) \\mathbb {P} (B) \\mathbb {P} (C) = \\mathbb {P} (A) \\mathbb {P} (D)\n\\]\npar indépendance de \\(\\mathcal{F}_1, \\mathcal{F}_2\\) et \\(\\mathcal{F}_3\\). Ceci montre les mesures de probabilité \\(\\mathbb{P}(A \\cap \\cdot)\\) et \\(\\mathbb{P}(A)\\mathbb{P}(\\cdot)\\) coïncident sur \\(\\mathcal{E}\\). Or, \\(\\mathcal{E}\\) est clairement stable par intersection finie. Tous les ingrédients sont réunis pour appliquer la Proposition 1 des transparents du chapitre “Probabilités” et conclure que \\(\\mathbb{P}(A \\cap D) = \\mathbb{P}(A)\\mathbb{P}(D)\\) pour tout \\(D \\in \\sigma(\\mathcal{F}_2 \\cup \\mathcal{F}_3)\\). Comme \\(A \\in \\mathcal{F}_1\\) est également quelconque, cela montre que \\(\\mathcal{F}_1\\) et \\(\\sigma(\\mathcal{F}_2 \\cup \\mathcal{F}_3)\\) sont indépendantes.\nCe résultat est fréquemment utilisé implicite, par exemple pour conclure que si X, Y et Z sont des v.a. indépendantes, alors X et h(Y, Z) sont indépendantes (lorsque h est mesurable). En effet, ici il suffit de considérer  \\( \\mathcal{F}_{1} = \\sigma(X) \\) ,  \\( \\mathcal{F}_{2} = \\sigma(Y) \\)  et  \\( \\mathcal{F}_{3} = \\sigma(Z) \\)  et de remarquer que  \\( h(Y, Z) \\)  est  \\( F_{3} \\)-mesurable."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Si \\( X \\) et \\( Y \\) sont des variables aléatoires indépendantes, telles que \\( Y \\) et \\( X + Y \\) soient gaussiennes, alors \\( X \\) est gaussien.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Il s'agit de la question la plus difficile (mais la plus intéressante, et qui montre tout l'intérêt de raisonner en terme de fonctions caractéristiques). Notons \\(\\mu_{Y},\\sigma_{Y}^{2}\\) d'une part, et \\(\\mu_{X + Y},\\sigma_{X + Y}^{2}\\) d'autre part les paramètres des lois de \\(Y\\) et \\(X + Y\\). Comme \\(X\\) et \\(Y\\) sont indépendantes, on a\n\\[\n\\varphi_ {X + Y} (t) = \\varphi_ {X} (t) \\varphi_ {Y} (t)\n\\]\npour tout \\(t \\in \\mathbb{R}\\). Comme on connaît l'expression des fonctions caractéristiques de v.a gaussiennes, on déduit\n\\[\n\\exp \\left(i \\mu_ {X + Y} t - \\frac {\\sigma_ {X + Y} ^ {2} t ^ {2}}{2}\\right) = \\varphi_ {X} (t) \\exp \\left(i \\mu_ {Y} t - \\frac {\\sigma_ {Y} ^ {2} t ^ {2}}{2}\\right)\n\\]\nD'où\n\\[\n\\varphi_ {X} (t) = \\exp \\left(i (\\mu_ {X + Y} - \\mu_ {Y}) t - \\frac {(\\sigma_ {X + Y} ^ {2} - \\sigma_ {Y} ^ {2}) t ^ {2}}{2}\\right)\n\\]\nDe plus, \\(\\varphi_{X}\\) est bornée, en tant que fonction (\\(|\\varphi_{X}(t)| \\leqslant 1\\) pour tout \\(t\\)), ce qui impose ici que \\(\\sigma_{X+Y}^{2} - \\sigma_{Y}^{2} \\geqslant 0\\), on peut donc poser\n\\[\n\\mu = \\mu_ {X + Y} - \\mu_ {X} \\quad \\text {et} \\quad \\sigma = \\sqrt {\\sigma_ {X + Y} ^ {2} - \\sigma_ {Y} ^ {2}}.\n\\]\nOn reconnaît dans\n\\[\n\\varphi_ {X} (t) = \\exp \\left(i \\mu t - \\frac {\\sigma^ {2} t ^ {2}}{2}\\right)\n\\]\nque \\(X\\) suit la loi gaussienne \\(\\mathcal{N}(\\mu, \\sigma)\\)."
+    }
+  ]
+}

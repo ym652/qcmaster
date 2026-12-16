@@ -444,7 +444,7 @@ nav { min-width:0; }
   <div class="qr-main" id="qrBody"></div>
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
-  <video id="walkVid" src="walkout.mp4" preload="auto" playsinline></video>
+  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline></video>
   <button class="btn ghost" id="walkSkip" type="button">Passer</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1331,7 +1331,7 @@ function playWalkout() {
   });
 }
 walkVid.addEventListener("ended", () => finWalk?.());
-const echecWalk = () => { if (!finWalk) return; finWalk(); setTimeout(() => toast("Vidéo illisible : vérifie que walkout.mp4 est à côté d’index.html"), 50); };
+const echecWalk = () => { if (!finWalk) return; finWalk(); setTimeout(() => toast("Vidéo illisible : vérifie que walkout.mp4 est à l'adresse assets/walkout.mp4"), 50); };
 walkVid.addEventListener("error", echecWalk);
 $("#walkSkip").addEventListener("click", e => { e.stopPropagation(); finWalk?.(); });
 

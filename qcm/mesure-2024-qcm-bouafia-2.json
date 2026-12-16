@@ -2,102 +2,98 @@
   "id": "mesure-2024-qcm-bouafia-2",
   "univers": "mesure",
   "nom": "2024 QCM Bouafia 2",
-  "ordre": 5,
+  "ordre": 10,
   "metadata": {
-    "source": "2024 Quizz Bouafia 2.pdf",
-    "note": "Les noms exacts des fichiers images n'ont pas été fournis ; conformément à la consigne, aucun nom de fichier n'est inventé. La question 8 fait référence à une représentation graphique de la fonction construite par une somme de triangles."
+    "source": "2024 Quizz Bouafia 2.pdf"
   },
   "questions": [
     {
       "id": "1",
       "type": "question_fermee",
-      "enonce": "La fonction constante $f\\colon \\mathbb{R} \\to \\mathbb{R}$, $x \\mapsto 1$, est étagée et intégrable par rapport à la mesure de Lebesgue $\\lambda$.",
+      "enonce": "La fonction indicatrice de $[0,1] \\cup ]2,3[$ est borélienne.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
-      "reponse": 1,
-      "explication": "FAUX. La fonction $f = \\mathbb{1}_{\\mathbb{R}}$ est bien étagée : elle est mesurable et ne prend qu'un nombre fini de valeurs (une seule). En revanche, elle n'est pas intégrable, car\n$$\\int_{\\mathbb{R}} |f| \\mathrm{d}\\lambda = \\int_{\\mathbb{R}} \\mathbb{1}_{\\mathbb{R}} \\mathrm{d}\\lambda = \\lambda(\\mathbb{R}) = +\\infty.$$\nEn effet, pour tout $n \\in \\mathbb{N}$, on a $[0, n] \\subseteq \\mathbb{R}$, donc $\\lambda(\\mathbb{R}) \\geqslant \\lambda([0, n]) = n$.\nPlus généralement, une fonction étagée $f$ est intégrable si et seulement si $\\lambda(\\{f \\neq 0\\}) < \\infty$. Par exemple, $\\mathbb{1}_{[0,1]}$ est étagée et intégrable : être bornée ne suffit pas, il faut aussi que le support soit de mesure finie."
+      "reponse": 0,
+      "explication": "VRAI. Les ensembles [0,1] et ]2,3[ sont des parties respectivement fermées et ouvertes de R, donc elles sont boréliennes. Leur union reste borélienne, par les propriétés de stabilité des tribus. La fonction $\\mathbb{1}_{[0,1]\\cup]2,3[}$ est donc borélienne."
     },
     {
       "id": "2",
       "type": "question_fermee",
-      "enonce": "La fonction $\\mathbb{1}_{\\mathbb{Q}} \\colon \\mathbb{R} \\to \\mathbb{R}$ est mesurable (pour la tribu borélienne) et $\\int_{\\mathbb{R}} \\mathbb{1}_{\\mathbb{Q}} \\, \\mathrm{d}\\lambda = 0$, où $\\lambda$ désigne la mesure de Lebesgue.",
+      "enonce": "Soit $X$ un ensemble, que l'on munit de sa tribu des parties $\\mathcal{P}(X)$. La mesure de comptage sur $X$ est $\\sigma$-finie.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
-      "reponse": 0,
-      "explication": "VRAI. L'ensemble $\\mathbb{Q}$ est dénombrable, et s'écrit $\\mathbb{Q} = \\bigcup_{q \\in \\mathbb{Q}} \\{q\\}$. Chaque singleton $\\{q\\}$ est fermé, donc borélien, et une réunion dénombrable de boréliens est borélienne : $\\mathbb{Q}$ est un borélien. Ainsi $\\mathbb{1}_{\\mathbb{Q}}$ est mesurable, comme indicatrice d'un ensemble mesurable.\nPar définition de l'intégrale d'une indicatrice, puis par $\\sigma$-additivité (les singletons étant deux à deux disjoints),\n$$\\int_{\\mathbb{R}} \\mathbb{1}_{\\mathbb{Q}} \\mathrm{d}\\lambda = \\lambda(\\mathbb{Q}) = \\sum_{q \\in \\mathbb{Q}} \\lambda(\\{q\\}) = \\sum_{q \\in \\mathbb{Q}} 0 = 0,$$\npuisque $\\lambda(\\{q\\}) = \\lambda([q, q]) = q - q = 0$.\nRemarquons que la restriction de $\\mathbb{1}_{\\mathbb{Q}}$ à $[0,1]$ n'est pas intégrable au sens de Riemann : sur tout intervalle non trivial, elle prend les valeurs 0 et 1, de sorte que toutes ses sommes de Darboux inférieures valent 0 et toutes ses sommes supérieures valent 1. C'est un exemple classique où l'intégrale de Lebesgue va plus loin que celle de Riemann."
+      "reponse": 1,
+      "explication": "FAUX. Cela est faux lorsque $X$ est indénombrable. En effet, supposons par l'absurde que l'on puisse décomposer $X = \\bigcup_{n \\in \\mathbb{N}} A_n$ en une union de parties $A_n$ de mesure finie pour la mesure de comptage, c'est-à-dire que les $A_n$ sont finies. Dans ce cas, $X$ est dénombrable."
     },
     {
       "id": "3",
       "type": "question_fermee",
-      "enonce": "On note $\\mu\\colon\\mathcal{P}(\\mathbb{N})\\to[0,\\infty]$ la mesure de comptage sur $\\mathbb{N}$. Alors toute fonction $f\\colon\\mathbb{N}\\to[0,\\infty]$ est mesurable (pour les tribus $\\mathcal{P}(\\mathbb{N})$ et borélienne) et\n$$\\int_{\\mathbb{N}} f \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} f(n).$$",
+      "enonce": "On considère un ensemble $X$, que l'on munit de sa tribu des parties $\\mathcal{P}(X)$. Toute application $h: X \\to E$ à valeurs dans un espace mesurable $(E, \\mathcal{E})$ est mesurable (pour les tribus $\\mathcal{P}(X)$ et $\\mathcal{E}$).",
       "choix": [
         "VRAI",
         "FAUX"
       ],
       "reponse": 0,
-      "explication": "VRAI. La mesurabilité est immédiate : pour tout borélien $B$, l'image réciproque $f^{-1}(B)$ est une partie de $\\mathbb{N}$, donc appartient à $\\mathcal{P}(\\mathbb{N})$.\nPour $N \\in \\mathbb{N}$, posons $f_N = f\\mathbb{1}_{\\{0,\\dots,N\\}} = \\sum_{n=0}^{N} f(n)\\mathbb{1}_{\\{n\\}}$. C'est une fonction étagée positive, et\n$$\\int_{\\mathbb{N}} f_N \\mathrm{d}\\mu = \\sum_{n=0}^{N} f(n) \\mu(\\{n\\}) = \\sum_{n=0}^{N} f(n).$$\nComme $f \\geqslant 0$, la suite $(f_N)$ est croissante, et elle converge simplement vers $f$ (pour $n$ fixé, $f_N(n) = f(n)$ dès que $N \\geqslant n$). Par le théorème de convergence monotone,\n$$\\int_{\\mathbb{N}} f \\mathrm{d}\\mu = \\lim_{N \\to \\infty} \\int_{\\mathbb{N}} f_N \\mathrm{d}\\mu = \\lim_{N \\to \\infty} \\sum_{n=0}^{N} f(n) = \\sum_{n=0}^{\\infty} f(n),$$\noù les deux membres peuvent valoir $+\\infty$.\nEn appliquant ce résultat à $|f|$, on voit qu'une fonction $f\\colon \\mathbb{N} \\to \\mathbb{R}$ est intégrable pour $\\mu$ si et seulement si $\\sum_n |f(n)| < \\infty$ : l'espace $\\mathcal{L}^1(\\mathbb{N}, \\mathcal{P}(\\mathbb{N}), \\mu)$ n'est autre que l'espace $\\ell^1(\\mathbb{N})$ des séries absolument convergentes, et l'intégrale y est la somme de la série."
+      "explication": "VRAI. En effet, pour tout $A \\in \\mathcal{E}$, l'image réciproque $h^{-1}(A)$ est bien un sous-ensemble de $X$."
     },
     {
       "id": "4",
       "type": "question_fermee",
-      "enonce": "Soient $(X, \\mathcal{T}, \\mu)$ un espace mesuré et $f\\colon X \\to [0, \\infty]$ une fonction mesurable (pour les tribus $\\mathcal{T}$ et borélienne). Si $\\int f \\, \\mathrm{d}\\mu = 0$, alors $f = 0$ $\\mu$-presque partout.",
+      "enonce": "Soit $X$ une variable aléatoire réelle (définie sur un espace de probabilité $(\\Omega, \\mathcal{T}, \\mathbb{P})$). Si $X$ suit la loi $\\delta_0$ (mesure de Dirac en 0), alors $\\mathbb{P}(X = 0) = 1$.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
       "reponse": 0,
-      "explication": "VRAI. Commençons par l'inégalité de Markov. Soit $t > 0$. L'ensemble $\\{f > t\\} = f^{-1}(]t, \\infty])$ est mesurable, et on a $t\\mathbb{1}_{\\{f > t\\}} \\leqslant f$ sur $X$, car $f \\geqslant 0$. Par croissance de l'intégrale,\n$$t \\mu(\\{f > t\\}) = \\int t \\mathbb{1}_{\\{f > t\\}} \\mathrm{d}\\mu \\leqslant \\int f \\mathrm{d}\\mu = 0.$$\nDonc $\\mu(\\{f > t\\}) = 0$ pour tout $t > 0$. Or\n$$\\{f \\neq 0\\} = \\{f > 0\\} = \\bigcup_{k \\geqslant 1} \\{f > 1/k\\},$$\ndonc par $\\sigma$-sous-additivité, $\\mu(\\{f \\neq 0\\}) \\leqslant \\sum_{k \\geqslant 1} \\mu(\\{f > 1/k\\}) = 0$. Ainsi $f = 0$ $\\mu$-presque partout.\nL'hypothèse de positivité est indispensable : la fonction $f = \\mathbb{1}_{[0,1]} - \\mathbb{1}_{]1,2]}$ est intégrable sur $\\mathbb{R}$ et vérifie $\\int_{\\mathbb{R}} f \\, \\mathrm{d}\\lambda = 1 - 1 = 0$, mais elle n'est pas nulle presque partout pour la mesure de Lebesgue $\\lambda$. Pour une fonction de signe quelconque, la bonne hypothèse est $\\int |f| \\, \\mathrm{d}\\mu = 0$."
+      "explication": "VRAI. Car $\\mathbb{P}(X = 0) = \\mathbb{P}(X\\in \\{0\\}) = \\delta_0(\\{0\\}) = 1$."
     },
     {
       "id": "5",
       "type": "question_fermee",
-      "enonce": "Soit $(f_n)$ une suite de fonctions mesurables $\\mathbb{R} \\to [0, \\infty]$ (pour la tribu borélienne) qui converge simplement vers la fonction nulle. Alors\n$$\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n \\mathrm{d}\\lambda = 0,$$\noù $\\lambda$ désigne la mesure de Lebesgue.",
-      "choix": [
-        "VRAI",
-        "FAUX"
-      ],
-      "reponse": 1,
-      "explication": "FAUX. Posons $f_n = \\mathbb{1}_{[n,n+1]}$ pour tout $n \\in \\mathbb{N}$. Ce sont des fonctions mesurables positives. Pour tout $x \\in \\mathbb{R}$, on a $f_n(x) = 0$ dès que $n > x$, donc $f_n(x) \\to 0$ : la suite converge simplement vers la fonction nulle. Pourtant,\n$$\\int_{\\mathbb{R}} f_n \\mathrm{d}\\lambda = \\lambda([n, n+1]) = 1 \\quad \\text{pour tout } n,$$\nce qui ne tend pas vers 0. La masse « s'échappe à l'infini ».\nOn peut aussi construire un contre-exemple où la masse se concentre au lieu de s'échapper : $g_n = n\\mathbb{1}_{]0,1/n[}$ converge simplement vers 0 (on a $g_n(0) = 0$, et $g_n(x) = 0$ dès que $n \\geqslant 1/x$ si $x > 0$), mais $\\int_{\\mathbb{R}} g_n \\, \\mathrm{d}\\lambda = 1$. Dans les deux cas, le théorème de convergence dominée ne s'applique pas, faute de fonction intégrable dominant toute la suite (par exemple, $\\sup_n f_n = \\mathbb{1}_{[0,\\infty[}$ n'est pas intégrable). Le lemme de Fatou fournit seulement l'inégalité $\\int \\liminf_n f_n \\, \\mathrm{d}\\lambda \\leqslant \\liminf_n \\int f_n \\, \\mathrm{d}\\lambda$, soit ici $0 \\leqslant 1$."
-    },
-    {
-      "id": "6",
-      "type": "question_fermee",
-      "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)$ une suite de fonctions mesurables $X\\to [0,\\infty]$ (pour les tribus $\\mathcal{T}$ et borélienne). Alors\n$$\\int \\sum_{n=0}^{\\infty} f_n \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} \\int f_n \\mathrm{d}\\mu.$$",
+      "enonce": "Soit $(X,\\mathcal{T})$ un espace mesurable. L'application $\\mu \\colon \\mathcal{T}\\to [0,\\infty ]$ définie par\n$$\n\\forall A \\in \\mathcal {T}, \\qquad \\mu (A) = \\left\\{ \\begin{array}{l l} 0 & \\text {si} A = \\emptyset \\\\ \\infty & \\text {si} A \\neq \\emptyset \\end{array} \\right.\n$$\nest une mesure.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
       "reponse": 0,
-      "explication": "VRAI. Pour $N \\in \\mathbb{N}$, notons $S_N = \\sum_{n=0}^{N} f_n$. C'est une fonction mesurable positive, et par linéarité de l'intégrale sur les fonctions mesurables positives,\n$$\\int S_N \\mathrm{d}\\mu = \\sum_{n=0}^{N} \\int f_n \\mathrm{d}\\mu.$$\nComme les $f_n$ sont positives, la suite $(S_N)$ est croissante et converge simplement vers $S = \\sum_{n=0}^{\\infty} f_n$, à valeurs dans $[0, \\infty]$. Par le théorème de convergence monotone,\n$$\\int S \\mathrm{d}\\mu = \\lim_{N \\to \\infty} \\int S_N \\mathrm{d}\\mu = \\lim_{N \\to \\infty} \\sum_{n=0}^{N} \\int f_n \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} \\int f_n \\mathrm{d}\\mu.$$\nL'égalité a lieu dans $[0, \\infty]$ : les deux membres peuvent valoir $+\\infty$, et aucune hypothèse de convergence n'est nécessaire.\nPour des fonctions de signe quelconque, on ne peut plus intervertir sans hypothèse supplémentaire ; une condition suffisante est $\\sum_n \\int |f_n| \\mathrm{d}\\mu < \\infty$. Par le résultat ci-dessus appliqué aux $|f_n|$, la fonction $\\sum_n |f_n|$ est alors intégrable, donc finie presque partout, et elle domine les sommes partielles $\\sum_{n \\leqslant N} f_n$ ; on conclut par convergence dominée."
+      "explication": "VRAI. En effet, on a tout d'abord $\\mu(\\emptyset)=0$, par définition. Vérifions maintenant la $\\sigma$-additivité. Si $(A_{n})_{n\\in\\mathbb{N}}$ est une famille dénombrable de parties mesurables disjointes de $X$, alors\n— soit les $A_{n}$ sont tous vides, et dans ce cas\n$$\n\\mu \\left(\\bigcup_ {n \\in \\mathbb {N}} A _ {n}\\right) = \\mu (\\emptyset) = \\sum_ {n = 0} ^ {\\infty} \\mu (A _ {n}) = \\sum_ {n = 0} ^ {\\infty} 0\n$$\n— ou bien l'un au moins des $A_{n}$ est non vide, ce qui implique que $\\sum_{n=0}^{\\infty} \\mu(A_{n}) = \\infty$ et de même, $\\bigcup_{n=0}^{\\infty} A_{n}$, étant non vide, a une mesure infinie.\nLa mesure ainsi construite est cependant très pathologique (lorsque l'on aura introduit la théorie de l'intégration, vous pourrez montrer que la seule fonction intégrable par rapport à $\\mu$ est la fonction nulle)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "On note $X$ un ensemble et $\\mathcal{C}$ un sous-ensemble de $\\mathcal{P}(X)$. Alors tout élément de la tribu engendrée $\\sigma(\\mathcal{C})$ s'écrit comme une union dénombrable d'éléments de $\\mathcal{C}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Un contre-exemple est donné par la tribu borélienne $\\mathcal{B}(\\mathbb{R}) = \\sigma(\\mathcal{T})$ de $\\mathbb{R}$, engendrée par la topologie (usuelle) $\\mathcal{T}$ de $\\mathbb{R}$ (l'ensemble des ouverts de $\\mathbb{R}$). Ici, on voit bien que toute union (même indénombrable) d'ouverts reste ouverte. Or, il existe des boréliens qui ne sont pas des ouverts, par exemple [0,1]."
     },
     {
       "id": "7",
       "type": "question_fermee",
-      "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $f,g\\in \\mathcal{L}^1(X,\\mathcal{T},\\mu)$. Alors on a également $fg\\in \\mathcal{L}^1(X,\\mathcal{T},\\mu)$.",
+      "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré, $(E,\\mathcal{C})$ un espace mesurable et $h\\colon X\\to E$ une application mesurable. Alors la fonction $\\nu\\colon\\mathcal{C}\\to[0,\\infty]$ définie par $\\nu(A)=\\mu(h^{-1}(A))$ est une mesure.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
-      "reponse": 1,
-      "explication": "FAUX. Prenons $X = \\mathbb{R}$ muni de la tribu borélienne et de la mesure de Lebesgue $\\lambda$, et\n$$f(x) = g(x) = \\frac{1}{\\sqrt{x}} \\mathbb{1}_{]0, 1[}(x).$$\nPour $k \\geqslant 2$, notons $h_k = f\\mathbb{1}_{[1/k,1[}$. La suite $(h_k)$ est positive, croissante, et converge simplement vers $f$. Comme $h_k$ est continue par morceaux sur le segment $[1/k,1]$, son intégrale de Lebesgue coïncide avec son intégrale de Riemann, et par convergence monotone,\n$$\\int_{\\mathbb{R}} f \\mathrm{d}\\lambda = \\lim_{k \\to \\infty} \\int_{1/k}^{1} \\frac{\\mathrm{d}x}{\\sqrt{x}} = \\lim_{k \\to \\infty} \\left(2 - \\frac{2}{\\sqrt{k}}\\right) = 2 < \\infty.$$\nDonc $f = g \\in \\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$. En revanche, $fg = \\frac{1}{x} \\mathbb{1}_{]0,1[}$ et, par le même raisonnement,\n$$\\int_{\\mathbb{R}} fg \\mathrm{d}\\lambda = \\lim_{k \\to \\infty} \\int_{1/k}^{1} \\frac{\\mathrm{d}x}{x} = \\lim_{k \\to \\infty} \\ln k = +\\infty.$$\nLe résultat devient vrai si l'une des deux fonctions est bornée : si $|g| \\leqslant M$, alors $|fg| \\leqslant M|f|$, donc $fg \\in \\mathcal{L}^1$. C'est le cas pour la mesure de comptage sur $\\mathbb{N}$ (voir la question 3) : une suite $u \\in \\ell^1(\\mathbb{N})$ vérifie $|u_n| \\leqslant \\sum_k |u_k|$ pour tout $n$, donc est bornée, et le produit de deux suites de $\\ell^1(\\mathbb{N})$ est dans $\\ell^1(\\mathbb{N})$. La réponse dépend donc de l'espace mesuré. Signalons enfin que, par l'inégalité de Cauchy–Schwarz, le produit de deux fonctions de $\\mathcal{L}^2$ est toujours dans $\\mathcal{L}^1$."
+      "reponse": 0,
+      "explication": "VRAI. Remarquons que $\\nu$ est bien défini, puisque $h^{-1}(A) \\in \\mathcal{T}$ dès lors que $A \\in \\mathcal{C}$. On vérifie que :\n— $\\nu (\\emptyset) = \\mu (h^{-1}(\\emptyset)) = \\mu (\\emptyset) = 0.$\n— Si $A_0, A_1, A_2, \\ldots$ est une famille dénombrable des parties mesurables de $E$ deux à deux disjointes, d'union $A$, alors\n$$\nh ^ {- 1} (A) = h ^ {- 1} \\left(\\bigcup_ {n = 0} ^ {\\infty} A _ {n}\\right) = \\bigcup_ {n = 0} ^ {\\infty} h ^ {- 1} (A _ {n})\n$$\nest une union dénombrable disjointe, et donc\n$$\n\\nu (A) = \\mu \\left(\\bigcup_ {n = 0} ^ {\\infty} h ^ {- 1} (A _ {n})\\right) = \\sum_ {n = 0} ^ {\\infty} \\mu (h ^ {- 1} (A _ {n})) = \\sum_ {n = 0} ^ {\\infty} \\nu (A _ {n}).\n$$\nOn dit que $\\nu$ est la mesure image de $\\mu$ par $h$. Un cas important est la construction de la loi d'une variable aléatoire $X: \\Omega \\to E$ définie sur un espace de probabilité $(\\Omega, \\mathcal{T}, \\mathbb{P})$. En effet, la loi $P_X$ (de $X$) a été définie comme étant la mesure image de $\\mathbb{P}$ par $X$."
     },
     {
       "id": "8",
       "type": "question_fermee",
-      "enonce": "Soit $f\\colon \\mathbb{R}\\to \\mathbb{R}$ une fonction continue et intégrable par rapport à la mesure de Lebesgue. Alors $f(x)\\to 0$ lorsque $x\\to +\\infty$.",
+      "enonce": "Si $\\mathcal{T}_1$ et $\\mathcal{T}_2$ sont deux tribus sur un même ensemble $X$, alors $\\mathcal{T}_1 \\cup \\mathcal{T}_2$ est une tribu sur $X$.",
       "choix": [
         "VRAI",
         "FAUX"
       ],
       "reponse": 1,
-      "explication": "FAUX. Pour tout entier $n \\geqslant 2$, notons $h_n$ la fonction « triangle » de hauteur 1, centrée en $n$ et de demi-base $1/n^2$ :\n$$h_n(x) = \\max\\left(0, 1 - n^{2}|x - n|\\right).$$\nElle est continue, positive, nulle en dehors de $[n - 1/n^{2}, n + 1/n^{2}]$, et son intégrale est l'aire d'un triangle de base $2/n^{2}$ et de hauteur 1, soit $1/n^{2}$. Posons $f = \\sum_{n \\geqslant 2} h_n$, dont le graphe est représenté sur le schéma (une succession de pics triangulaires de hauteur 1 aux abscisses entières 2, 3, 4, ...).\nComme $1/n^{2} \\leqslant 1/4$, les supports des $h_n$ sont deux à deux disjoints, et tout point de $\\mathbb{R}$ admet un voisinage sur lequel au plus une des fonctions $h_n$ est non nulle. La fonction $f$ est donc localement égale à une seule fonction $h_n$ (ou à 0), et elle est continue. Elle est positive et, d'après la question 6,\n$$\\int_{\\mathbb{R}} f \\mathrm{d}\\lambda = \\sum_{n=2}^{\\infty} \\int_{\\mathbb{R}} h_n \\mathrm{d}\\lambda = \\sum_{n=2}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6} - 1 < \\infty.$$\nAinsi $f$ est continue et intégrable. Pourtant $f(n) = 1$ pour tout entier $n \\geqslant 2$, donc $f(x)$ ne tend pas vers 0 lorsque $x \\to +\\infty$.\nEn prenant des triangles de hauteur $n$ et de demi-base $1/n^{3}$, on obtient même une fonction continue, intégrable et non bornée au voisinage de $+\\infty$. En revanche, le résultat devient vrai si l'on suppose de plus $f$ uniformément continue.",
-      "explication_images": [
-        "mesure-2024-qcm-bouafia-2_image1"
-      ]
+      "explication": "FAUX. Considérons le contre-exemple suivant :\n$$\nX = \\{1, 2, 3 \\}\n$$\n$$\n\\mathscr {T} _ {1} = \\{\\emptyset , \\{1 \\}, \\{2, 3 \\}, X \\}\n$$\n$$\n\\mathscr {T} _ {2} = \\{\\emptyset , \\{1, 2 \\}, \\{3 \\}, X \\}\n$$\nLa collection $\\mathcal{T}_1 \\cup \\mathcal{T}_2$ contient les ensembles $\\{1\\}$ et $\\{3\\}$, mais pas $\\{1,3\\}$. Elle n'est donc pas stable par union finie et ne peut pas être une tribu."
     }
   ]
 }

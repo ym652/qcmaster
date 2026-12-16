@@ -1,0 +1,100 @@
+{
+  "id": "mesure-2024-qcm-bouafia-3",
+  "univers": "mesure",
+  "nom": "2024 QCM Bouafia 3",
+  "ordre": 11,
+  "metadata": {
+    "source": "2024 Quizz Bouafia 3.pdf",
+    "note": "Les questions 4 à 8 partagent l'énoncé : (Ω, T, μ) est un espace mesuré et (f_n) une suite de fonctions mesurables (Ω, T) → (ℝ, B(ℝ)) convergeant simplement vers f. Il est répété dans chaque question."
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soit $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré et $A \\in \\mathcal{T}$ un ensemble mesurable. Alors $\\int \\mathbb{1}_A \\, \\mathrm{d}\\mu = \\mu(A)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La fonction $\\mathbb{1}_{A}$ est étagée (mesurable, prenant seulement les valeurs 0 et 1) et positive. Par définition, son intégrale est\n$$\n\\int \\mathbb {1} _ {A} \\mathrm{d} \\mu = 1 \\cdot \\mu (A) + 0 \\cdot \\mu (X \\setminus A) = \\mu (A)\n$$"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soient $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré, et $f, g: \\Omega \\to [0, \\infty]$ deux fonctions étagées. Alors $f + g$ est une fonction étagée.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Tout d'abord $f + g$ est mesurable, en tant que somme de deux fonctions mesurables. De plus, $f$ et $g$ prennent chacun un nombre fini de valeurs, donc il en va de même pour $f + g$."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soient $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré et $f: \\Omega \\to [0, \\infty]$ une fonction mesurable (pour les tribus $\\mathcal{T}$ et $\\mathcal{B}([0, \\infty])$). Si $\\int f \\, \\mathrm{d}\\mu < \\infty$, alors $f(x) < \\infty$ pour tout $x \\in \\Omega$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. En fait, la seule conclusion possible, c'est que $f(x) < \\infty$ pour presque tout $x \\in \\Omega$.\nPour un contre-exemple, choisir une fonction $f = \\infty \\mathbb{1}_N$, où $N \\in \\mathcal{T}$ est un ensemble non-vide de mesure nulle (dans le cas $(\\Omega, \\mathcal{T}, \\mu) = (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$, de tels ensembles existent, par exemple les singletons). Alors $\\int f \\, \\mathrm{d}\\mu = 0$ puisque $f$ est nulle presque partout, mais $f = \\infty$ sur $N$."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nLa fonction $f$ est mesurable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Toute limite simple de fonctions mesurables est mesurable, voir amphi 3, Proposition 4."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nS'il existe une fonction intégrable positive $g \\colon \\Omega \\to [0, \\infty]$ telle que $|f_n(x)| \\leqslant g(x)$ pour tout $x \\in \\Omega$ et $n \\in \\mathbb{N}$, alors $\\int f \\, \\mathrm{d}\\mu = \\lim_{n \\to \\infty} \\int f_n \\, \\mathrm{d}\\mu$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. C'est le théorème de convergence dominée."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi la suite $\\left(\\int |f_n|\\mathrm{d}\\mu\\right)_{n\\in \\mathbb{N}}$ est bornée, alors $f$ est intégrable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. En effet, on remarque tout d'abord que $f$ est mesurable, puis on applique le lemme de Fatou à la suite des fonctions positives $|f_0|, |f_1|, \\ldots$, ce qui donne\n$$\n\\int | f | \\mathrm{d} \\mu = \\int \\lim | f _ {n} | \\mathrm{d} \\mu = \\int \\lim \\inf | f _ {n} | \\mathrm{d} \\mu \\leqslant \\lim \\inf \\int | f _ {n} | \\mathrm{d} \\mu < \\infty\n$$"
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi les fonctions $f_{n}$ sont toutes positives et $f_{0}(x) \\geqslant f_{1}(x) \\geqslant f_{2}(x) \\geqslant \\cdots$ pour tout $x \\in \\Omega$ , alors $\\int f \\, d\\mu = \\lim_{n \\to \\infty} \\int f_{n} \\, d\\mu$ .",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour trouver un contre-exemple, il faut que les fonctions $f_{n}$ soient non-intégrables (sinon on pourrait appliquer le théorème de convergence dominée).\nOn choisit $(X,\\mathcal{T},\\mu) = (\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$ et on pose $f_{n} = \\mathbb{1}_{[n,\\infty[}$. Alors $(f_n)$ converge simplement vers 0. Or, pour tout $n$,\n$$\n\\int f _ {n} \\mathrm{d} \\lambda = \\infty\n$$\nmais $\\int \\lim f_n\\mathrm{d}\\lambda = 0.$"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi les fonctions $f_{n}$ sont toutes positives et $f_{0}(x) \\leqslant f_{1}(x) \\leqslant f_{2}(x) \\leqslant \\cdots$ pour tout $x \\in \\Omega$ , alors f est intégrable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Il est certes vrai que\n$$\n\\int f \\mathrm{d} \\mu = \\lim _ {n \\to \\infty} \\int f _ {n} \\mathrm{d} \\mu\n$$\n(par le théorème de convergence monotone), mais cela ne garantit pas que cette quantité soit finie. Pour un contre-exemple, on prend $(X,\\mathcal{T},\\mu)=(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$ et $f_{n}=\\mathbb{1}_{[-n,n]}$ . On voit alors que f est la fonction constante 1, qui n'est pas intégrable."
+    }
+  ]
+}
