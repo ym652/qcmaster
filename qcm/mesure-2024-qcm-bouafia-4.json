@@ -16,6 +16,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Variance",
       "enonce": "Soient $(\\Omega, \\mathcal{T}, \\mathbb{P})$ un espace de probabilité et $X \\in L^{2}(\\Omega, \\mathcal{T}, \\mathbb{P})$ une variable aléatoire réelle, dont la variance est notée $\\operatorname{Var} X$ et l'écart-type est noté $\\sigma(X)$. Alors $\\operatorname{Var}(X) = \\sqrt{\\sigma(X)}$.",
       "choix": [
         "VRAI",
@@ -27,6 +28,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré. Alors $L^2 (X,\\mathcal{T},\\mu)$ est un espace de Hilbert.",
       "choix": [
         "VRAI",
@@ -38,6 +40,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Espace L∞",
       "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré. Alors $L^{\\infty}(X,\\mathcal{T},\\mu)\\subseteq L^{1}(X,\\mathcal{T},\\mu)$.",
       "choix": [
         "VRAI",
@@ -49,6 +52,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "Toute fonction continue $\\mathbb{R} \\to \\mathbb{R}$ est localement intégrable.",
       "choix": [
         "VRAI",
@@ -60,6 +64,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Espace L¹",
       "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $p\\in [1,\\infty ]$. Si $f,g\\in L^{p}(X,\\mathcal{T},\\mu)$, alors le produit $fg$ est lui-aussi dans $L^{p}(X,\\mathcal{T},\\mu)$.",
       "choix": [
         "VRAI",
@@ -71,6 +76,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Espace L∞",
       "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré et $f\\colon X\\to \\mathbb{R}$ une fonction mesurable (pour les tribus $\\mathcal{T}$ et la tribu borélienne de $\\mathbb{R}$). Alors $|f(x)|\\leqslant \\| f\\|_{\\infty}$ pour $\\mu$-presque tout $x\\in X$.",
       "choix": [
         "VRAI",
@@ -82,6 +88,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "On considère la fonction $f\\colon [0,1]\\to \\mathbb{R}$ qui envoie tout rationnel de $[0,1]$ sur 1, et tout irrationnel de $[0,1]$ sur 0. Alors $f$ est Riemann-intégrable.",
       "choix": [
         "VRAI",
@@ -93,6 +100,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Soient $(a_{n})$ et $(b_{n})$ deux suites à termes dans $[0,1]$ telles que\n$$\n0 \\leqslant a _ {0} < b _ {0} < a _ {1} < b _ {1} < a _ {2} < b _ {2} < \\dots\n$$\nOn appelle $f\\colon [0,1]\\to \\mathbb{R}$ la fonction indicatrice de $\\bigcup_{n = 0}^{\\infty}[a_n,b_n]$. Alors $f$ est Riemann-intégrable.",
       "choix": [
         "VRAI",

@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Espaces de Banach",
       "enonce": "On considère l'espace $C([0,1])$ des fonctions continues définies sur $[0,1]$, muni de la norme $\\|f\\|_1 = \\int_0^1 |f(x)|\\mathrm{d}x$. L'application $f \\mapsto f(0)$ est une forme linéaire continue sur $C([0,1])$.",
       "choix": [
         "VRAI",
@@ -25,6 +26,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Un espace métrique compact est complet.",
       "choix": [
         "VRAI",
@@ -36,6 +38,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Mesure continue",
       "enonce": "Soit $\\mu$ une mesure borélienne sur $\\mathbb{R}$ (c'est-à-dire définie sur la tribu borélienne $\\mathcal{B}(\\mathbb{R})$). Si $\\mu(\\{x\\}) = 0$ pour tout $x \\in \\mathbb{R}$, alors $\\mu = 0$.",
       "choix": [
         "VRAI",
@@ -47,6 +50,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": null,
       "enonce": "La distance entre deux fermés non vides $F, G \\subseteq \\mathbb{R}^2$ est définie par\n$$d(F, G) = \\inf \\left\\{\\|x - y\\| : x \\in F \\text{ et } y \\in G\\right\\},$$\noù $\\|\\cdot\\|$ désigne la norme euclidienne sur $\\mathbb{R}^2$. Quels que soient $F, G$ des fermés non vides, l'infimum est atteint.",
       "choix": [
         "VRAI",
@@ -58,6 +62,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Espaces de Banach",
       "enonce": "L'espace $C([0,1])$ des fonctions continues, muni de la norme du suprémum $\\|\\cdot\\|_\\infty$, est séparable.",
       "choix": [
         "VRAI",
@@ -69,6 +74,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Si $X$ est un espace de Hilbert séparable et $(e_n)_{n\\in\\mathbb{N}}$ est une base de Hilbert, alors pour tout $x \\in X$\n$$\\|x\\|^2 = \\sum_{n=0}^{\\infty} |\\langle x, e_n \\rangle|^2.$$",
       "choix": [
         "VRAI",
@@ -80,6 +86,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Soit $H$ un espace de Hilbert et $F \\subseteq H$ un sous-espace vectoriel. Alors $H = F \\oplus F^\\perp$, où l'orthogonal $F^\\perp$ est défini par\n$$F^\\perp = \\left\\{x \\in H : \\langle x, y \\rangle = 0 \\text{ pour tout } y \\in F\\right\\}.$$",
       "choix": [
         "VRAI",
@@ -91,6 +98,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Soit $f \\colon X \\to Y$ une application continue entre deux espaces métriques. Alors pour toute partie compacte $K \\subseteq X$, l'image directe $f(K)$ est compacte.",
       "choix": [
         "VRAI",

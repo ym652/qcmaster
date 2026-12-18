@@ -15,6 +15,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Fonction mesurable",
       "enonce": "Soient $(X, \\mathcal{A})$, $(Y, \\mathcal{B})$ et $(Z, \\mathcal{C})$ trois espaces mesurables et $f: X \\to Y$, $g: X \\to Z$ deux applications mesurables. Alors l'application $(f, g): X \\to Y \\times Z$ définie par\n$$\n(f, g) \\colon x \\mapsto (f (x), g (x))\n$$\nest mesurable, pour les tribus $\\mathcal{A}$ et $\\mathcal{B} \\otimes \\mathcal{C}$.",
       "choix": [
         "VRAI",
@@ -26,6 +27,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Fubini–Tonelli",
       "enonce": "Soient $f, g: \\mathbb{R} \\to [0, \\infty]$ deux fonctions boréliennes. Alors\n$$\n\\int_ {\\mathbb {R} ^ {2}} f (x) g (y) \\mathrm{d} \\lambda^ {\\otimes 2} (x, y) = \\left(\\int_ {\\mathbb {R}} f (x) \\mathrm{d} \\lambda (x)\\right) \\left(\\int_ {\\mathbb {R}} g (y) \\mathrm{d} \\lambda (y)\\right)\n$$",
       "choix": [
         "VRAI",
@@ -37,6 +39,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Mesure produit",
       "enonce": "Soient $(X, \\mathcal{A}, \\mu)$ et $(Y, \\mathcal{B}, \\nu)$ deux espaces mesurés $\\sigma$-finis. Si $N \\in \\mathcal{A}$ est une partie de $\\mu$-mesure nulle, alors $N \\times Y$ est $(\\mathcal{A} \\otimes \\mathcal{B})$-mesurable et $(\\mu \\otimes \\nu)(N \\times Y) = 0$.",
       "choix": [
         "VRAI",
@@ -48,6 +51,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Indépendance des VA",
       "enonce": "On appelle $X$ et $Y$ des variables aléatoires réelles indépendantes suivant la loi uniforme sur [0,1]. Alors le vecteur aléatoire $(X,Y)$ suit la loi de densité $\\mathbb{1}_{[0,1]^2}$ (par rapport à la mesure de Lebesgue 2-dimensionnelle).",
       "choix": [
         "VRAI",
@@ -59,6 +63,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Tribu",
       "enonce": "Soient $(X, \\mathcal{A})$ et $(Y, \\mathcal{B})$ deux espaces mesurables. Tout élément de la tribu produit $\\mathcal{A} \\otimes \\mathcal{B}$ est de la forme $A \\times B$, avec $A \\in \\mathcal{A}$ et $B \\in \\mathcal{B}$.",
       "choix": [
         "VRAI",
@@ -70,6 +75,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Fonction borélienne",
       "enonce": "Si $f\\colon \\mathbb{R}^2\\to \\mathbb{R}$ est une fonction borélienne, alors $x\\mapsto f(x,0)$ est une fonction borélienne.",
       "choix": [
         "VRAI",
@@ -81,6 +87,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Espérance",
       "enonce": "Si $X$ et $Y$ sont des variables aléatoires réelles admettant une espérance, alors $XY$ admet une espérance et $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$.",
       "choix": [
         "VRAI",
@@ -92,6 +99,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Tribu borélienne",
       "enonce": "On note $\\mathcal{B}(\\mathbb{R})$ et $\\mathcal{B}(\\mathbb{R}^2)$ les tribus boréliennes de $\\mathbb{R}$ et $\\mathbb{R}^2$. Alors $\\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R}) = \\mathcal{B}(\\mathbb{R}^2)$.",
       "choix": [
         "VRAI",

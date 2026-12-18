@@ -10,6 +10,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Un espace métrique fini est compact.",
       "choix": [
         "VRAI",
@@ -21,6 +22,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Une base de Hilbert d'un espace de Hilbert séparable est une famille génératrice.",
       "choix": [
         "VRAI",
@@ -32,6 +34,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Soit $f \\colon X \\to Y$ une application continue entre deux espaces métriques. Alors pour toute partie compacte $K \\subseteq Y$, l'image réciproque $f^{-1}(K)$ est compacte.",
       "choix": [
         "VRAI",
@@ -43,6 +46,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Suite",
       "enonce": "Soit $(u_{n})$ une suite à termes dans $[- \\infty, \\infty]$. Alors $\\liminf u_{n} \\geqslant \\limsup u_{n}$.",
       "choix": [
         "VRAI",
@@ -54,6 +58,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Un espace métrique compact est complet.",
       "choix": [
         "VRAI",
@@ -65,6 +70,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Toute famille finie $e_0, \\ldots, e_{n-1}$ orthonormale d'un espace de Hilbert séparable $X$ peut être complétée en une base de Hilbert $e_0, \\ldots, e_{n-1}, e_n, e_{n+1}, \\ldots$ de $X$.",
       "choix": [
         "VRAI",
@@ -76,6 +82,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Espaces de Banach",
       "enonce": "Soient $F$ et $G$ deux parties fermées non vides d'un espace de Banach $X$. On définit la distance de $F$ à $G$ par $d(F, G) = \\inf\\{\\|u - v\\| : u \\in F \\text{ et } v \\in G\\}$. Alors l'infimum est atteint, c'est-à-dire qu'il existe $u \\in F$ et $v \\in G$ tel que $d(F, G) = \\|u - v\\|$.",
       "choix": [
         "VRAI",
@@ -87,6 +94,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "On considère l'espace vectoriel $X = C([0,1];\\mathbb{C})$ des fonctions continues $[0,1] \\to \\mathbb{C}$ muni du produit scalaire $\\langle \\cdot ,\\cdot \\rangle$\n$$\n\\langle f, g \\rangle = \\int_ {0} ^ {1} f (t) \\overline {{g (t)}} \\mathrm{d} t\n$$\nAlors la forme linéaire\n$$\n\\varphi \\colon f \\mapsto \\int_ {0} ^ {1 / 2} f (t) \\mathrm{d} t\n$$\nadmet un représentant, c'est-à-dire qu'il existe $g \\in X$ tel que $\\varphi(f) = \\langle f, g \\rangle$ pour tout $f \\in X$.",
       "choix": [
         "VRAI",

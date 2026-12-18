@@ -5,6 +5,7 @@
   "ordre": 2,
   "questions": [
     {
+      "card": "Indépendance des VA",
       "enonce": "Soient $A$ et $B$ indépendants avec $P(A)=\\tfrac12$ et $P(B)=\\tfrac13$. Que vaut $P(A\\cup B)$ ?",
       "choix": [
         "$\\tfrac23$",
@@ -16,6 +17,7 @@
       "explication": "$P(A\\cup B)=P(A)+P(B)-P(A)P(B)=\\tfrac12+\\tfrac13-\\tfrac16=\\tfrac23$."
     },
     {
+      "card": "Indépendance des VA",
       "enonce": "On lance deux fois une pièce équilibrée. $A$ : « pile au premier lancer », $B$ : « pile aux deux lancers ». Ces événements sont-ils indépendants ?",
       "choix": [
         "Oui, car les deux lancers sont indépendants",
@@ -27,6 +29,7 @@
       "explication": "Les lancers sont indépendants, mais pas les événements $A$ et $B$ : $B\\subset A$ et $P(B)>0$. Être non disjoints n’est pas la bonne raison."
     },
     {
+      "card": "Indépendance des VA",
       "enonce": "L’indépendance deux à deux d’une famille d’événements entraîne-t-elle l’indépendance mutuelle ?",
       "choix": [
         "Oui, toujours",
@@ -38,6 +41,7 @@
       "explication": "Ici $P(X=Y=\\text{pile}\\ \\text{et}\\ Z=1)=\\tfrac14\\ne\\tfrac18$ alors que chaque paire est indépendante."
     },
     {
+      "card": "Variance",
       "enonce": "Soient $X$ et $Y$ indépendantes avec $\\mathrm{Var}(X)=3$ et $\\mathrm{Var}(Y)=5$. Que vaut $\\mathrm{Var}(X+Y)$ ?",
       "choix": [
         "$8$",
@@ -49,6 +53,7 @@
       "explication": "L’indépendance donne $\\mathrm{Cov}(X,Y)=0$, donc $\\mathrm{Var}(X+Y)=\\mathrm{Var}(X)+\\mathrm{Var}(Y)=8$."
     },
     {
+      "card": "Loi exponentielle",
       "enonce": "Soit $X$ de loi exponentielle de paramètre $2$. Que vaut $P(X>1)$ ?",
       "choix": [
         "$1-e^{-2}$",
@@ -60,6 +65,7 @@
       "explication": "$P(X>t)=e^{-\\lambda t}$, soit $e^{-2}$ pour $\\lambda=2$ et $t=1$."
     },
     {
+      "card": "Loi exponentielle",
       "enonce": "Soit $X$ de loi exponentielle de paramètre $1$. Que vaut $P(X>3\\mid X>2)$ ?",
       "choix": [
         "$e^{-3}$",
@@ -71,6 +77,7 @@
       "explication": "Absence de mémoire : $P(X>3\\mid X>2)=P(X>1)=e^{-1}$."
     },
     {
+      "card": "Loi gaussienne",
       "enonce": "Soit $X\\sim\\mathcal{N}(0,1)$. Quelle est la loi de $Y=3X+2$ ?",
       "choix": [
         "$\\mathcal{N}(2,9)$",
@@ -82,6 +89,7 @@
       "explication": "Une transformation affine d’une gaussienne est gaussienne : $E[Y]=2$ et $\\mathrm{Var}(Y)=3^2\\times1=9$."
     },
     {
+      "card": "Théorème central limite",
       "enonce": "Soient $X_i$ i.i.d. avec $E[X_i]=1$ et $\\mathrm{Var}(X_i)=4$, et $S_n=X_1+\\dots+X_n$. Vers quelle loi $\\dfrac{S_n-n}{\\sqrt n}$ converge-t-elle en loi ?",
       "choix": [
         "$\\mathcal{N}(0,4)$",

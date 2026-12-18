@@ -10,6 +10,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Si $(X_{1}, X_{2}, X_{3})$ est un vecteur gaussien dont les composantes sont deux à deux indépendantes, alors $X_{1}, X_{2}, X_{3}$ sont indépendantes.",
       "choix": [
         "VRAI",
@@ -21,6 +22,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Soient $X$ une variable aléatoire de loi $\\mathcal{N}(0,1)$ et $\\varepsilon$ une variable aléatoire indépendante de $X$ telle que $P(\\varepsilon = 1) = P(\\varepsilon = -1) = \\frac{1}{2}$. Alors $(X,\\varepsilon X)$ est un vecteur gaussien.",
       "choix": [
         "VRAI",
@@ -32,6 +34,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Si $(X,Y)$ est un vecteur gaussien tel que $X$ et $Y$ ont même loi, alors $X + Y$ et $X - Y$ sont indépendantes.",
       "choix": [
         "VRAI",
@@ -43,6 +46,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Covariance",
       "enonce": "Il existe un vecteur gaussien à valeurs dans $\\mathbb{R}^2$ de matrice de covariance $D = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$.",
       "choix": [
         "VRAI",
@@ -54,6 +58,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Densité",
       "enonce": "Si $(X,Y)$ est un vecteur gaussien centré de matrice de covariance $D = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, alors la loi de $(X,Y)$ admet une densité par rapport à la mesure de Lebesgue $\\lambda^{(2)}$.",
       "choix": [
         "VRAI",
@@ -65,6 +70,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "La fonction $(t_1, t_2) \\in \\mathbb{R}^2 \\mapsto e^{-t_1^2 - t_2^2}$ est la fonction caractéristique d'un vecteur gaussien dont les composantes sont indépendantes.",
       "choix": [
         "VRAI",
@@ -76,6 +82,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Si $X$ suit la loi $\\mathcal{N}(0,1)$, alors $(X,X^2)$ est un vecteur gaussien.",
       "choix": [
         "VRAI",
@@ -87,6 +94,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Covariance",
       "enonce": "Si $(X,Y)$ est un vecteur gaussien de matrice de covariance $D$, alors $(2X,2Y)$ est un vecteur gaussien de matrice de covariance $2D$.",
       "choix": [
         "VRAI",

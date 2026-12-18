@@ -10,6 +10,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Pour tout $f \\in H = L_{\\mathbb{C}}^{2}([0,2\\pi],\\mathcal{B}([0,2\\pi]),\\lambda /2\\pi)$, la suite des coefficients de Fourier $(c_n(f))_{n\\in \\mathbb{Z}}$ tend vers 0 lorsque $n\\to \\infty$.",
       "choix": [
         "VRAI",
@@ -21,6 +22,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "Soit $(f_n)$ une suite de fonctions $[0,1] \\to [0,1]$ Riemann-intégrables, qui converge simplement vers une fonction $f\\colon [0,1] \\to [0,1]$. Alors $f$ est Riemann-intégrable.",
       "choix": [
         "VRAI",
@@ -32,6 +34,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Espaces de Banach",
       "enonce": "Soit $p \\in [1, \\infty[$. On note $\\ell^p$ l'espace des suites réelles $u = (u_n)_{n \\in \\mathbb{N}}$ telles que $\\sum_{n=0}^{\\infty} |u_n|^p < \\infty$, muni de la norme\n$$\\|u\\|_p = \\Big(\\sum_{n=0}^{\\infty} |u_n|^p\\Big)^{1/p}.$$\nAlors $(\\ell^p, \\|\\cdot\\|_p)$ est un espace de Banach.",
       "choix": [
         "VRAI",
@@ -43,6 +46,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "On a l'inclusion $\\mathcal{L}^2(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda) \\subseteq \\mathcal{L}^1(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$, où $\\lambda$ désigne la mesure de Lebesgue.",
       "choix": [
         "VRAI",
@@ -54,6 +58,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Espace L∞",
       "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $f \\in \\mathcal{L}^{\\infty}(X,\\mathcal{T},\\mu)$. On rappelle que\n$$\\|f\\|_{\\infty} = \\inf \\{C \\in [0, \\infty] : |f| \\leqslant C \\text{ } \\mu\\text{-presque partout}\\}.$$\nAlors $|f| \\leqslant \\|f\\|_{\\infty}$ $\\mu$-presque partout.",
       "choix": [
         "VRAI",
@@ -65,6 +70,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Espace L¹",
       "enonce": "L'application $f \\mapsto \\int_{\\mathbb{R}} |f| \\, \\mathrm{d}\\lambda$ est une norme sur l'espace vectoriel $\\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$ des fonctions intégrables pour la mesure de Lebesgue $\\lambda$.",
       "choix": [
         "VRAI",
@@ -76,6 +82,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": null,
       "enonce": "Soit $f \\colon [0,1] \\to \\mathbb{R}$ une fonction bornée telle que, pour tout $n \\geqslant 1$, la fonction $f$ soit Riemann-intégrable sur $[1/n, 1]$. Alors $f$ est Riemann-intégrable sur $[0,1]$.",
       "choix": [
         "VRAI",
@@ -87,6 +94,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Notons $H = L_{\\mathbb{C}}^{2}([0,2\\pi],\\mathcal{B}([0,2\\pi]),\\lambda /2\\pi)$. Pour toute suite $(a_n)_{n\\in \\mathbb{Z}}$ de nombres complexes telle que $a_n\\to 0$ lorsque $|n|\\to \\infty$, il existe $f\\in H$ telle que $c_n(f) = a_n$ pour tout $n\\in \\mathbb{Z}$.",
       "choix": [
         "VRAI",

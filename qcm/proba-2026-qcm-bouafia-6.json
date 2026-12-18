@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Densité",
       "enonce": "Si $X$ et $Y$ sont deux variables aléatoires réelles admettant chacune une densité, alors le couple $(X, Y)$ admet une densité.",
       "choix": [
         "VRAI",
@@ -22,6 +23,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Densité",
       "enonce": "Soit $d \\geqslant 2$. Si $X$ est un vecteur aléatoire à valeurs dans $\\mathbb{R}^d$ de densité $f$, alors $2X$ admet pour densité $x \\mapsto \\frac{1}{2} f\\left(\\frac{x}{2}\\right)$.",
       "choix": [
         "VRAI",
@@ -33,6 +35,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Indépendance des VA",
       "enonce": "Si trois événements $A, B, C$ vérifient $P(A \\cap B \\cap C) = P(A)P(B)P(C)$, alors ils sont indépendants.",
       "choix": [
         "VRAI",
@@ -44,6 +47,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Indépendance des VA",
       "enonce": "Si une variable aléatoire réelle $X$ est indépendante d'elle-même, alors $X$ est presque sûrement constante.",
       "choix": [
         "VRAI",
@@ -55,6 +59,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Si $X$ et $Y$ suivent toutes deux la loi $\\mathcal{N}(0,1)$, alors $X + Y$ suit la loi $\\mathcal{N}(0,2)$.",
       "choix": [
         "VRAI",
@@ -66,6 +71,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La fonction $t \\mapsto \\cos t$ est la fonction caractéristique d'une variable aléatoire réelle.",
       "choix": [
         "VRAI",
@@ -77,6 +83,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "Si la fonction caractéristique d'une variable aléatoire réelle $X$ est dans $L^1(\\mathbb{R})$, alors $X$ admet une densité continue.",
       "choix": [
         "VRAI",
@@ -88,6 +95,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Variance",
       "enonce": "Si $X \\in L^2(\\Omega, \\mathcal{F}, P)$ est une variable aléatoire réelle, alors $\\operatorname{Var}(X) = -\\varphi_X''(0)$.",
       "choix": [
         "VRAI",

@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "Soit $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré et $A \\in \\mathcal{T}$ un ensemble mesurable. Alors $\\int \\mathbb{1}_A \\, \\mathrm{d}\\mu = \\mu(A)$.",
       "choix": [
         "VRAI",
@@ -22,6 +23,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Fonctions étagées",
       "enonce": "Soient $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré, et $f, g: \\Omega \\to [0, \\infty]$ deux fonctions étagées. Alors $f + g$ est une fonction étagée.",
       "choix": [
         "VRAI",
@@ -33,6 +35,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "Soient $(\\Omega, \\mathcal{T}, \\mu)$ un espace mesuré et $f: \\Omega \\to [0, \\infty]$ une fonction mesurable (pour les tribus $\\mathcal{T}$ et $\\mathcal{B}([0, \\infty])$). Si $\\int f \\, \\mathrm{d}\\mu < \\infty$, alors $f(x) < \\infty$ pour tout $x \\in \\Omega$.",
       "choix": [
         "VRAI",
@@ -44,6 +47,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Fonction mesurable",
       "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nLa fonction $f$ est mesurable.",
       "choix": [
         "VRAI",
@@ -55,6 +59,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Convergence dominée",
       "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nS'il existe une fonction intégrable positive $g \\colon \\Omega \\to [0, \\infty]$ telle que $|f_n(x)| \\leqslant g(x)$ pour tout $x \\in \\Omega$ et $n \\in \\mathbb{N}$, alors $\\int f \\, \\mathrm{d}\\mu = \\lim_{n \\to \\infty} \\int f_n \\, \\mathrm{d}\\mu$.",
       "choix": [
         "VRAI",
@@ -66,6 +71,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Lemme de Fatou",
       "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi la suite $\\left(\\int |f_n|\\mathrm{d}\\mu\\right)_{n\\in \\mathbb{N}}$ est bornée, alors $f$ est intégrable.",
       "choix": [
         "VRAI",
@@ -77,6 +83,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Convergence monotone",
       "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi les fonctions $f_{n}$ sont toutes positives et $f_{0}(x) \\geqslant f_{1}(x) \\geqslant f_{2}(x) \\geqslant \\cdots$ pour tout $x \\in \\Omega$ , alors $\\int f \\, d\\mu = \\lim_{n \\to \\infty} \\int f_{n} \\, d\\mu$ .",
       "choix": [
         "VRAI",
@@ -88,6 +95,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Convergence monotone",
       "enonce": "Dans cette question, $(\\Omega, \\mathcal{T}, \\mu)$ est un espace mesuré et $(f_n)_{n \\in \\mathbb{N}}$ est une suite de fonctions mesurables $(\\Omega, \\mathcal{T}) \\to (\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$.\nSi les fonctions $f_{n}$ sont toutes positives et $f_{0}(x) \\leqslant f_{1}(x) \\leqslant f_{2}(x) \\leqslant \\cdots$ pour tout $x \\in \\Omega$ , alors f est intégrable.",
       "choix": [
         "VRAI",

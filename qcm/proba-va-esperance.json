@@ -5,6 +5,7 @@
   "ordre": 1,
   "questions": [
     {
+      "card": "Loi d’une VA",
       "enonce": "On lance deux dés équilibrés à six faces et on note $X$ la somme des résultats. Que vaut $P(X=7)$ ?",
       "choix": [
         "$\\tfrac16$",
@@ -16,6 +17,7 @@
       "explication": "Les couples de somme $7$ sont $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ : $6$ cas sur $36$."
     },
     {
+      "card": "Variance",
       "enonce": "Soit $X$ le résultat d’un dé équilibré à six faces. Que vaut $\\mathrm{Var}(X)$ ?",
       "choix": [
         "$\\tfrac72$",
@@ -27,6 +29,7 @@
       "explication": "$E[X]=\\tfrac72$ et $E[X^2]=\\tfrac{91}6$, donc $\\mathrm{Var}(X)=\\tfrac{91}6-\\tfrac{49}4=\\tfrac{35}{12}$."
     },
     {
+      "card": "Variance",
       "enonce": "Soit $X$ de variance $3$. Que vaut $\\mathrm{Var}(2X+1)$ ?",
       "choix": [
         "$13$",
@@ -38,6 +41,7 @@
       "explication": "$\\mathrm{Var}(aX+b)=a^2\\mathrm{Var}(X)$ : la constante $b$ ne change rien, et $a=2$ donne $4\\times3=12$."
     },
     {
+      "card": "Inégalité de Markov",
       "enonce": "Soit $X\\ge0$ avec $E[X]=2$. Quelle borne l’inégalité de Markov donne-t-elle pour $P(X\\ge8)$ ?",
       "choix": [
         "$P(X\\ge8)\\le\\tfrac1{16}$",
@@ -49,6 +53,7 @@
       "explication": "Markov : $P(X\\ge a)\\le\\tfrac{E[X]}{a}=\\tfrac28=\\tfrac14$."
     },
     {
+      "card": "Bienaymé–Tchebychev",
       "enonce": "Soit $X$ avec $E[X]=10$ et $\\mathrm{Var}(X)=4$. Quelle borne Bienaymé–Tchebychev donne-t-elle pour $P(|X-10|\\ge6)$ ?",
       "choix": [
         "$\\tfrac19$",
@@ -60,6 +65,7 @@
       "explication": "$P(|X-E[X]|\\ge a)\\le\\tfrac{\\mathrm{Var}(X)}{a^2}=\\tfrac4{36}=\\tfrac19$."
     },
     {
+      "card": "Moment d’une VA",
       "enonce": "Soit $X$ de loi uniforme sur $[0,1]$. Que vaut $E[X^2]$ ?",
       "choix": [
         "$\\tfrac14$",
@@ -71,6 +77,7 @@
       "explication": "Par le théorème de transfert, $E[X^2]=\\int_0^1x^2dx=\\tfrac13$ (différent de $E[X]^2=\\tfrac14$)."
     },
     {
+      "card": "Fonction de répartition",
       "enonce": "Laquelle de ces propriétés est vraie pour la fonction de répartition $F$ de toute variable aléatoire réelle ?",
       "choix": [
         "$F$ est croissante, continue à droite, de limites $0$ en $-\\infty$ et $1$ en $+\\infty$",
@@ -82,6 +89,7 @@
       "explication": "Une fonction de répartition peut avoir des sauts (loi discrète), donc n’est pas toujours continue ni dérivable."
     },
     {
+      "card": "Espérance",
       "enonce": "Soit $X$ de loi de Cauchy, de densité $f(x)=\\dfrac{1}{\\pi(1+x^2)}$ sur $\\mathbb{R}$. L’espérance de $X$ :",
       "choix": [
         "Vaut $0$ par symétrie, et existe",

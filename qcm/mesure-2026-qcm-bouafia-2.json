@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Fonctions étagées",
       "enonce": "La fonction constante $f\\colon \\mathbb{R} \\to \\mathbb{R}$, $x \\mapsto 1$, est étagée et intégrable par rapport à la mesure de Lebesgue $\\lambda$.",
       "choix": [
         "VRAI",
@@ -22,6 +23,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Mesure de Lebesgue",
       "enonce": "La fonction $\\mathbb{1}_{\\mathbb{Q}} \\colon \\mathbb{R} \\to \\mathbb{R}$ est mesurable (pour la tribu borélienne) et $\\int_{\\mathbb{R}} \\mathbb{1}_{\\mathbb{Q}} \\, \\mathrm{d}\\lambda = 0$, où $\\lambda$ désigne la mesure de Lebesgue.",
       "choix": [
         "VRAI",
@@ -33,6 +35,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Mesure de comptage",
       "enonce": "On note $\\mu\\colon\\mathcal{P}(\\mathbb{N})\\to[0,\\infty]$ la mesure de comptage sur $\\mathbb{N}$. Alors toute fonction $f\\colon\\mathbb{N}\\to[0,\\infty]$ est mesurable (pour les tribus $\\mathcal{P}(\\mathbb{N})$ et borélienne) et\n$$\\int_{\\mathbb{N}} f \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} f(n).$$",
       "choix": [
         "VRAI",
@@ -44,6 +47,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
       "enonce": "Soient $(X, \\mathcal{T}, \\mu)$ un espace mesuré et $f\\colon X \\to [0, \\infty]$ une fonction mesurable (pour les tribus $\\mathcal{T}$ et borélienne). Si $\\int f \\, \\mathrm{d}\\mu = 0$, alors $f = 0$ $\\mu$-presque partout.",
       "choix": [
         "VRAI",
@@ -55,6 +59,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Convergence dominée",
       "enonce": "Soit $(f_n)$ une suite de fonctions mesurables $\\mathbb{R} \\to [0, \\infty]$ (pour la tribu borélienne) qui converge simplement vers la fonction nulle. Alors\n$$\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n \\mathrm{d}\\lambda = 0,$$\noù $\\lambda$ désigne la mesure de Lebesgue.",
       "choix": [
         "VRAI",
@@ -66,6 +71,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Convergence monotone",
       "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)$ une suite de fonctions mesurables $X\\to [0,\\infty]$ (pour les tribus $\\mathcal{T}$ et borélienne). Alors\n$$\\int \\sum_{n=0}^{\\infty} f_n \\mathrm{d}\\mu = \\sum_{n=0}^{\\infty} \\int f_n \\mathrm{d}\\mu.$$",
       "choix": [
         "VRAI",
@@ -77,6 +83,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Espace L¹",
       "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré et $f,g\\in \\mathcal{L}^1(X,\\mathcal{T},\\mu)$. Alors on a également $fg\\in \\mathcal{L}^1(X,\\mathcal{T},\\mu)$.",
       "choix": [
         "VRAI",
@@ -88,6 +95,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Espace L¹",
       "enonce": "Soit $f\\colon \\mathbb{R}\\to \\mathbb{R}$ une fonction continue et intégrable par rapport à la mesure de Lebesgue. Alors $f(x)\\to 0$ lorsque $x\\to +\\infty$.",
       "choix": [
         "VRAI",

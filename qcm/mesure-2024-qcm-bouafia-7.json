@@ -14,6 +14,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La transformée de Fourier d'une fonction dans $L^2 (\\mathbb{R})$ est continue",
       "choix": [
         "VRAI",
@@ -25,6 +26,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La transformée de Fourier d'une fonction dans $L^{1}(\\mathbb{R})$ est dans $L^{\\infty}(\\mathbb{R})$.",
       "choix": [
         "VRAI",
@@ -36,6 +38,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "Si $X$ est une variable aléatoire réelle admettant une densité de probabilité, alors sa fonction caractéristique $\\varphi_X$ vérifie $\\varphi_X(t) \\to 0$ lorsque $t \\to \\infty$.",
       "choix": [
         "VRAI",
@@ -47,6 +50,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "Soient $X$ et $Y$ deux variables aléatoires réelles ayant la même fonction caractéristique. Alors $X = Y$ presque sûrement.",
       "choix": [
         "VRAI",

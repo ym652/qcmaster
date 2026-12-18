@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La transformée de Fourier de la fonction $\\mathbb{1}_{[0,1]}$ est dans $L^1(\\mathbb{R})$.",
       "choix": [
         "VRAI",
@@ -22,6 +23,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La transformée de Fourier d'une fonction dans $L^2(\\mathbb{R})$ est dans $L^2(\\mathbb{R})$.",
       "choix": [
         "VRAI",
@@ -33,6 +35,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "L'équation $f * f = f$ d'inconnue $f \\in L^1(\\mathbb{R})$ admet une unique solution.",
       "choix": [
         "VRAI",
@@ -44,6 +47,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "Si $f \\in L^1(\\mathbb{R}) \\cup L^2(\\mathbb{R})$ est une fonction continue, alors sa transformée de Fourier est continue.",
       "choix": [
         "VRAI",
@@ -55,6 +59,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La fonction caractéristique d'une variable aléatoire $X$ de loi uniforme sur $\\{0,1,\\dots,n-1\\}$ est\n$$\\varphi_X(t) = \\frac{1 - e^{int}}{n(1 - e^{it})}$$\npour tout $t \\in \\mathbb{R} \\setminus 2\\pi\\mathbb{Z}$.",
       "choix": [
         "VRAI",
@@ -66,6 +71,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "La fonction caractéristique d'une variable aléatoire réelle tend vers $0$ en $\\pm\\infty$.",
       "choix": [
         "VRAI",
@@ -77,6 +83,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Transformée de Fourier",
       "enonce": "Si $f \\in L^1(\\mathbb{R})$ est une fonction paire, sa transformée de Fourier l'est aussi.",
       "choix": [
         "VRAI",
@@ -88,6 +95,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Espace L²",
       "enonce": "Le produit de convolution de deux fonctions dans $L^2(\\mathbb{R})$ est dans $L^\\infty(\\mathbb{R})$.",
       "choix": [
         "VRAI",

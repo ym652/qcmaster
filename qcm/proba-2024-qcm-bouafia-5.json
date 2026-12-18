@@ -15,6 +15,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Fonction de répartition",
       "enonce": "Soient $X$ une variable aléatoire réelle de fonction de répartition $F_{X}$ et $a, b \\in \\mathbb{R}$ tels que $a \\leqslant b$. Alors $\\mathbb{P}(X \\in [a, b]) = F_{X}(b) - F_{X}(a)$.",
       "choix": [
         "VRAI",
@@ -26,6 +27,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Loi d’une VA",
       "enonce": "Si deux variables aléatoires $X, Y$ ont la même loi, alors $X = Y$ presque sûrement.",
       "choix": [
         "VRAI",
@@ -37,6 +39,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Espérance",
       "enonce": "Soit $X$ une variable aléatoire réelle de densité $f_{X}: x \\mapsto \\frac{1}{\\pi(1 + x^{2})}$. Alors $X \\in L^{1}(\\Omega, \\mathcal{F}, \\mathbb{P})$.",
       "choix": [
         "VRAI",
@@ -48,6 +51,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Mesure de probabilité",
       "enonce": "Soient $\\mu, \\nu: \\mathcal{B}(\\mathbb{R}^2) \\to [0,1]$ deux mesures de probabilité sur $\\mathbb{R}^2$ (muni de sa tribu borélienne $\\mathcal{B}(\\mathbb{R}^2)$) telles que $\\mu(U) = \\nu(U)$ pour tout ouvert $U$ de $\\mathbb{R}^2$. Alors $\\mu = \\nu$.",
       "choix": [
         "VRAI",
@@ -59,6 +63,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Fonction de répartition",
       "enonce": "Soit $a \\in \\mathbb{R}$. La fonction de répartition associée à la masse de Dirac $\\delta_a$ est $\\mathbb{1}_{[a,\\infty[}$.",
       "choix": [
         "VRAI",
@@ -70,6 +75,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Loi gaussienne",
       "enonce": "Soit $X$ une variable aléatoire de loi gaussienne $\\mathcal{N}(m,\\sigma^2)$ avec $m\\in \\mathbb{R}$ et $\\sigma >0$. Alors\n$$\n\\mathbb {P} (| X - \\mathbb {E} (X) | \\geqslant 2 \\sigma) = \\sqrt {\\frac {2}{\\pi}} \\int_ {2} ^ {\\infty} \\exp \\left(- \\frac {x ^ {2}}{2}\\right) \\mathrm{d} x.\n$$",
       "choix": [
         "VRAI",
@@ -81,6 +87,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Loi d’une VA",
       "enonce": "Soient $X, Y$ deux variables aléatoires réelles telles que $\\mathbb{E}(h(X)) = \\mathbb{E}(h(Y))$ pour toute fonction borélienne bornée $h: \\mathbb{R} \\to \\mathbb{R}$. Alors $X$ et $Y$ ont la même loi.",
       "choix": [
         "VRAI",
@@ -92,6 +99,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Loi d’une VA",
       "enonce": "Soient $X, Y$ deux variables aléatoires réelles telles que $\\mathbb{E}(h(X)) = \\mathbb{E}(h(Y))$ pour toute fonction continue bornée $h: \\mathbb{R} \\to \\mathbb{R}$. Alors $X$ et $Y$ ont la même loi.",
       "choix": [
         "VRAI",

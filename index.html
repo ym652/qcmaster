@@ -223,7 +223,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .qcm-cards { display:flex; flex-wrap:wrap; gap:5px; }
 .qcm-card { position:relative; width:22px; height:22px; flex:none; }
 .qcm-card i { display:flex; align-items:center; justify-content:center; width:100%; height:100%; overflow:hidden; border-radius:7px; border:1px solid color-mix(in srgb,var(--u) 40%,transparent); background:color-mix(in srgb,var(--u) 10%,transparent); color:var(--u); font-family:var(--math); font-style:normal; font-size:1.1rem; font-weight:700; line-height:1; white-space:nowrap; }
-.qcm-card::after { content:attr(data-nom); position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); z-index:5; padding:4px 8px; border-radius:7px; background:var(--text); color:var(--bg); font:600 .72rem/1.3 var(--font); white-space:nowrap; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .12s; }
+.qcm-card::after { content:attr(data-nom); position:absolute; left:50%; top:calc(100% + 6px); transform:translateX(-50%); z-index:5; padding:4px 8px; border-radius:7px; background:var(--text); color:var(--bg); font:600 .72rem/1.3 var(--font); white-space:nowrap; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .12s; }
 .qcm-card:hover::after { opacity:1; visibility:visible; }
 .qr-t { margin:0 0 28px; font-size:clamp(1.2rem,2.6vw,1.65rem); font-weight:500; line-height:1.4; }
 .qr-opts button { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:15px 18px; margin-bottom:12px; border-radius:14px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:1.02rem; transition:border-color .2s,background .2s,transform .15s; }
@@ -378,7 +378,6 @@ nav { min-width:0; }
   <div class="view" id="accueil">
     <div class="hero">
       <div>
-        <span class="eyebrow">Jeu de cartes éducatif</span>
         <h1>Collectionne les <em>maths</em>, une notion à la fois.</h1>
         <p class="lead">Chaque carte est un concept mathématique. Des ensembles à l’intégrale de Lebesgue, avance dans l’arbre des notions, prouve que tu as compris et fais grandir ta collection.</p>
         <a class="btn" href="#inventaire">Voir mon inventaire →</a> <a class="btn ghost" href="#progression">Ma progression</a>
@@ -1229,7 +1228,7 @@ function render(id) {
   const list = src.filter(k => (!s.fr.value || k.r === s.fr.value) && (!s.fu.value || k.u === s.fu.value) && okPos(k)
     && (!q || norm(`${unlocked.has(k.nom) ? `${k.nom} ${k.desc} ` : ""}${UNIVERS[k.u].nom}`).includes(q)));
   s.grid.innerHTML = list.length ? list.map((k, i) => cardHTML(k, Math.min(i, 12))).join("") : `<p class="empty">Aucune carte ne correspond.</p>`;
-  s.count.textContent = id === "inventaire" ? `${list.length} / ${mine.length} cartes · ${mine.reduce((a, k) => a + copies[k.nom], 0)} exemplaires`
+  s.count.textContent = id === "inventaire" ? `${nU} / ${A.length} cartes débloquées`
     : `${list.length} cartes · ${mine.length} découvertes (dont ${mine.length - nU} à débloquer) · ${nU} / ${A.length} débloquées`;
 }
 
@@ -1397,9 +1396,10 @@ const videoPrete = () => new Promise(res => {
    3.29 : le gros coup de la vidéo (4,69 s) tombe sur celui de la musique (7,98 s).
    2.19 : le 2e coup de la vidéo (2,89 s) tomberait sur le 1er coup net de la musique (5,08 s). */
 const walkSong = $("#walkSong"), WALK_MUSIQUE_DEPART = 3.29, WALK_MUSIQUE_VOL = 0.8, WALK_MUSIQUE_LATENCE = 0.08;
+const WALK_MUSIQUE_ENTREE = 4.0;   /* la musique n’entre qu’à cet instant de la vidéo (s), déjà calée */
 let musiqueOn = false, fonduMusique = 0, dernierSync = 0;
 function syncMusique() {   /* appelée à chaque image tant que la vidéo joue */
-  if (walkVid.paused || walkVid.currentTime <= 0.02) return;
+  if (walkVid.paused || walkVid.currentTime < WALK_MUSIQUE_ENTREE) return;
   walkSong.muted = walkVid.muted;
   const cible = WALK_MUSIQUE_DEPART + walkVid.currentTime;
   if (!musiqueOn) {
@@ -1445,6 +1445,7 @@ function playWalkout(k = cur) {
   return new Promise(res => {
     finWalk = () => { if (!finWalk) return; finWalk = null; clearTimeout(tWalk); cancelAnimationFrame(rafWalk); walkVid.pause(); arreterMusique(); walk.classList.remove("on", "rev"); walkInfo.innerHTML = ""; walkCard.innerHTML = ""; res(); };
     walk.classList.add("on"); walkVid.currentTime = WALK_DEPART; walkVid.muted = !SND.on;
+    walkSong.muted = true; walkSong.play().then(() => { if (!musiqueOn) walkSong.pause(); }).catch(() => {});   /* autorise la musique pendant le clic : elle n’entre que plus tard */
     $("#walkSkip").focus({ preventScroll: true });
     videoPrete().then(() => { if (!finWalk) return; tWalk = setTimeout(() => {
       if (!finWalk) return;
@@ -1691,8 +1692,14 @@ const pl = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 /* ---------- Onglet QCM ---------- */
 const qcmById = id => QCMS.find(q => q.id === id);   /* données complètes : nom, univers, questions[] (enonce, choix, reponse, explication) */
 /* À appeler quand le joueur gagne de l’XP sur une carte */
-const donnerXP = (nom, pts) => { if (!unlocked.has(nom) || DEFAUT.includes(nom)) return; xp[nom] = Math.min(XP_MAX, Math.max(0, (xp[nom] || 0) + pts)); storage.save(); refreshAll(); };
-const completeQcm = id => { qcmDone.add(id); storage.save(); refreshAll(); };   /* à appeler à la fin d’un QCM réussi */
+const donnerXP = (nom, pts) => { if (!(nom in BY) || DEFAUT.includes(nom)) return;   /* l’XP d’une carte verrouillée est gardée : elle s’affiche au déblocage */ xp[nom] = Math.min(XP_MAX, Math.max(0, (xp[nom] || 0) + pts)); storage.save(); refreshAll(); };
+const XP_QCM = 10;
+/* À appeler à la fin d’un QCM réussi. XP à la première réussite seulement, et si toutes les questions ont un champ « card » (null accepté). */
+const completeQcm = id => {
+  const L = QCMS.find(q => q.id === id)?.questions || [];
+  if (!qcmDone.has(id) && L.length && L.every(x => "card" in x)) new Set(L.map(x => x.card)).forEach(n => n && donnerXP(n, XP_QCM));
+  qcmDone.add(id); storage.save(); refreshAll();
+};
 /* ---------- Interface de passage d’un QCM (plein écran) ---------- */
 const run = { q: null, qs: [], i: 0, tok: 0, busy: false };
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -1775,7 +1782,7 @@ function renderQcm() {
   $("#qcmCount").textContent = qcmEtat === "ok" ? `${n} / ${L.length} complété${n > 1 ? "s" : ""}.` : "";
   $("#qcmList").innerHTML = qcmEtat === "chargement" ? `<p class="empty">Chargement des QCM…</p>`
     : L.length ? L.map(q => { const u = UNIVERS[q.univers], ok = qcmDone.has(q.id), nq = q.questions.length;
-      return `<button class="qcm${ok ? " done" : ""}" type="button" data-id="${q.id}" style="--u:${u.color}"><span class="qu">${u.nom}</span><strong>${q.nom}${q.test ? `<span class="ast" title="QCM de test intégré : le dossier qcm/ n’a pas pu être chargé" aria-label="QCM de test">*</span>` : ""}</strong>${notions(q)}<span class="qs">${ok ? "✓ Complété" : "À faire"} · ${nq} question${nq > 1 ? "s" : ""}</span></button>`; }).join("")
+      return `<button class="qcm${ok ? " done" : ""}" type="button" data-id="${q.id}" style="--u:${u.color}"><span class="qu">${u.nom}</span><strong>${q.nom}${q.test ? `<span class="ast" title="QCM de test intégré : le dossier qcm/ n’a pas pu être chargé" aria-label="QCM de test">*</span>` : ""}</strong>${notions(q)}<span class="qs">${ok ? "✓ Complété · " : ""}${nq} question${nq > 1 ? "s" : ""}</span></button>`; }).join("")
     : `<p class="empty">Aucun QCM : active un univers dans l’onglet Univers.</p>`;
 }
 loadQcms();

@@ -10,6 +10,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Fonction borélienne",
       "enonce": "La fonction indicatrice de $[0,1] \\cup ]2,3[$ est borélienne.",
       "choix": [
         "VRAI",
@@ -21,6 +22,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Mesure σ-finie",
       "enonce": "Soit $X$ un ensemble, que l'on munit de sa tribu des parties $\\mathcal{P}(X)$. La mesure de comptage sur $X$ est $\\sigma$-finie.",
       "choix": [
         "VRAI",
@@ -32,6 +34,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Fonction mesurable",
       "enonce": "On considère un ensemble $X$, que l'on munit de sa tribu des parties $\\mathcal{P}(X)$. Toute application $h: X \\to E$ à valeurs dans un espace mesurable $(E, \\mathcal{E})$ est mesurable (pour les tribus $\\mathcal{P}(X)$ et $\\mathcal{E}$).",
       "choix": [
         "VRAI",
@@ -43,6 +46,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Loi d’une VA",
       "enonce": "Soit $X$ une variable aléatoire réelle (définie sur un espace de probabilité $(\\Omega, \\mathcal{T}, \\mathbb{P})$). Si $X$ suit la loi $\\delta_0$ (mesure de Dirac en 0), alors $\\mathbb{P}(X = 0) = 1$.",
       "choix": [
         "VRAI",
@@ -54,6 +58,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Mesure",
       "enonce": "Soit $(X,\\mathcal{T})$ un espace mesurable. L'application $\\mu \\colon \\mathcal{T}\\to [0,\\infty ]$ définie par\n$$\n\\forall A \\in \\mathcal {T}, \\qquad \\mu (A) = \\left\\{ \\begin{array}{l l} 0 & \\text {si} A = \\emptyset \\\\ \\infty & \\text {si} A \\neq \\emptyset \\end{array} \\right.\n$$\nest une mesure.",
       "choix": [
         "VRAI",
@@ -65,6 +70,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Tribu",
       "enonce": "On note $X$ un ensemble et $\\mathcal{C}$ un sous-ensemble de $\\mathcal{P}(X)$. Alors tout élément de la tribu engendrée $\\sigma(\\mathcal{C})$ s'écrit comme une union dénombrable d'éléments de $\\mathcal{C}$.",
       "choix": [
         "VRAI",
@@ -76,6 +82,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Loi d’une VA",
       "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré, $(E,\\mathcal{C})$ un espace mesurable et $h\\colon X\\to E$ une application mesurable. Alors la fonction $\\nu\\colon\\mathcal{C}\\to[0,\\infty]$ définie par $\\nu(A)=\\mu(h^{-1}(A))$ est une mesure.",
       "choix": [
         "VRAI",
@@ -87,6 +94,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Tribu",
       "enonce": "Si $\\mathcal{T}_1$ et $\\mathcal{T}_2$ sont deux tribus sur un même ensemble $X$, alors $\\mathcal{T}_1 \\cup \\mathcal{T}_2$ est une tribu sur $X$.",
       "choix": [
         "VRAI",

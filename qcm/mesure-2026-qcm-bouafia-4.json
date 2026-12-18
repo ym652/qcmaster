@@ -11,6 +11,7 @@
     {
       "id": "1",
       "type": "question_fermee",
+      "card": "Tribu borélienne",
       "enonce": "Tout élément de $\\mathcal{B}(\\mathbb{R})\\otimes \\mathcal{B}(\\mathbb{R})$ est une réunion dénombrable d'ensembles de la forme $A\\times B$, avec $A,B\\in \\mathcal{B}(\\mathbb{R})$.",
       "choix": [
         "VRAI",
@@ -22,6 +23,7 @@
     {
       "id": "2",
       "type": "question_fermee",
+      "card": "Mesure produit",
       "enonce": "On a $\\lambda^{(2)}(\\mathbb{Q} \\times \\mathbb{R}) = 0$.",
       "choix": [
         "VRAI",
@@ -33,6 +35,7 @@
     {
       "id": "3",
       "type": "question_fermee",
+      "card": "Fubini–Tonelli",
       "enonce": "On note $\\lambda$ la mesure de Lebesgue et $\\nu$ la mesure de comptage sur $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$, et $\\Delta = \\{(x,x): x\\in \\mathbb{R}\\}$. Alors\n$$\\int_{\\mathbb{R}} \\nu(\\{y \\in \\mathbb{R}: (x, y) \\in \\Delta\\}) \\mathrm{d}\\lambda(x) = \\int_{\\mathbb{R}} \\lambda(\\{x \\in \\mathbb{R}: (x, y) \\in \\Delta\\}) \\mathrm{d}\\nu(y).$$",
       "choix": [
         "VRAI",
@@ -44,6 +47,7 @@
     {
       "id": "4",
       "type": "question_fermee",
+      "card": "Fubini–Tonelli",
       "enonce": "Soit $f \\in \\mathcal{L}^1(\\mathbb{R}^2, \\mathcal{B}(\\mathbb{R}^2), \\lambda^{(2)})$. Alors pour tout $x \\in \\mathbb{R}$, la fonction $y \\mapsto f(x, y)$ appartient à $\\mathcal{L}^1(\\mathbb{R}, \\mathcal{B}(\\mathbb{R}), \\lambda)$.",
       "choix": [
         "VRAI",
@@ -55,6 +59,7 @@
     {
       "id": "5",
       "type": "question_fermee",
+      "card": "Fubini–Tonelli",
       "enonce": "Soit $f\\colon \\mathbb{R}^2\\to \\mathbb{R}$ une fonction borélienne vérifiant\n$$\\int_{\\mathbb{R}} \\left(\\int_{\\mathbb{R}} |f(x, y)| \\mathrm{d}\\lambda(y)\\right) \\mathrm{d}\\lambda(x) < +\\infty.$$\nAlors $f\\in \\mathcal{L}^1(\\mathbb{R}^2,\\mathcal{B}(\\mathbb{R}^2),\\lambda^{(2)})$.",
       "choix": [
         "VRAI",
@@ -66,6 +71,7 @@
     {
       "id": "6",
       "type": "question_fermee",
+      "card": "Indépendance des VA",
       "enonce": "Soit $(X,Y)$ un couple aléatoire de densité $f_{(X,Y)} = \\frac{1}{\\pi} \\mathbb{1}_D$, où $D = \\{(x,y) \\in \\mathbb{R}^2 : x^2 + y^2 \\leq 1\\}$. Alors $X$ et $Y$ sont indépendantes.",
       "choix": [
         "VRAI",
@@ -77,6 +83,7 @@
     {
       "id": "7",
       "type": "question_fermee",
+      "card": "Indépendance des VA",
       "enonce": "Soient $X, Y$ deux v.a. indépendantes à valeurs dans $[0, +\\infty[$. Alors $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$.",
       "choix": [
         "VRAI",
@@ -88,6 +95,7 @@
     {
       "id": "8",
       "type": "question_fermee",
+      "card": "Tribu borélienne",
       "enonce": "Soit $A \\subset \\mathbb{R}$ tel que $A \\times \\mathbb{R} \\in \\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R})$. Alors $A \\in \\mathcal{B}(\\mathbb{R})$.",
       "choix": [
         "VRAI",
