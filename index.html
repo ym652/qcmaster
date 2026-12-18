@@ -101,13 +101,13 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .xp { flex:none; margin-top:auto; height:4px; border-radius:2px; overflow:hidden; background:color-mix(in srgb,var(--text) 14%,transparent); }
 .xp i { display:block; height:100%; background:var(--u); transition:width .4s; }
 /* Carte évoluée : XP au maximum (LVL. 1) */
-.card.evo { background:linear-gradient(135deg,#fff6c2,#f5b301 20%,var(--r) 46%,#fff0a3 68%,#d97706 100%); background-size:280% 280%; animation:evoFlow 8s ease-in-out infinite, evoPop .9s cubic-bezier(.2,.9,.25,1) both; box-shadow:0 0 0 1.5px #fde68a,0 12px 34px rgba(245,158,11,.45),0 0 38px rgba(253,224,71,.35); }
+.card.evo { background:linear-gradient(135deg,#fff6c2,color-mix(in srgb,var(--u) 40%,#f5b301) 20%,var(--u) 46%,#fff0a3 68%,color-mix(in srgb,var(--u) 45%,#d97706) 100%); background-size:280% 280%; animation:evoFlow 8s ease-in-out infinite, evoPop .9s cubic-bezier(.2,.9,.25,1) both; box-shadow:0 0 0 1.5px #fde68a,0 12px 34px rgba(245,158,11,.45),0 0 38px rgba(253,224,71,.35); }
 .card.evo:hover { box-shadow:0 0 0 1.5px #fff3b0,0 20px 48px rgba(245,158,11,.6),0 0 56px rgba(253,224,71,.55); }
 .card.evo::before { content:""; position:absolute; inset:0; z-index:2; border-radius:inherit; pointer-events:none; mix-blend-mode:overlay; opacity:.6; background:linear-gradient(115deg,transparent 18%,rgba(255,70,170,.55) 32%,rgba(70,200,255,.55) 44%,rgba(255,240,80,.6) 56%,rgba(120,255,170,.45) 66%,transparent 80%); background-size:260% 100%; animation:evoHolo 4.5s ease-in-out infinite; }
 .card.evo::after { content:""; position:absolute; inset:0; z-index:2; background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%); transform:translateX(-130%); animation:shine 3s ease-in-out infinite; pointer-events:none; }
 .card.evo .in { box-shadow:inset 0 0 0 1px rgba(253,224,71,.55),inset 0 0 24px rgba(253,224,71,.14); }
 .card.evo .top h3 { background:linear-gradient(90deg,#d97706,#fbbf24,#d97706); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
-.card.evo .art { border-color:#fde68a; box-shadow:0 0 22px color-mix(in srgb,#fde047 35%,transparent) inset; text-shadow:0 0 14px #fde68a,0 0 32px color-mix(in srgb,var(--u) 70%,transparent); }
+.card.evo .art { border-color:#fde68a; box-shadow:0 0 12px color-mix(in srgb,#fde047 8%,transparent) inset; text-shadow:0 0 7px color-mix(in srgb,#fde68a 28%,transparent); }
 .flipper .card.evo { box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(253,224,71,.6); }
 .lvl { flex:none; margin-top:auto; text-align:center; font-family:var(--serif); font-weight:800; font-size:.8rem; line-height:1.2; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; background:linear-gradient(90deg,#d97706,#fde047,#d97706); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; animation:lvlShine 3s linear infinite; }
 .lvl::before,.lvl::after { content:"✦"; display:inline-block; margin:0 .55em; font-size:.7em; letter-spacing:0; vertical-align:.1em; }
@@ -500,7 +500,7 @@ nav { min-width:0; }
   <div class="qr-main" id="qrBody"></div>
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
-  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline></video>
+  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline muted></video>
   <audio id="walkSong" src="assets/walkout_song.mp3" preload="auto"></audio>
   <div class="walk-info" id="walkInfo" aria-live="polite"></div>
   <div class="walk-card" id="walkCard"></div>
@@ -517,7 +517,7 @@ nav { min-width:0; }
    1. Bouton « ▶ Test walkout » (en-tête, #testWalk) + son bloc JS : joue le walkout puis ouvre
       « Intégrale de Lebesgue », sans toucher à la progression.
    2. Bouton « ⚡ XP max (test) » dans l’aperçu de chaque carte (sideHTML, data-act="xpmax",
-      fonction testXP) : met l’XP de la carte au maximum, ou la remet à 0 si elle y est déjà.
+      fonction testXP) : met l’XP de la carte au maximum et la débloque, ou remet l’XP à 0 si elle y est déjà (sans la reverrouiller).
    3. Walkout : une seule vidéo (assets/walkout.mp4) et une seule musique (assets/walkout_song.mp3)
       pour toutes les cartes (playWalkout).
    4. Page « Spin » cachée (onglet #spin, attribut hidden) et son bouton « Réinitialiser ma
@@ -1379,10 +1379,11 @@ const CHIP = { open: "Débloquée", ready: "Découverte · quiz disponible", loc
 
 /* TEMPORAIRE : bouton de test de l’aperçu d’une carte (cartes par défaut exclues) ; voir la liste en tête du script */
 const boutonTestXP = k => MODE_TEST && !DEFAUT.includes(k.nom)
-  ? `<button class="btn ghost" data-act="xpmax" title="TEMPORAIRE : ${(xp[k.nom] || 0) >= XP_MAX ? "remet l’XP de cette carte à 0" : "met l’XP de cette carte au maximum"}">${(xp[k.nom] || 0) >= XP_MAX ? "↺ XP à 0 (test)" : "⚡ XP max (test)"}</button>` : "";
+  ? `<button class="btn ghost" data-act="xpmax" title="TEMPORAIRE : ${(xp[k.nom] || 0) >= XP_MAX ? "remet l’XP de cette carte à 0" : "met l’XP de cette carte au maximum et la débloque"}">${(xp[k.nom] || 0) >= XP_MAX ? "↺ XP à 0 (test)" : "⚡ XP max (test)"}</button>` : "";
 function testXP(k) {   /* TEMPORAIRE */
   if (!MODE_TEST || DEFAUT.includes(k.nom)) return;
   const max = (xp[k.nom] || 0) >= XP_MAX; xp[k.nom] = max ? 0 : XP_MAX;
+  if (!max) { unlocked.add(k.nom); owned.add(k.nom); copies[k.nom] ||= 1; }   /* XP max : débloque aussi la carte (le retour à 0 ne la reverrouille pas) */
   storage.save(); refreshAll();
   $("#stage").innerHTML = flipHTML(k, false); $("#side").innerHTML = sideHTML(k); replay(); sfx(max ? "close" : "win");
 }
@@ -1449,7 +1450,7 @@ const WALK_MUSIQUE_ENTREE = 4.0;   /* la musique n’entre qu’à cet instant d
 let musiqueOn = false, fonduMusique = 0, dernierSync = 0;
 function syncMusique() {   /* appelée à chaque image tant que la vidéo joue */
   if (walkVid.paused || walkVid.currentTime < WALK_MUSIQUE_ENTREE) return;
-  walkSong.muted = walkVid.muted;
+  walkSong.muted = !SND.on;   /* la vidéo est toujours muette : seule la musique porte le son (coupée si le son du site est coupé) */
   const cible = WALK_MUSIQUE_DEPART + walkVid.currentTime;
   if (!musiqueOn) {
     musiqueOn = true; clearInterval(fonduMusique); dernierSync = performance.now();
@@ -1493,7 +1494,7 @@ const WALK_DEPART = 0;   /* secondes : la vidéo est jouée depuis son tout déb
 function playWalkout(k = cur) {
   return new Promise(res => {
     finWalk = () => { if (!finWalk) return; finWalk = null; clearTimeout(tWalk); cancelAnimationFrame(rafWalk); walkVid.pause(); arreterMusique(); walk.classList.remove("on", "rev"); walkInfo.innerHTML = ""; walkCard.innerHTML = ""; res(); };
-    walk.classList.add("on"); walkVid.currentTime = WALK_DEPART; walkVid.muted = !SND.on;
+    walk.classList.add("on"); walkVid.currentTime = WALK_DEPART; walkVid.muted = true;   /* le son de la vidéo n’est jamais joué */
     walkSong.muted = true; walkSong.play().then(() => { if (!musiqueOn) walkSong.pause(); }).catch(() => {});   /* autorise la musique pendant le clic : elle n’entre que plus tard */
     $("#walkSkip").focus({ preventScroll: true });
     videoPrete().then(() => { if (!finWalk) return; tWalk = setTimeout(() => {
