@@ -100,6 +100,24 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .meta { display:flex; justify-content:space-between; font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
 .xp { flex:none; margin-top:auto; height:4px; border-radius:2px; overflow:hidden; background:color-mix(in srgb,var(--text) 14%,transparent); }
 .xp i { display:block; height:100%; background:var(--u); transition:width .4s; }
+/* Carte évoluée : XP au maximum (LVL. 1) */
+.card.evo { background:linear-gradient(135deg,#fff6c2,#f5b301 20%,var(--r) 46%,#fff0a3 68%,#d97706 100%); background-size:280% 280%; animation:evoFlow 8s ease-in-out infinite, evoPop .9s cubic-bezier(.2,.9,.25,1) both; box-shadow:0 0 0 1.5px #fde68a,0 12px 34px rgba(245,158,11,.45),0 0 38px rgba(253,224,71,.35); }
+.card.evo:hover { box-shadow:0 0 0 1.5px #fff3b0,0 20px 48px rgba(245,158,11,.6),0 0 56px rgba(253,224,71,.55); }
+.card.evo::before { content:""; position:absolute; inset:0; z-index:2; border-radius:inherit; pointer-events:none; mix-blend-mode:overlay; opacity:.6; background:linear-gradient(115deg,transparent 18%,rgba(255,70,170,.55) 32%,rgba(70,200,255,.55) 44%,rgba(255,240,80,.6) 56%,rgba(120,255,170,.45) 66%,transparent 80%); background-size:260% 100%; animation:evoHolo 4.5s ease-in-out infinite; }
+.card.evo::after { content:""; position:absolute; inset:0; z-index:2; background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%); transform:translateX(-130%); animation:shine 3s ease-in-out infinite; pointer-events:none; }
+.card.evo .in { box-shadow:inset 0 0 0 1px rgba(253,224,71,.55),inset 0 0 24px rgba(253,224,71,.14); }
+.card.evo .top h3 { background:linear-gradient(90deg,#d97706,#fbbf24,#d97706); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.card.evo .art { border-color:#fde68a; box-shadow:0 0 22px color-mix(in srgb,#fde047 35%,transparent) inset; text-shadow:0 0 14px #fde68a,0 0 32px color-mix(in srgb,var(--u) 70%,transparent); }
+.flipper .card.evo { box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(253,224,71,.6); }
+.lvl { flex:none; margin-top:auto; text-align:center; font-family:var(--serif); font-weight:800; font-size:.8rem; line-height:1.2; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; background:linear-gradient(90deg,#d97706,#fde047,#d97706); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; animation:lvlShine 3s linear infinite; }
+.lvl::before,.lvl::after { content:"✦"; display:inline-block; margin:0 .55em; font-size:.7em; letter-spacing:0; vertical-align:.1em; }
+.spk { position:absolute; left:var(--x); top:var(--y); z-index:3; width:11px; height:11px; margin:-5px 0 0 -5px; background:#fff; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); filter:drop-shadow(0 0 4px #fde047); opacity:0; pointer-events:none; animation:twinkle 2.6s ease-in-out var(--d,0s) infinite; }
+@keyframes evoFlow { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes evoHolo { 0%,100% { background-position:100% 0; } 50% { background-position:0% 0; } }
+@keyframes evoPop { 0% { filter:brightness(2.4) saturate(1.6); } 100% { filter:none; } }
+@keyframes lvlShine { to { background-position:200% 0; } }
+@keyframes twinkle { 0%,100% { opacity:0; transform:scale(.2) rotate(0deg); } 50% { opacity:1; transform:scale(1) rotate(90deg); } }
+@media (prefers-reduced-motion:reduce) { .card.evo,.card.evo::before,.card.evo::after,.lvl,.spk { animation:none; } .spk { opacity:.9; } }
 .meta span:first-child { color:var(--r); }
 .meta span:last-child { color:var(--u); }
 .desc { margin:0; font-size:.8rem; line-height:1.4; color:var(--muted); overflow:hidden; }
@@ -368,7 +386,7 @@ nav { min-width:0; }
     <a href="#univers" data-tab="univers">Univers</a>
   </nav>
   <div class="tools">
-    <button class="btn ghost" id="testWalk" type="button" title="Bouton de test temporaire : joue le walkout puis révèle « Intégrale de Lebesgue » sans toucher à la progression">▶ Test walkout</button>
+    <!-- TEMPORAIRE (voir la liste en tête du script) --><button class="btn ghost" id="testWalk" type="button" title="Bouton de test temporaire : joue le walkout puis révèle « Intégrale de Lebesgue » sans toucher à la progression">▶ Test walkout</button>
     <button class="btn ghost" id="theme" type="button"></button>
     <button class="btn ghost" id="snd" type="button" aria-label="Son" title="Activer ou couper le son">🔊</button>
   </div>
@@ -491,6 +509,24 @@ nav { min-width:0; }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* =====================================================================
+   ÉLÉMENTS TEMPORAIRES (tests / provisoire) — à retirer ou à remplacer
+   Dans le code, chacun est marqué « TEMPORAIRE » (Ctrl+F pour les retrouver).
+   Interrupteur : MODE_TEST = false cache d’un coup les boutons de test (1 et 2).
+
+   1. Bouton « ▶ Test walkout » (en-tête, #testWalk) + son bloc JS : joue le walkout puis ouvre
+      « Intégrale de Lebesgue », sans toucher à la progression.
+   2. Bouton « ⚡ XP max (test) » dans l’aperçu de chaque carte (sideHTML, data-act="xpmax",
+      fonction testXP) : met l’XP de la carte au maximum, ou la remet à 0 si elle y est déjà.
+   3. Walkout : une seule vidéo (assets/walkout.mp4) et une seule musique (assets/walkout_song.mp3)
+      pour toutes les cartes (playWalkout).
+   4. Page « Spin » cachée (onglet #spin, attribut hidden) et son bouton « Réinitialiser ma
+      collection (test) » (#wipe) : seul moyen actuel de remettre la progression à zéro.
+   5. QCM_TEST : QCM de test intégré, affiché quand le dossier qcm/ est inaccessible (artefact Claude).
+   6. Crochet window.QCM_IMAGES : images de QCM fournies directement par l’artefact Claude.
+   ===================================================================== */
+const MODE_TEST = true;
+if (!MODE_TEST) document.getElementById("testWalk").hidden = true;
 /* ---------- Données ---------- */
 const RARETES = {
   BASIQUE: { label: "BASIQUE", color: "#8b95a7", p: 50, info: "Les fondations. Faciles à obtenir." },
@@ -656,7 +692,7 @@ CARTES.forEach(k => k.pre.forEach(p => { const a = k.u, b = BY[p].u; if (a !== b
 /* ---------- Stockage : navigateur + compte Claude ---------- */
 /* owned = cartes découvertes (prérequis tous débloqués) ; unlocked = cartes débloquées (prérequis + quiz réussi) */
 /* ---------- QCM : chargés depuis le dossier qcm/ (un fichier JSON par QCM, listés dans qcm/index.json) ---------- */
-/* QCM de test intégré : affiché (avec une astérisque rouge) quand le dossier qcm/ est inaccessible, par exemple dans un artefact Claude */
+/* TEMPORAIRE : QCM de test intégré : affiché (avec une astérisque rouge) quand le dossier qcm/ est inaccessible, par exemple dans un artefact Claude */
 const QCM_TEST = {"id":"test-artifact","univers":"mesure","nom":"2026 QCM Bouafia 5","test":true,"questions":[{"id":"1","type":"question_fermee","enonce":"La transformée de Fourier de la fonction $\\mathbb{1}_{[0,1]}$ est dans $L^1(\\mathbb{R})$.","choix":["VRAI","FAUX"],"reponse":1,"explication":"FAUX. Une démarche terre à terre consiste à calculer directement la transformée de $\\mathbb{1}_{[0,1]}$. On propose ici un raisonnement détourné. Si par malheur la TF de $\\mathbb{1}_{[0,1]}$ était $L^1$, comme $\\mathbb{1}_{[0,1]}$ est lui-même $L^1$, on peut appliquer la formule d'inversion :\n$$\\mathbb{1}_{[0,1]} = \\bar{\\mathcal{F}} \\mathcal{F} \\mathbb{1}_{[0,1]}$$\nOr la transformée inverse $\\bar{\\mathcal{F}}$ vérifie les mêmes propriétés que $\\mathcal{F}$ : elle envoie les fonctions $L^1$ sur des fonctions continues de limite nulle en $\\pm\\infty$. Comme $\\mathbb{1}_{[0,1]}$ n'est pas continue, on obtient une contradiction."},{"id":"2","type":"question_fermee","enonce":"La transformée de Fourier d'une fonction dans $L^2(\\mathbb{R})$ est dans $L^2(\\mathbb{R})$.","choix":["VRAI","FAUX"],"reponse":0,"explication":"VRAI. Voir cours : la TF est même une isométrie (surjective) de $L^2(\\mathbb{R})$ dans $L^2(\\mathbb{R})$."},{"id":"3","type":"question_fermee","enonce":"L'équation $f * f = f$ d'inconnue $f \\in L^1(\\mathbb{R})$ admet une unique solution.","choix":["VRAI","FAUX"],"reponse":0,"explication":"VRAI. Le réflexe à prendre est d'appliquer la TF, qui transforme des produits de convolution en simples produits de fonctions. On rappelle que le produit de convolution de deux fonctions $L^1$ est $L^1$, donc on peut appliquer la TF dans $L^1$.\n$$\\sqrt{2\\pi}(\\mathcal{F}f)^2 = \\mathcal{F}f.$$\nPar conséquent, $\\mathcal{F}f$ ne prend que les valeurs $0$ et $1/\\sqrt{2\\pi}$. Par ailleurs $\\mathcal{F}f$ est continue et tend vers $0$ en $\\pm\\infty$, étant la TF d'une fonction $L^1$, donc $\\mathcal{F}f$ est constante. D'où $\\mathcal{F}f = 0$, ce qui implique par injectivité de la TF que $f = 0$."},{"id":"4","type":"question_fermee","enonce":"Si $f \\in L^1(\\mathbb{R}) \\cup L^2(\\mathbb{R})$ est une fonction continue, alors sa transformée de Fourier est continue.","choix":["VRAI","FAUX"],"reponse":1,"explication":"FAUX. D'une manière assez générale, la TF échange des propriétés de régularité, telle la continuité, avec des propriétés de décroissance en $\\pm\\infty$. Un tel énoncé est donc suspect.\nOn note $f = \\bar{\\mathcal{F}}\\mathbb{1}_{[0,1]}$. C'est une fonction continue car elle s'écrit comme la TF inverse d'une fonction $L^1$. C'est de plus une fonction $L^2$ car $\\mathbb{1}_{[0,1]}$ l'est et $\\bar{\\mathcal{F}}$ envoie $L^2(\\mathbb{R})$ dans lui-même. On a $\\mathcal{F}f = \\mathbb{1}_{[0,1]}$, ce qui donne un contre-exemple."},{"id":"5","type":"question_fermee","enonce":"La fonction caractéristique d'une variable aléatoire $X$ de loi uniforme sur $\\{0,1,\\dots,n-1\\}$ est\n$$\\varphi_X(t) = \\frac{1 - e^{int}}{n(1 - e^{it})}$$\npour tout $t \\in \\mathbb{R} \\setminus 2\\pi\\mathbb{Z}$.","choix":["VRAI","FAUX"],"reponse":0,"explication":"VRAI. Pour tout $t \\in \\mathbb{R}$, une application du théorème de transfert donne\n$$\\varphi_X(t) = \\mathbb{E}(e^{itX}) = \\sum_{k=0}^{n-1} \\mathbb{P}(X=k) e^{ikt} = \\frac{1}{n}\\sum_{k=0}^{n-1} e^{ikt}.$$\nLe reste découle d'un calcul connu sur les sommes géométriques."},{"id":"6","type":"question_fermee","enonce":"La fonction caractéristique d'une variable aléatoire réelle tend vers $0$ en $\\pm\\infty$.","choix":["VRAI","FAUX"],"reponse":1,"explication":"FAUX. Pour un contre-exemple, on choisit la v.a. $X = 0$, pour laquelle $\\varphi_X(t) = \\mathbb{E}(e^{itX}) = \\mathbb{E}(1) = 1$ pour tout $t \\in \\mathbb{R}$."},{"id":"7","type":"question_fermee","enonce":"Si $f \\in L^1(\\mathbb{R})$ est une fonction paire, sa transformée de Fourier l'est aussi.","choix":["VRAI","FAUX"],"reponse":0,"explication":"VRAI. (L'énoncé est également vrai pour $f \\in L^2(\\mathbb{R})$ mais les propriétés de la TF ont été énoncées dans le cours dans le cadre $L^1$). De manière générale, pour une fonction quelconque $f \\in L^1$, la TF de la fonction $g : x \\mapsto f(-x)$ est la fonction $y \\mapsto \\mathcal{F}f(-y)$. Donc si $f$ est paire, de l'égalité $f = g$, on déduit $\\mathcal{F}f(y) = \\mathcal{F}f(-y)$ pour tout $y \\in \\mathbb{R}$."},{"id":"8","type":"question_fermee","enonce":"Le produit de convolution de deux fonctions dans $L^2(\\mathbb{R})$ est dans $L^\\infty(\\mathbb{R})$.","choix":["VRAI","FAUX"],"reponse":0,"explication":"VRAI. Cela découle de l'inégalité de Cauchy-Schwarz (qui garantit au passage que les fonctions sont convolables en tout $x \\in \\mathbb{R}$). Pour tout $x \\in \\mathbb{R}$, on a\n$$|f * g(x)| = \\left| \\int_{\\mathbb{R}} f(t)g(x-t)\\,\\mathrm{d}t \\right| \\leqslant \\left(\\int f(t)^2\\,\\mathrm{d}t\\right)^{1/2} \\left(\\int g(x-t)^2\\,\\mathrm{d}t\\right)^{1/2} = \\|f\\|_2 \\|g\\|_2.$$\nDonc $\\|f*g\\|_\\infty \\leqslant \\|f\\|_2 \\|g\\|_2$."}]};
 let QCMS = [], qcmEtat = "chargement";   /* qcmEtat : "chargement" | "ok" */
 const qcmDone = new Set();   /* ids des QCM complétés */
@@ -710,8 +746,12 @@ const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase
 const xpHTML = k => {
   if (DEFAUT.includes(k.nom)) return "";
   const v = xp[k.nom] || 0;
+  if (v >= XP_MAX) return `<div class="lvl" title="Carte évoluée : XP max (${XP_MAX} / ${XP_MAX})">LVL. 1</div>`;   /* XP max : la barre laisse la place au niveau */
   return `<div class="xp" role="progressbar" aria-label="XP" aria-valuemin="0" aria-valuemax="${XP_MAX}" aria-valuenow="${v}" title="${v} / ${XP_MAX} XP"><i style="width:${v / XP_MAX * 100}%"></i></div>`;
 };
+/* étincelles d’une carte évoluée : [x %, y %, délai s] */
+const SPARKS = [[12, 9, 0], [86, 7, .8], [92, 46, 1.5], [7, 58, .4], [80, 90, 1.2], [22, 93, 1.9]].map(([x, y, d]) => `<i class="spk" style="--x:${x}%;--y:${y}%;--d:${d}s"></i>`).join("");
+const estEvoluee = k => !DEFAUT.includes(k.nom) && (xp[k.nom] || 0) >= XP_MAX;
 const cardHTML = (k, i = 0, show = false) => {
   const r = RARETES[k.r], u = UNIVERS[k.u], len = k.icone.length;
   const masked = !show && stateOf(k) === "ready";   /* découverte mais verrouillée : ni nom ni description */
@@ -720,8 +760,8 @@ const cardHTML = (k, i = 0, show = false) => {
       <span class="qi"><b>${k.qi}</b> QI</span>
       <div class="art l${len <= 2 ? 1 : len <= 3 ? 2 : len <= 5 ? 3 : len <= 6 ? 4 : 5}">${k.icone}</div>
     </div></article>`;
-  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">🔒</span>`}${!show && stateOf(k) !== "none" && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
-    <div class="in">
+  return `<article class="card${show || unlocked.has(k.nom) ? "" : " locked"}${estEvoluee(k) ? " evo" : ""}" data-s="${show ? "open" : stateOf(k)}" data-r="${k.r}" style="--r:${r.color};--u:${u.color};--i:${i}" data-n="${k.nom}" tabindex="0">${show || ["open", "none"].includes(stateOf(k)) ? "" : `<span class="lk">🔒</span>`}${!show && stateOf(k) !== "none" && copies[k.nom] > 1 ? `<span class="cp">×${copies[k.nom]}</span>` : ""}
+    ${estEvoluee(k) ? SPARKS : ""}<div class="in">
       <div class="top"><h3>${k.nom}</h3><span class="qi"><b>${k.qi}</b> QI</span></div>
       <div class="art l${k.icone.length <= 2 ? 1 : k.icone.length <= 3 ? 2 : k.icone.length <= 5 ? 3 : 4}">${k.icone}</div>
       <div class="meta"><span>${r.label}</span><span>${u.nom}</span></div>
@@ -1337,6 +1377,15 @@ let cur = null;
 const PRELAB = { open: "débloquée", ready: "quiz disponible", locked: "verrouillée", none: "non découverte" };
 const CHIP = { open: "Débloquée", ready: "Découverte · quiz disponible", locked: "Verrouillée", none: "Non découverte · prérequis manquants" };
 
+/* TEMPORAIRE : bouton de test de l’aperçu d’une carte (cartes par défaut exclues) ; voir la liste en tête du script */
+const boutonTestXP = k => MODE_TEST && !DEFAUT.includes(k.nom)
+  ? `<button class="btn ghost" data-act="xpmax" title="TEMPORAIRE : ${(xp[k.nom] || 0) >= XP_MAX ? "remet l’XP de cette carte à 0" : "met l’XP de cette carte au maximum"}">${(xp[k.nom] || 0) >= XP_MAX ? "↺ XP à 0 (test)" : "⚡ XP max (test)"}</button>` : "";
+function testXP(k) {   /* TEMPORAIRE */
+  if (!MODE_TEST || DEFAUT.includes(k.nom)) return;
+  const max = (xp[k.nom] || 0) >= XP_MAX; xp[k.nom] = max ? 0 : XP_MAX;
+  storage.save(); refreshAll();
+  $("#stage").innerHTML = flipHTML(k, false); $("#side").innerHTML = sideHTML(k); replay(); sfx(max ? "close" : "win");
+}
 function sideHTML(k, note = "") {
   const st = stateOf(k), r = RARETES[k.r], n = copies[k.nom] || 0;
   const rows = k.pre.map(p => { const s = stateOf(BY[p]), ok = s === "open";
@@ -1345,7 +1394,7 @@ function sideHTML(k, note = "") {
     : st === "ready" ? `<button class="btn" data-act="quiz">Passer le quiz</button><p class="mut">5 questions · une seule erreur et le quiz s’arrête</p>`
     : `<p class="mut">Carte non découverte : débloque d’abord tous ses prérequis (✗ ci-dessus) pour la découvrir et passer son quiz.</p>`;
   return `${note ? `<p class="note">${note}</p>` : ""}${st === "open" ? `<h3>${k.nom}</h3>` : ""}<p class="mut">${UNIVERS[k.u].nom} · ${r.label} · ${k.qi} QI</p>
-    <p><span class="chip s-${st}">${CHIP[st]}</span>${n > 1 ? ` <span class="chip">×${n}</span>` : ""}</p><h4>Prérequis</h4>${rows || `<p class="mut">Aucun prérequis.</p>`}<div class="act">${act}</div>`;
+    <p><span class="chip s-${st}">${CHIP[st]}</span>${n > 1 ? ` <span class="chip">×${n}</span>` : ""}</p><h4>Prérequis</h4>${rows || `<p class="mut">Aucun prérequis.</p>`}<div class="act">${act}${boutonTestXP(k)}</div>`;
 }
 function openCard(nom) {
   const k = BY[nom]; if (!k) return;
@@ -1369,7 +1418,7 @@ function showQ() {
   tex($("#side"));
 }
 /* Joue la vidéo en plein écran ; se termine à la fin, sur « Passer », ou tout de suite si la lecture échoue.
-   Temporaire : une seule vidéo pour toutes les cartes. Doit être appelée directement depuis un clic (son autorisé). */
+   TEMPORAIRE : une seule vidéo pour toutes les cartes. Doit être appelée directement depuis un clic (son autorisé). */
 const walk = $("#walk"), walkVid = $("#walkVid");
 let finWalk = null, tWalk = 0, rafWalk = 0;
 const walkInfo = $("#walkInfo");
@@ -1486,6 +1535,7 @@ function endQuiz() {
 $("#side").addEventListener("click", async e => {
   const b = e.target.closest("button, a"); if (!b) return;
   if (b.dataset.go) return openCard(b.dataset.go);
+  if (b.dataset.act === "xpmax") return testXP(cur);
   if (b.dataset.act === "quiz") return startQuiz(cur);
   if (b.dataset.act === "close") return closeCard();
   if (b.dataset.j === undefined) return;
@@ -1512,7 +1562,7 @@ document.addEventListener("keydown", e => {
 $("#close").addEventListener("click", closeCard);
 modal.addEventListener("click", e => { if (!e.composedPath().some(n => n.matches?.(".flipper, .side, #close"))) closeCard(); });   /* composedPath : le bouton cliqué a pu être retiré du DOM entre-temps */
 
-/* ---------- Spin (temporaire, pour tester le stockage) ---------- */
+/* ---------- Spin (TEMPORAIRE, pour tester le stockage ; page cachée) ---------- */
 const spin = { busy: false, cards: [], last: [] };
 /* Le retournement dure 1 s avec la courbe cubic-bezier(.2,.8,.2,1) : la rotation atteint 90° (la face apparaît) après ~0,13 s ;
    il démarre ~0,035 s après l’affichage (2 images). Sons et effets sont calés sur cet instant. */
