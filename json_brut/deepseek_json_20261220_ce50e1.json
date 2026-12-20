@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "source": "Quizz Bouafia 9_2023.pdf",
+    "remarques": [
+      "Q1 : « Pour tout fonction borélienne bornée » recopié tel quel.",
+      "Q2 : « ne sont pas vérifiés » recopié tel quel.",
+      "Q5 : « la loi de X_n est donné » recopié tel quel.",
+      "Q7 : « Cauchy-Schwatz » recopié tel quel.",
+      "Aucune image."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soit \\((\\nu_{n})\\) une suite de mesures de probabilité sur \\(\\mathbb{R}\\) (muni de la tribu borélienne) convergeant faiblement vers une mesure de probabilité \\(\\nu\\). Pour tout fonction borélienne bornée \\(h\\colon \\mathbb{R}\\to \\mathbb{R}\\), on a\n\\[\n\\lim _ {n \\to \\infty} \\int h \\mathrm{d} \\nu_ {n} = \\int h \\mathrm{d} \\nu\n\\]",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. La conclusion serait vraie si on avait imposé h continue et bornée.\nPour un contre-exemple, on considère la suite de mesures de Dirac \\(\\delta_{1/n}\\) en \\(1/n\\), où \\(n\\) parcourt \\(\\mathbb{N}^*\\). On a vu en CM qu'elle tend faiblement vers la mesure de Dirac \\(\\delta_0\\) en 0. Or, pour \\(h = \\mathbb{1}_{]0,\\infty[}\\), on a\n\\[\n\\int h \\mathrm{d} \\delta_ {1 / n} = 1 \\text {pour tout} n \\geqslant 1\n\\]\nmais\n\\[\n\\int h \\mathrm{d} \\delta_ {0} = 0.\n\\]"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X_{1}, X_{2}, \\ldots\\) une suite de variables aléatoires indépendantes, toutes de loi de densité\n\\[\nf \\colon x \\mapsto \\frac {1}{\\pi (1 + x ^ {2})}\n\\]\nOn peut appliquer la loi forte des grands nombres à cette suite et en déduire que la suite\n\\[\n\\left(\\frac {X _ {1} + \\cdots + X _ {n}}{n}\\right) _ {n \\geqslant 1}\n\\]\nconverge presque sûrement.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Par le théorème de transfert,\n\\[\n\\mathbb {E} (| X _ {1} |) = \\int | x | \\frac {1}{\\pi (1 + x ^ {2})} \\mathrm{d} \\lambda (x) = \\infty\n\\]\ndonc les \\(X_{k}\\) ne sont pas dans \\(L^{1}\\). Les hypothèses de la loi forte des grands nombres ne sont pas vérifiés dans ce cas."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Si une suite de variables aléatoires  \\( (X_{n}) \\)  converge vers une variable aléatoire au sens  \\( L^{2} \\) , alors la convergence a également lieu en probabilité.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir cours."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Si une suite de variables aléatoires \\((X_{n})\\) converge vers une variable aléatoire au sens \\(L^2\\), alors la convergence a également lieu au sens \\(L^1\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. L'inégalité de Cauchy-Schwarz\n\\[\n\\mathbb {E} (| X |) \\leqslant \\mathbb {E} (X ^ {2}) ^ {1 / 2}\n\\]\ntraduit la continuité de l'application d'inclusion \\(L^2(\\Omega) \\to L^1(\\Omega)\\). Par conséquent, le résultat est vrai."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Soit  \\( (X_{n}) \\)  une suite de variables aléatoires réelles. On suppose que, pour tout n, la loi de  \\( X_{n} \\)  est donné par  \\( \\mathbb{P}(X_{n}=1)=p_{n} \\)  et  \\( \\mathbb{P}(X_{n}=0)=1-p_{n} \\) , où  \\( (p_{n}) \\)  est une suite à termes dans [0,1] qui tend vers 0. Alors  \\( X_{n} \\)  converge en probabilité vers 0.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Soit \\(\\varepsilon > 0\\). Dans le cas où, en plus, \\(\\varepsilon < 1\\), on a, pour tout \\(n\\),\n\\[\n\\mathbb {P} \\left(| X _ {n} | > \\varepsilon\\right) = \\mathbb {P} (X _ {n} = 1) = p _ {n}\n\\]\nd'où la limite \\(\\lim \\mathbb{P}(|X_n| > \\varepsilon) = 0\\).\nLe cas \\(\\varepsilon \\geqslant 1\\) est encore plus simple à traiter.\nNote : la convergence presque sûre peut être mise en défaut dans certains cas particuliers (dépendant de la vitesse de convergence des \\(p_n\\) vers 0 et de la loi du processus \\((X_n)\\))."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soit  \\( (X_{n}) \\)  une suite de variables aléatoires réelles gaussiennes. On note  \\( \\mu_{n}=\\mathbb{E}(X_{n}) \\)  et  \\( \\sigma_{n}^{2}=\\operatorname{Var}X_{n} \\) , et on suppose que les suites  \\( (\\mu_{n}) \\)  et  \\( (\\sigma_{n}^{2}) \\)  convergent respectivement vers des valeurs  \\( \\mu \\)  et  \\( \\sigma^{2} \\) . Alors  \\( (X_{n}) \\)  converge en loi vers une v.a. gaussienne de paramètres  \\( \\mu \\)  et  \\( \\sigma^{2} \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir Livret d'exercices, question B.XI.2."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Si une suite de variables aléatoires réelles \\((X_{n})\\) converge vers une v.a. \\(X\\) au sens \\(L^2\\), alors \\(\\lim \\operatorname{Var} X_n = \\operatorname{Var} X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Cela revient à montrer que l'application \\(\\operatorname{Var}: L^2(\\Omega) \\to \\mathbb{R}\\) est continue. Elle vérifie\n\\[\n\\mathrm{Var} X = \\mathbb {E} (X ^ {2}) - \\mathbb {E} (X) ^ {2}\n\\]\npour tout \\(X \\in L^{2}(\\Omega)\\). Or \\(\\mathbb{E}(X^{2}) = \\|X\\|_{2}^{2}\\) dépend continûment de \\(X\\), et le deuxième terme fait intervenir l'espérance \\(\\mathbb{E}(X)\\), or \\(\\mathbb{E}: L^{2}(\\Omega) \\to \\mathbb{R}\\) est clairement une forme linéaire, et elle est continue par l'inégalité de Cauchy-Schwatz, garantissant\n\\[\n| \\mathbb {E} (X) | \\leqslant \\| X \\| _ {2}\n\\]\npour tout \\(X\\in L^{2}(\\Omega)\\)"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Une suite \\((X_{n})\\) de v.a. réelles converge vers \\(X\\) en probabilité lorsque\n\\[\n\\forall \\varepsilon > 0, \\qquad \\lim _ {n \\to \\infty} \\mathbb {P} (| X _ {n} - X | > \\varepsilon) = 0\n\\]",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est la définition de la convergence en probabilité."
+    }
+  ]
+}

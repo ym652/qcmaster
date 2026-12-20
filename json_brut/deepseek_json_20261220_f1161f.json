@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "source": "Quizz Bouafia 2_2023.pdf",
+    "remarques": [
+      "Q2 : l'indicatrice est écrite \\(1_{\\mathbb{R}\\setminus\\mathbb{Q}}\\) dans le PDF ; elle est transcrite en \\(\\mathbb{1}_{\\mathbb{R}\\setminus\\mathbb{Q}}\\) selon la consigne sur les indicatrices.",
+      "Q9 : la correction contient « parties \\(A_{k}\\) de mesure finies » ; coquille recopiée.",
+      "Aucune image."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Tout borélien de \\(\\mathbb{R}\\) peut s'écrire comme union dénombrable d'ouverts de \\(\\mathbb{R}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Tout d'abord, une union (même indénombrable) d'ouverts est un ouvert. Si l'énoncé était vrai, les seuls boréliens de R seraient les ouverts. Or les contre-exemples abondent. On a par exemple vu que Q est un borélien, qui n'est pas ouvert (car tout intervalle ouvert de R contient au moins un nombre irrationnel)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "La fonction indicatrice de \\(\\mathbb{R} \\setminus \\mathbb{Q}\\) est borélienne.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. En effet, \\(\\mathbb{Q}\\) est borélien (union dénombrable de singletons) donc son complémentaire l'est aussi. Il suit que \\(\\mathbb{1}_{\\mathbb{R} \\setminus \\mathbb{Q}}\\) est borélienne (voir Proposition 4, slides du troisième cours)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Tout fermé de \\(\\mathbb{R}\\) est borélien.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Soit \\(F \\subseteq \\mathbb{R}\\) un fermé. Comme \\(\\mathbb{R} \\setminus F\\) est ouvert, il appartient à la tribu borélienne \\(\\mathcal{B}(\\mathbb{R})\\). Par stabilité par passage au complémentaire, \\(F \\in \\mathcal{B}(\\mathbb{R})\\)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Si \\(\\mathcal{T}_1\\) et \\(\\mathcal{T}_2\\) sont deux tribus sur un même ensemble \\(X\\), alors \\(\\mathcal{T}_1 \\cap \\mathcal{T}_2\\) est une tribu sur \\(X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. On vérifie les trois points :\n— Tout d'abord, \\(\\emptyset\\) et \\(X\\) appartiennent à \\(\\mathcal{T}_1\\) et \\(\\mathcal{T}_2\\), donc à \\(\\mathcal{T}_1 \\cap \\mathcal{T}_2\\).\n— Stabilité par passage au complémentaire : soit \\(A \\in \\mathcal{T}_1 \\cap \\mathcal{T}_2\\). Alors \\(A \\in \\mathcal{T}_1\\), mais comme \\(\\mathcal{T}_1\\) est une tribu, on en déduit que \\(X \\setminus A \\in \\mathcal{T}_1\\). De même, \\(X \\setminus A \\in \\mathcal{T}_2\\). Par conséquent, le complémentaire \\(X \\setminus A\\) est dans \\(\\mathcal{T}_1 \\cap \\mathcal{T}_2\\).\n— Stabilité par union dénombrable : si \\(A_0, A_1, \\ldots\\) est une suite d'éléments de \\(\\mathcal{T}_1 \\cap \\mathcal{T}_2\\), alors comme tous les \\(A_k\\) sont en particulier membres de la tribu \\(\\mathcal{T}_1\\), on a \\(\\bigcup_{k=0}^{\\infty} A_k \\in \\mathcal{T}_1\\) (stabilité par union dénombrable dans \\(\\mathcal{T}_1\\)). De même, on montre que \\(\\bigcup_{k=0}^{\\infty} A_k \\in \\mathcal{T}_2\\). Donc \\(\\bigcup_{k=0}^{\\infty} A_k \\in \\mathcal{T}_1 \\cap \\mathcal{T}_2\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Si \\(\\mathcal{T}_1\\) et \\(\\mathcal{T}_2\\) sont deux tribus sur un même ensemble \\(X\\), alors \\(\\mathcal{T}_1 \\cup \\mathcal{T}_2\\) est une tribu sur \\(X\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Considérons le contre-exemple suivant :\n\\[\nX = \\{1, 2, 3 \\}\n\\]\n\\[\n\\mathscr {T} _ {1} = \\{\\emptyset , \\{1 \\}, \\{2, 3 \\}, X \\}\n\\]\n\\[\n\\mathscr {T} _ {2} = \\{\\emptyset , \\{1, 2 \\}, \\{3 \\}, X \\}\n\\]\nLa collection \\(\\mathcal{T}_1 \\cup \\mathcal{T}_2\\) contient les ensembles \\(\\{1\\}\\) et \\(\\{3\\}\\), mais pas \\(\\{1,3\\}\\). Elle n'est donc pas stable par union finie et ne peut pas être une tribu."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Si \\(\\mu\\) est une mesure sur \\((X,\\mathcal{T})\\), alors \\(\\mu (A\\cup B) = \\mu (A) + \\mu (B)\\) pour toutes parties mesurables \\(A,B\\in \\mathcal{T}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Il manque l'hypothèse que \\(A\\) et \\(B\\) soient disjoints.\nPour un contre-exemple, on prend un mesure quelconque non nulle \\(\\mu\\), on choisit une partie mesurable \\(A\\) telle que \\(\\mu(A) > 0\\) et on choisit \\(B = A\\)."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soit \\(\\mu\\) une mesure sur \\(\\mathbb{R}\\) munie de sa tribu borélienne \\(\\mathcal{B}(\\mathbb{R})\\) telle que \\(\\mu(\\{x\\}) = 0\\) pour tout réel \\(x\\). Alors \\(\\mu = 0\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. On a vu en cours qu'il existe des mesures boréliennes qui sont diffuses mais non nulles. La mesure de Lebesgue en est un exemple."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Si \\(\\mu, \\nu\\) sont deux mesures sur un espace mesurable \\((X, \\mathcal{T})\\), alors \\(\\mu + \\nu: \\mathcal{T} \\to [0, \\infty]\\) est une mesure.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI.\n— On vérifie d'abord que  \\( (\\mu + \\nu)(\\emptyset) = \\mu(\\emptyset) + \\nu(\\emptyset) = 0 \\) .\n— Pour toute suite \\(A_0, A_1, \\ldots\\) de parties mesurables, on a\n\\[\n(\\mu + \\nu) \\left(\\bigcup_ {k = 0} ^ {\\infty} A _ {k}\\right) = \\mu \\left(\\bigcup_ {k = 0} ^ {\\infty} A _ {k}\\right) + \\nu \\left(\\bigcup_ {k = 0} ^ {\\infty} A _ {k}\\right) = \\sum_ {k = 0} ^ {\\infty} \\mu (A _ {k}) + \\sum_ {k = 0} ^ {\\infty} \\nu (A _ {k}) = \\sum_ {k = 0} ^ {\\infty} (\\mu + \\nu) (A _ {k})\n\\]"
+    },
+    {
+      "id": "9",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X\\) un ensemble, muni de sa tribu des parties \\(\\mathcal{P}(X)\\). La mesure de comptage sur \\(X\\) est \\(\\sigma\\)-finie.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, prenons le cas où \\(X\\) est indénombrable. Si la mesure de comptage était \\(\\sigma\\)-finie, l'on pourrait décomposer\n\\[\nX = \\bigcup_ {k = 0} ^ {\\infty} A _ {k}\n\\]\ncomme union dénombrable de parties \\(A_{k}\\) de mesure finies, c'est-à-dire que les \\(A_{k}\\) sont finies. Or une union dénombrable de parties finies est dénombrable."
+    },
+    {
+      "id": "10",
+      "type": "question_fermee",
+      "enonce": "Soit \\((X,\\mathcal{T})\\) un espace mesurable. L'application \\(\\mu \\colon \\mathcal{T}\\to [0,\\infty ]\\) définie par\n\\[\n\\forall A \\in \\mathcal {T}, \\qquad \\mu (A) = \\left\\{ \\begin{array}{l l} 0 & \\text {si} A = \\emptyset \\\\ \\infty & \\text {si} A \\neq \\emptyset \\end{array} \\right.\n\\]\nest une mesure.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Par hypothèse, on a bien \\(\\mu(\\emptyset) = 0\\). Soit \\(A_0, A_1, \\ldots\\) une suite de parties mesurables. Si tous les \\(A_k\\) sont vides, alors\n\\[\n\\mu \\left(\\bigcup_ {k = 0} ^ {\\infty} A _ {k}\\right) = \\sum_ {k = 0} ^ {\\infty} \\mu (A _ {k}) = 0\n\\]\nSi l'un des \\(A_{k}\\) est non vide, alors\n\\[\n\\mu \\left(\\bigcup_ {k = 0} ^ {\\infty} A _ {k}\\right) = \\sum_ {k = 0} ^ {\\infty} \\mu (A _ {k}) = \\infty\n\\]\nDans tous les cas, on a bien vérifié la σ-additivité."
+    }
+  ]
+}

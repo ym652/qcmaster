@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "source": "Quizz Bouafia 1_2023.pdf",
+    "remarques": [
+      "Q3 : la phrase « aucune sous-suite (e_n) ne converge » est recopiée telle quelle ; elle semble devoir être lue « aucune sous-suite de (e_n) ne converge ».",
+      "Q8 : la phrase « dont la décomposition dans la base de Hilbert (e_n) donne une série non absolument convergente » est recopiée telle quelle.",
+      "Aucune image."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Toute suite de Cauchy \\((x_{n})\\) d'un espace métrique \\(X\\) est bornée (c'est-à-dire qu'il existe une boule \\(B\\) de \\(X\\) telle que \\(x_{n} \\in B\\) pour tout entier \\(n\\)).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Comme \\((x_{n})\\) est de Cauchy, il existe un rang \\(N\\) à partir duquel\n\\[\n\\forall n, m \\geqslant N, \\qquad d (x _ {n}, x _ {m}) <   1\n\\]\nEn particulier, tous les \\(x_{n}\\), pour \\(n \\geqslant N\\), sont dans la boule ouverte \\(B(x_{N}, 1)\\). On élargit ensuite le rayon de cette boule pour y faire rentrer les premiers termes de la suite : on note\n\\[\n\\rho = \\max \\left\\{d (x _ {N}, x _ {n}): n = 0, \\dots , N - 1 \\right\\} + 1\n\\]\net on remarque que \\(x_{n}\\in B(x_{N},\\rho)\\) pour tout \\(n\\in \\mathbb{N}\\)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Tout espace métrique complet est compact.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. L'espace métrique \\(\\mathbb{R}\\) (avec sa métrique standard) constitue un contre-exemple à cette assertion."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Toute partie fermée bornée d'un espace métrique est compacte.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. On rappelle le contre-exemple suivant, vu en amphi. On note \\(\\ell^2 (\\mathbb{N})\\) l'espace vectoriel des suites de carré sommable, muni de la norme\n\\[\n\\| x \\| _ {2} = \\left(\\sum_ {n = 0} ^ {\\infty} x _ {n} ^ {2}\\right) ^ {1 / 2}, \\qquad \\text {pour} x \\in \\ell^ {2} (\\mathbb {N})\n\\]\nPour tout \\(n \\in \\mathbb{N}\\), on note \\(e_n\\) la suite dont le \\(m\\)-ième terme est\n\\[\n(e _ {n}) _ {m} = \\left\\{ \\begin{array}{l l} 1 \\text {si} n = m \\\\ 0 \\text {si} n \\neq m \\end{array} \\right. \\quad \\text {pour tout} m \\in \\mathbb {N}\n\\]\nClairement, les \\(e_n\\) appartiennent à la boule unité fermée de \\(\\ell^2(\\mathbb{N})\\). Or, pour tous entiers distincts \\(n \\neq n'\\), on a \\(\\|e_n - e_{n'}\\|_2 = \\sqrt{2}\\), ce qui interdit à toute suite extraite de \\((e_n)\\) d'être une suite de Cauchy. Par conséquent, aucune sous-suite \\((e_n)\\) ne converge et la boule unité fermée de \\(\\ell^2(\\mathbb{N})\\), bien qu'elle soit fermée et bornée, n'est pas compacte."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X\\) un ensemble, que l'on munit de la distance discrète définie par\n\\[\n\\forall (x, y) \\in X ^ {2}, \\qquad d (x, y) = \\left\\{ \\begin{array}{l l} 0 & \\text {si} x = y \\\\ 1 & \\text {sinon} \\end{array} \\right.\n\\]\nTout sous-ensemble de \\(X\\) est ouvert.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Pour tout \\(x \\in X\\), le singleton \\(\\{x\\}\\) est la boule ouverte centrée en \\(x\\) de rayon \\(1/2\\), il est donc ouvert. Si maintenant, \\(A\\) est une partie quelconque de \\(X\\), alors on peut écrire \\(A\\) comme la réunion d'ouverts\n\\[\nA = \\bigcup_ {x \\in A} \\{x \\}\n\\]\nce qui implique que \\(A\\) est ouvert.\nNote : étant donné un ensemble X, la topologie  \\( \\mathcal{P}(X) \\)  qui fait de chaque sous-ensemble de X un ouvert est appelée topologie discrète. Le raisonnement précédent montre qu'elle dérive d'une métrique : on dit que la topologie discrète est métrisable."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Toute partie compacte d'un espace métrique est fermée.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Soit \\(K\\) une partie compacte d'un espace métrique \\(X\\). Notons \\((x_{n})\\) une suite à terme dans \\(K\\), qui converge vers \\(x \\in X\\). Comme \\(K\\) est compacte, \\((x_{n})\\) admet une sous-suite \\((x_{n_k})\\) convergeant vers un point \\(y \\in K\\). Par unicité de la limite, \\(x = y\\), donc \\(x \\in K\\), ce qui montre que \\(K\\) est fermé."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "L'espace vectoriel \\( C([0,1]) \\) des fonctions continues sur [0,1], à valeurs réelles, muni de la norme \\( \\| \\cdot \\|_{\\infty} \\) est complet.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir TD1, Question E. 1.3.3."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Toute base de Hilbert d'un espace de Hilbert est une famille génératrice.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Reprenons l'exemple de l'espace \\(\\ell^2(\\mathbb{N})\\), dont une base de Hilbert est \\((e_n)\\). L'espace engendré par \\((e_n)\\) est l'espace des suites stationnaires de limite nulle, qui forme un sous-espace strict de \\(\\ell^2(\\mathbb{N})\\)."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soient \\(X\\) un espace de Hilbert et \\((e_n)_{n\\in \\mathbb{N}}\\) une base de Hilbert de \\(X\\). Pour tout \\(x\\in X\\), la série\n\\[\nx = \\sum_ {n = 0} ^ {\\infty} \\langle x, e _ {n} \\rangle e _ {n}\n\\]\nest absolument convergente.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Un contre-exemple est donné par le vecteur\n\\[\nx = \\sum_ {n = 0} ^ {\\infty} \\frac {e _ {n}}{n + 1}\n\\]\ndont la décomposition dans la base de Hilbert  \\( (e_{n}) \\)  donne une série non absolument convergente. Notons que la série précédente converge, car la suite  \\( (S_{n}) \\)  des sommes partielles\n\\[\nS _ {n} = \\sum_ {k = 0} ^ {n} \\frac {e _ {k}}{k + 1}, \\qquad n \\geqslant 0\n\\]\nest de Cauchy dans l'espace complet \\(X\\). En effet, pour un \\(\\varepsilon > 0\\) donné, il existe un rang \\(N\\) tel que\n\\[\n\\sum_ {k = N + 1} ^ {\\infty} \\left(\\frac {1}{k + 1}\\right) ^ {2} <   \\varepsilon^ {2}\n\\]\nPour deux entiers quelconques \\(n, m \\geqslant N\\) (disons \\(m \\geqslant n\\) sans perte de généralité), on a\n\\[\n\\| S _ {m} - S _ {n} \\| = \\left\\| \\sum_ {k = n + 1} ^ {m} \\frac {e _ {k}}{k + 1} \\right\\| = \\sqrt {\\sum_ {k = n + 1} ^ {m} \\left(\\frac {1}{k + 1}\\right) ^ {2}} <   \\varepsilon\n\\]"
+    },
+    {
+      "id": "9",
+      "type": "question_fermee",
+      "enonce": "Si \\( u \\) est une forme linéaire continue sur un espace de Hilbert \\( X \\), alors il existe un vecteur \\( a \\in X \\) tel que \\( u(x) = \\langle x, a \\rangle \\) pour tout \\( x \\in X \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est le théorème de représentation de Riesz."
+    },
+    {
+      "id": "10",
+      "type": "question_fermee",
+      "enonce": "Si \\(F\\) est un sous-espace vectoriel fermé d'un espace de Hilbert \\(X\\), alors \\(F\\) et son orthogonal \\(F^{\\perp}\\) sont supplémentaires.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est un résultat de cours (projection orthogonale sur un sous-espace vectoriel fermé)."
+    }
+  ]
+}

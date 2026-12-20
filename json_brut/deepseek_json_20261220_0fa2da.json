@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "source": "Quizz Bouafia 5_2023.pdf",
+    "remarques": [
+      "Q1 : l'énoncé écrit « \\mu([-\\infty, t]) = \\mu([-\\infty, t]) » ; il y a probablement une coquille (\\nu au lieu de \\mu à droite), recopiée telle quelle.",
+      "Q2 : « constant égale à 1 » recopié tel quel.",
+      "Q5 : « le densité » et « 21_{[0,1/2]} » recopiés ; l'indicatrice est transcrite en \\mathbb{1} conformément à la consigne.",
+      "Q6 : la densité est écrite « f \\colon \\frac {1}{x ^ {2}} \\mathbb {1} _ {[ 1, \\infty [} (x) » sans « x \\mapsto », recopié tel quel.",
+      "Q8 : la phrase « On conclut que le théorème 10... » est recopiée telle quelle.",
+      "Aucune image."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soient \\(\\mu, \\nu\\) deux mesures sur \\((\\mathbb{R}, \\mathcal{B}(\\mathbb{R}))\\) telles que \\(\\mu([-\\infty, t]) = \\mu([-\\infty, t])\\) pour tout \\(t \\in \\mathbb{R}\\). Alors \\(\\mu = \\nu\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La collection des intervalles\n\\( \\{]}-\\infty, t] : t \\in \\mathbb{R}\\} \\)\nengendre la tribu borélienne \\( \\mathcal{B}(\\mathbb{R}) \\), et est stable par intersection. Cela implique (voir transparents du cours « Probabilités », Proposition 1) que \\( \\mu = \\nu \\). Ceci est à la base du fait qu'une loi de probabilité sur \\( (\\mathbb{R}, \\mathcal{B}(\\mathbb{R})) \\) est caractérisée par sa fonction de répartition."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X \\in L^{2}(\\Omega)\\) une variable aléatoire réelle de variance nulle. Alors \\(X = 0\\) presque sûrement.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, on choisit \\(X\\) constant égale à 1."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Soit \\(X\\) une variable aléatoire réelle dont la loi est diffuse. Alors la fonction de répartition de \\(X\\), qui envoie \\(t \\in \\mathbb{R}\\) sur \\(\\mathbb{P}(X \\leqslant t)\\), est continue.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La fonction de répartition de \\(X\\) est continue à droite en tout point, comme toute fonction de répartition. Dû à l'absence d'atomes de la loi \\(P_X\\) de \\(X\\), elle est également continue à gauche en tout point, voir Proposition 2, transparents du cours de Probabilités."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "La densité de la loi uniforme sur \\([a, b]\\) (où \\(a < b\\)) est \\(\\mathbb{1}_{[a, b]}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. La fonction \\(\\mathbb{1}_{[a,b]}\\) est d'intégrale sur \\(\\mathbb{R}\\) égale à \\(b - a\\), ce qui est en général différent de 1. Pour rappel, la densité de la loi uniforme sur \\([a,b]\\) est \\((b - a)^{-1}\\mathbb{1}_{[a,b]}\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Toute densité de probabilité \\(f: \\mathbb{R} \\to \\mathbb{R}^{+}\\) vérifie \\(f(x) \\leqslant 1\\) pour \\(\\lambda\\)-presque tout \\(x \\in \\mathbb{R}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Un contre-exemple (parmi tant d'autres) est donné par le densité de probabilité de la loi uniforme sur \\([0,1/2]\\), qui est égale à \\(2\\mathbb{1}_{[0,1/2]}\\)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Si une variable aléatoire réelle \\(X\\) admet une densité, alors \\(X\\) est intégrable.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, on considère une variable aléatoire X, à valeurs positives, de densité\n\\[\nf \\colon \\frac {1}{x ^ {2}} \\mathbb {1} _ {[ 1, \\infty [} (x)\n\\]\nOn vérifie sans peine que \\(\\int_{-\\infty}^{\\infty}f(x)\\mathrm{d}\\lambda (x) = 1\\). Par le théorème de transfert,\n\\[\n\\int X \\mathrm{d} \\mathbb {P} = \\int_ {1} ^ {\\infty} x \\frac {1}{x ^ {2}} \\mathrm{d} \\lambda (x) = \\infty\n\\]\ndonc \\(X\\) n'est pas intégrable."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "L'espace \\(\\ell^{\\infty}(\\mathbb{N})\\) constitué des suites bornées, muni de la norme \\(\\| \\cdot \\|_{\\infty}\\) du suprémum, est un espace de Banach.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est un cas particulier du théorème de Riesz-Fischer, appliqué à l'espace N, muni de la tribu des parties, et de la mesure de comptage."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Si \\(X\\) est une variable aléatoire réelle admettant une densité \\(f\\), alors la fonction de répartition \\(F: t \\mapsto \\mathbb{P}(X \\leqslant t)\\) de \\(X\\) est dérivable presque partout et \\(F'(t) = f(t)\\) pour \\(\\lambda\\)-presque tout \\(t \\in \\mathbb{R}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La fonction de répartition \\(F\\) s'écrit\n\\[\nF (t) = \\int_ {- \\infty} ^ {t} f \\mathrm{d} \\lambda\n\\]\npour tout \\(t \\in \\mathbb{R}\\), avec \\(f\\) intégrable. On conclut que le théorème 10 des transparents du cours « Espaces \\(L^p\\), comparaison avec l'intégrale de Riemann »."
+    }
+  ]
+}

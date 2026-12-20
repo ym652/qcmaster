@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "source": "Quizz Bouafia 6_2023.pdf",
+    "remarques": [
+      "Q1 : la correction écrit « F_{X,Y} » pour désigner la fonction de répartition de XY ; recopié tel quel.",
+      "Q2 : l'énoncé écrit « où P_X, P_Y et P_{(X,Y)} désignent les lois de X, Y et XY » ; probablement « (X,Y) », recopié tel quel.",
+      "Q8 : la fonction g est définie par « g\\colon x\\mapsto \\frac{1}{x}\\mathbb{1}_{[0,1]}(y) » avec y au lieu de x ; recopié tel quel.",
+      "Aucune image."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Soient \\( X \\) et \\( Y \\) deux variables aléatoires réelles indépendantes. On note \\( F_{X}, F_{Y} \\) et \\( F_{XY} \\) les fonctions de répartition de \\( X, Y \\) et du produit \\( XY \\). Alors \\( F_{XY}(t) = F_{X}(t)F_{Y}(t) \\) pour tout \\( t \\in \\mathbb{R} \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Il ne faut pas confondre avec le résultat sur la fonction de répartition bidimensionnelle d'un couple aléatoire  \\( (X,Y) \\)  dont les composantes X et Y sont indépendantes.\nPour un contre-exemple, on peut choisir X et Y indépendantes de loi uniforme sur  \\( \\{1,2\\} \\) . Alors le produit XY peut prendre trois valeurs, à savoir 1, 2 et 4, avec les probabilités 1/4, 1/2 et 1/4. Ainsi, la fonction de répartition  \\( F_{X,Y} \\)  présente trois points de discontinuité (en 1, 2 et 4), tandis que  \\( F_{X}F_{Y} = F_{X}^{2} \\)  ne présente de discontinuités qu'aux points 1 et 2."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Deux variables \\( X \\) et \\( Y \\) sont indépendantes si et seulement si \\( P_{(X,Y)} = P_X \\otimes P_Y \\), où \\( P_X, P_Y \\) et \\( P_{(X,Y)} \\) désignent les lois de \\( X, Y \\) et \\( XY \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir le cours."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Si \\( X \\) et \\( Y \\) sont des variables aléatoires réelles indépendantes admettant une espérance, alors \\( XY \\) admet une espérance et \\( \\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y) \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Voir le cours."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "On appelle \\( X \\) et \\( Y \\) des variables aléatoires réelles indépendantes suivant la loi uniforme sur [0,1]. Alors le vecteur aléatoire \\( (X,Y) \\) suit la loi de densité \\( \\mathbb{1}_{[0,1]^2} \\) (par rapport à la mesure de Lebesgue 2-dimensionnelle).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. On note \\( f_{X} = f_{Y} = \\mathbb{1}_{[0,1]} \\) les densités de \\( X \\) et \\( Y \\). Comme \\( X \\) et \\( Y \\) sont indépendantes, \\( (X,Y) \\) admet une densité donnée par\n\\[\nf _ {(X, Y)} (x, y) = f _ {X} (x) f _ {Y} (y) = \\mathbb {1} _ {[ 0, 1 ]} (x) \\mathbb {1} _ {[ 0, 1 ]} (y) = \\mathbb {1} _ {[ 0, 1 ] ^ {2}} (x, y)\n\\]\npour tous \\(x, y \\in \\mathbb{R}\\). On dit plus simplement que \\((X, Y)\\) suit la loi uniforme sur \\([0, 1]^2\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Si \\(f\\colon \\mathbb{R}^2\\to \\mathbb{R}\\) est une fonction borélienne, alors \\(x\\mapsto f(x,0)\\) est une fonction borélienne.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Ici, \\(\\mathbb{R}^2\\) est muni de la tribu borélienne \\(\\mathcal{B}(\\mathbb{R}^2)\\), dont on a vu qu'elle était égale à la tribu produit \\(\\mathcal{B}(\\mathbb{R})\\otimes \\mathcal{B}(\\mathbb{R})\\). Par le cours, la fonction partielle \\(x\\mapsto f(x,0)\\) est mesurable \\((\\mathbb{R},\\mathcal{B}(\\mathbb{R}))\\to (\\mathbb{R},\\mathcal{B}(\\mathbb{R}))\\), c'est-à-dire borélienne."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X, \\mathcal{A})\\) et \\((Y, \\mathcal{B})\\) deux espaces mesurables. Tout élément de la tribu produit \\(\\mathcal{A} \\otimes \\mathcal{B}\\) est de la forme \\(A \\times B\\), avec \\(A \\in \\mathcal{A}\\) et \\(B \\in \\mathcal{B}\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Les ensembles de la forme \\(A \\times B\\), avec \\(A \\in \\mathcal{A}\\) et \\(B \\in \\mathcal{B}\\), engendrent la tribu \\(\\mathcal{A} \\otimes \\mathcal{B}\\), mais en général, cette tribu est loin de se résumer à eux. Comme contre-exemple minimaliste, on peut prendre \\(X = Y = \\{1, 2\\}\\) muni des tribus des parties \\(\\mathcal{P}(X) = \\mathcal{P}(Y)\\). On peut remarquer que \\(\\mathcal{P}(X) \\otimes \\mathcal{P}(Y) = \\mathcal{P}(\\{1, 2\\}^2)\\) (montrez d'abord que tout singleton appartient à \\(\\mathcal{P}(X) \\otimes \\mathcal{P}(Y)\\) puis remarquez que \\(\\{1, 2\\}^2\\) est fini). Ainsi,\n\\[\n\\{(1, 2), (2, 1) \\}\n\\]\nest \\((\\mathcal{P}(X) \\otimes \\mathcal{P}(Y))\\)-mesurable mais ne s'écrit pas comme un produit.\nAutre contre-exemple, \\(\\mathcal{B}(\\mathbb{R}) \\otimes \\mathcal{B}(\\mathbb{R}) = \\mathcal{B}(\\mathbb{R}^2)\\), or l'on sait bien que les boréliens de \\(\\mathbb{R}^2\\) ne sont pas tous des produits de boréliens de \\(\\mathbb{R}\\) (considérer par exemple un disque dans \\(\\mathbb{R}^2\\))."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Soient \\((X, \\mathcal{A}, \\mu)\\) et \\((Y, \\mathcal{B}, \\nu)\\) deux espaces mesurés \\(\\sigma\\)-finis. Si \\(N \\in \\mathcal{A}\\) est une partie de \\(\\mu\\)-mesure nulle, alors \\(N \\times Y\\) est \\((\\mathcal{A} \\otimes \\mathcal{B})\\)-mesurable et \\((\\mu \\otimes \\nu)(N \\times Y) = 0\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. La partie \\(N \\times Y\\) est le produit de deux ensembles mesurables, donc est mesurable pour la tribu produit \\(\\mathcal{A} \\otimes \\mathcal{B}\\). Sa mesure est donc\n\\[\n(\\mu \\otimes \\nu) (N \\times Y) = \\mu (N) \\nu (Y) = 0.\n\\]"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Soit \\( f \\colon [0,1]^2 \\to \\mathbb{R}^+ \\) une fonction borélienne telle que, pour tout \\( x \\in [0,1] \\), la fonction partielle \\( y \\mapsto f(x,y) \\) soit dans \\( L^1([0,1]) \\) (pour la mesure de Lebesgue 1-dimensionnelle). Alors \\( f \\in L^1([0,1]^2) \\) (pour la mesure de Lebesgue 2-dimensionnelle).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Soit \\(g\\colon [0,1]\\to \\mathbb{R}^{+}\\) une fonction non-intégrable, par exemple \\(g\\colon x\\mapsto \\frac{1}{x}\\mathbb{1}_{[0,1]}(y)\\). Alors la fonction \\(f\\colon (x,y)\\mapsto g(x)\\) fournit un contre-exemple. En effet, les fonctions partielles \\(y\\mapsto f(x,y)\\) sont constantes, donc intégrables. Or, par le théorème de Fubini-Tonelli,\n\\[\n\\int_ {[ 0, 1 ] ^ {2}} f (x, y) \\mathrm{d} \\lambda^ {(2)} (x, y) = \\int_ {[ 0, 1 ]} \\left(\\int_ {[ 0, 1 ]} f (x, y) \\mathrm{d} \\lambda (y)\\right) \\mathrm{d} \\lambda (x) = \\int_ {[ 0, 1 ]} g (x) \\mathrm{d} \\lambda (x) = \\infty .\n\\]"
+    }
+  ]
+}
