@@ -1,0 +1,85 @@
+{
+  "id": "globales-2025-quiz-renfo-1",
+  "univers": "globales",
+  "nom": "2025 Quiz Renfo 1 Silveti-Falls",
+  "source": "Silveti-Falls",
+  "ordre": 23,
+  "metadata": {
+    "source": "2025 - Quiz Renfo 1 [Soussen_Silveti-Falls].pdf",
+    "corrections": [
+      "PDF d'exercices ouverts : les 5 questions ouvertes ont été transformées en QCM (VRAI/FAUX ou choix unique) à partir de leur correction.",
+      "Q3 : « Does f_n converges » corrigé en « converge » et énoncé précisé (valeurs de a).",
+      "Q5 : conclusion de (b) reformulée (limsup = 0, donc non < 0)."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Let $(E, \\|\\cdot\\|)$ be a normed vector space. For all $x, y \\in E$, we have $\\|x\\| - \\|y\\| \\leq \\|x - y\\|$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soient $x, y \\in E$. Par l'inégalité triangulaire,\n$$\n\\|x\\| = \\|x - y + y\\| \\leq \\|x - y\\| + \\|y\\|\n$$\ndonc $\\|x\\| - \\|y\\| \\leq \\|x - y\\|$ (1). En échangeant $x$ et $y$, on obtient $\\|y\\| - \\|x\\| \\leq \\|x - y\\|$ (2). D'après (1) et (2),\n$$\n\\big|\\|x\\| - \\|y\\|\\big| = \\max(\\|x\\| - \\|y\\|, \\|y\\| - \\|x\\|) \\leq \\|x - y\\|\n$$"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Define $q:\\mathbb{R}^3 \\to \\mathbb{R}_+$ by $q(x_{1},x_{2},x_{3}) = |x_{1}| + 3|x_{1} + x_{2} - x_{3}| + |x_{3} - x_{2}|$. Is $q$ a norm on $\\mathbb{R}^3$?",
+      "choix": [
+        "Yes, $q$ is a norm",
+        "No, positive definiteness fails",
+        "No, the triangle inequality fails",
+        "No, homogeneity fails"
+      ],
+      "reponse": 1,
+      "explication": "No : $q$ n'est pas une norme. On a $q(0,1,1)=0$ alors que $(0,1,1)\\neq 0$, donc la propriété de définie-positivité n'est pas satisfaite."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Suite",
+      "enonce": "Let $a \\in ]0,1]$. For $n \\in \\mathbb{N}$ and $x \\in [0,a]$, define $f_n(x) = x^n$, and let $f = 0$. For which values of $a$ does $f_n$ converge to $f$ in infinity norm on $[0,a]$?",
+      "choix": [
+        "For every $a \\in ]0,1]$",
+        "Only for $a < 1$",
+        "For no value of $a$",
+        "Only for $a = 1$"
+      ],
+      "reponse": 1,
+      "explication": "Only for $a<1$. On a $\\|f\\|_{\\infty} = \\sup_{x\\in [0,a]}|f(x)|$ et, pour tout $n$, $\\|f_n - f\\|_{\\infty} = \\sup_{x \\in [0, a]} |x^n| = a^n$. Comme $a^n \\to 0$ lorsque $a < 1$ et $a^n = 1$ lorsque $a = 1$, la convergence en norme infinie n'a lieu que si $a < 1$."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Suite",
+      "enonce": "Which of the following sequences are Cauchy? $u_{n} = \\frac{\\sin n}{2^{n}}$ ; $v_{n} = (-1)^{n} + \\frac{1}{n}$ ; $w_{n} = \\sum_{k=1}^{n} \\frac{1}{k}$.",
+      "choix": [
+        "$u_n$ only",
+        "$u_n$ and $w_n$",
+        "$v_n$ and $w_n$",
+        "All three"
+      ],
+      "reponse": 0,
+      "explication": "$u_n$ only. Comme $\\mathbb{R}$ est complet, une suite est de Cauchy si et seulement si elle converge. $u_n \\to 0$ donc $u_n$ est de Cauchy ; $v_n$ ne converge pas (elle oscille) ; $w_n \\to \\infty$ (série harmonique)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Borne supérieure",
+      "enonce": "Let $(u_{n})_{n\\in \\mathbb{N}}\\in \\mathbb{R}^{\\mathbb{N}}$ and $\\ell \\in \\mathbb{R}$. Consider (a) $\\{\\exists n\\in \\mathbb{N}:\\forall k\\geq n,u_k < \\ell \\} \\Rightarrow \\limsup_{n\\to \\infty}u_n\\leq \\ell$ and (b) $\\{\\exists n\\in \\mathbb{N}:\\forall k\\geq n,u_k < \\ell \\} \\Rightarrow \\limsup_{n\\to \\infty}u_n < \\ell$. Which of these statements are true?",
+      "choix": [
+        "Both (a) and (b)",
+        "(a) only",
+        "(b) only",
+        "Neither"
+      ],
+      "reponse": 1,
+      "explication": "(a) only. Posons $S_{n} = \\sup_{k \\geq n} u_{k}$. (a) est vraie : soit $n$ tel que $\\forall k \\geq n, u_k < \\ell$ ; alors $S_n \\leq \\ell$. Comme $(S_p)_p$ est décroissante, $\\lim_{p \\to \\infty} S_p \\leq S_n \\leq \\ell$, c'est-à-dire $\\limsup u_n \\leq \\ell$. (b) est fausse : avec $u_{n} = -\\frac{1}{n + 1}$ et $\\ell = 0$, l'hypothèse est vérifiée dès $n=0$, mais $\\limsup u_{n} = \\lim u_{n} = 0$, qui n'est pas $<0$."
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 [
+  "globales-2025-quiz-renfo-1.json",
   "mesure-tribus-mesures.json",
   "mesure-mesurabilite-lebesgue.json",
   "mesure-theoremes-convergence.json",
@@ -13,9 +14,23 @@
   "mesure-2024-qcm-bouafia-4.json",
   "mesure-2024-qcm-bouafia-6.json",
   "mesure-2024-qcm-bouafia-7.json",
+  "mesure-2023-qcm-bouafia-1.json",
+  "mesure-2023-qcm-bouafia-2.json",
+  "mesure-2023-qcm-bouafia-3.json",
+  "mesure-2023-qcm-bouafia-4.json",
+  "mesure-2025-qcm-bouafia-1.json",
+  "mesure-2025-quizz-silveti-falls-1.json",
+  "mesure-2025-cip-quiz-2.json",
   "proba-va-esperance.json",
   "proba-independance-lois.json",
   "proba-2026-qcm-bouafia-6.json",
   "proba-2026-qcm-bouafia-7.json",
-  "proba-2024-qcm-bouafia-5.json"
+  "proba-2024-qcm-bouafia-5.json",
+  "proba-2023-qcm-bouafia-5.json",
+  "proba-2023-qcm-bouafia-6.json",
+  "proba-2023-qcm-bouafia-7.json",
+  "proba-2023-qcm-bouafia-8.json",
+  "proba-2023-qcm-bouafia-9.json",
+  "proba-2025-quizz-silveti-falls-2.json",
+  "proba-2025-quizz-silveti-falls-3.json"
 ]

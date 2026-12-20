@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "source": "2025-2026 CIP Quiz #2 (bis).pdf",
+    "remarques": [
+      "Aucune correction explicite n'est fournie dans le PDF ; les réponses et explications ont été ajoutées.",
+      "Q1 option A : notation ambiguë recopiée telle quelle."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "For which collections of subsets \\(\\tau\\) can we write \\(\\mathcal{B}(\\mathbb{R}) = \\sigma (\\tau)\\)?",
+      "choix": [
+        "A. \\(\\tau = \\{-\\infty, a\\}: a \\in \\mathbb{R}\\).",
+        "B. \\(\\tau = \\{a, b[: a, b \\in \\mathbb{R}, a < b\\}\\).",
+        "C. \\(\\tau = \\{A: A \\subset \\mathbb{R}\\}\\).",
+        "D. \\(\\tau = \\{\\{x\\} : x \\in \\mathbb{R}\\}\\)."
+      ],
+      "reponse": [0, 1],
+      "explication": "A et B. Les intervalles de la forme \\((-\\infty,a]\\) ou \\([a,b)\\) engendrent la tribu borélienne de \\(\\mathbb{R}\\). C engendre la tribu puissance, pas \\(\\mathcal{B}(\\mathbb{R})\\). D engendre les ensembles dénombrables ou co-dénombrables, pas \\(\\mathcal{B}(\\mathbb{R})\\)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Let \\( f \\colon \\mathbb{R} \\to \\mathbb{R} \\) be measurable and \\( g \\colon \\mathbb{R} \\to \\mathbb{R} \\) be continuous (with respect to the usual \\( \\sigma \\)-algebras and topologies). Which of the following statements is true?",
+      "choix": [
+        "A. \\(g\\circ f\\colon \\mathbb{R}\\to \\mathbb{R}\\) is measurable.",
+        "B. \\(f\\circ g\\colon \\mathbb{R}\\to \\mathbb{R}\\) is measurable.",
+        "C. \\(g\\circ f\\colon \\mathbb{R}\\to \\mathbb{R}\\) is continuous.",
+        "D. \\(f\\circ g\\colon \\mathbb{R}\\to \\mathbb{R}\\) is continuous."
+      ],
+      "reponse": [0, 1],
+      "explication": "A et B. Une fonction continue est borélienne ; la composée d'une fonction mesurable et d'une fonction borélienne reste mesurable. La continuité n'est pas garantie pour C et D."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "Let \\((E, \\mathcal{E}, \\mu)\\) be a measure space and \\(\\{f_n\\}_{n \\in \\mathbb{N}}\\) be a sequence of measurable functions from \\(E\\) to \\(\\overline{\\mathbb{R}}_+\\) with the usual \\(\\sigma\\)-algebra. Which of the following statements is true?",
+      "choix": [
+        "A. If \\( f_{n} \\uparrow f \\) pointwise, then \\( \\lim_{n \\to \\infty} \\int_{E} f_{n} d\\mu = \\int_{E} f d\\mu \\).",
+        "B. If \\( f_{n} \\to f \\) pointwise, then \\( f \\) is measurable.",
+        "C. If \\( f_{n} \\uparrow f \\) pointwise, then \\( f \\) is measurable.",
+        "D. If \\( f_{n} \\to f \\) pointwise, then \\( \\lim_{n \\to \\infty} \\int_{E} f_{n} d\\mu = \\int_{E} f d\\mu \\)."
+      ],
+      "reponse": [0, 1, 2],
+      "explication": "A, B et C. A est le théorème de convergence monotone. B et C sont vrais car une limite ponctuelle de fonctions mesurables est mesurable. D est faux sans hypothèse supplémentaire (domination, monotonie, etc.)."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Let \\((\\Omega, \\mathcal{F}, \\mathbb{P})\\) be a probability space and let \\(A, B \\in \\mathcal{F}\\) with \\(\\mathbb{P}(B) > 0\\). Which of the following statements is true?",
+      "choix": [
+        "A. If \\(\\mathbb{P}(A) = 1\\) and \\(\\mathbb{P}(B) = 1\\), then \\(\\mathbb{P}(A \\cap B) = 1\\).",
+        "B. \\(A\\) and \\(B\\) are independent if and only if \\(\\mathbb{P}(A\\mid B) = \\mathbb{P}(A)\\).",
+        "C. \\(\\mathbb{P}(A\\mid B) = \\frac{\\mathbb{P}(A\\cap B)}{\\mathbb{P}(A)\\mathbb{P}(B)}.\\)"
+      ],
+      "reponse": [0, 1],
+      "explication": "A et B. A est vrai car \\(\\mathbb{P}(A\\cap B) \\geq \\mathbb{P}(A)+\\mathbb{P}(B)-1=1\\). B est la définition de l'indépendance. C est faux : le dénominateur correct est \\(\\mathbb{P}(B)\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Let \\(\\Omega = \\{\\omega_n : n \\in \\mathbb{N}\\}\\) be a countable set and \\(\\{p_n\\}_{n \\in \\mathbb{N}}\\) be a sequence of real numbers. Then which of the following statements must be true to guarantee the existence of a probability measure \\(\\mathbb{P} \\colon \\mathcal{P}(\\Omega) \\to \\mathbb{R}_+\\) such that, \\(\\forall n \\in \\mathbb{N}, \\mathbb{P}(\\{\\omega_n\\}) = p_n\\)?",
+      "choix": [
+        "A. \\(\\forall n\\in \\mathbb{N},p_n\\geq 0.\\)",
+        "B. \\(\\sum_{n=0}^{+\\infty} p_n = 1\\).",
+        "C. \\(\\forall n\\in \\mathbb{N},p_{n + 1}\\leq p_n.\\)",
+        "D. \\(\\forall n, m \\in \\mathbb{N}, n \\neq m \\implies p_n \\neq p_m\\)."
+      ],
+      "reponse": [0, 1],
+      "explication": "A et B. Pour définir une probabilité sur un ensemble dénombrable par ses masses ponctuelles, il faut et il suffit que les masses soient positives et de somme 1. C et D ne sont pas nécessaires."
+    }
+  ]
+}

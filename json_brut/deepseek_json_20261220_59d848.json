@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "source": "Quizz 2 Silveti-Falls, 2024-2025.pdf",
+    "remarques": [
+      "Corrections partielles dans le PDF; les explications manquantes ont été ajoutées.",
+      "Question 6: plusieurs réponses correctes; reponse est un tableau [0,1]."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "(True or False) If a real-valued random variable \\( X \\) admits a moment of order 1, it must admit a moment of order 2.",
+      "choix": [
+        "A. True.",
+        "B. False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Un moment d'ordre 1 n'implique pas un moment d'ordre 2."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "What is the Lebesgue measure of the set \\((\\mathbb{R} \\setminus \\mathbb{Q}) \\cap [0,1]\\)?",
+      "choix": [
+        "A. \\(+\\infty\\).",
+        "B. 0",
+        "C. 1",
+        "D. This set is not Lebesgue-measurable."
+      ],
+      "reponse": 2,
+      "explication": "C. Les irrationnels de [0,1] ont mesure 1."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\(A \\in \\mathcal{P}(\\mathbb{R})\\), then \\(1_A\\) is a Lebesgue-measurable function.",
+      "choix": [
+        "A. True.",
+        "B. False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si \\(A\\) n'est pas Lebesgue-mesurable, \\(\\mathbb{1}_A\\) ne l'est pas."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "For all \\( n \\in \\mathbb{N} \\), let \\( f_n: (E, \\mathcal{E}, \\mu) \\to (\\overline{\\mathbb{R}}, \\mathcal{B}(\\overline{\\mathbb{R}})) \\) be a measurable function. Which one of the following statements is NOT a requirement of the monotone convergence theorem?",
+      "choix": [
+        "A. \\(\\forall n\\in \\mathbb{N},\\forall x\\in E,f_n(x)\\geq 0.\\)",
+        "B. \\(\\forall n\\in \\mathbb{N},\\forall x\\in E,f_{n + 1}(x) - f_n(x)\\geq 0.\\)",
+        "C. There exists a measurable function \\( f \\colon (E, \\mathcal{E}, \\mu) \\to (\\overline{\\mathbb{R}}, \\mathcal{B}(\\overline{\\mathbb{R}})) \\) such that \\( \\forall x \\in E, f_n(x) \\to f(x) \\).",
+        "D. \\(\\forall n\\in \\mathbb{N},\\forall x\\in E,f_n(x) <   + \\infty .\\)"
+      ],
+      "reponse": 3,
+      "explication": "D. La convergence monotone n'exige pas que les \\(f_n\\) soient finies."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\( f: \\mathbb{R} \\to \\mathbb{R} \\) be a locally integrable function and define, for all \\( u \\in \\mathbb{R} \\), the function \\( F(u) = \\int_{[a,u]} f d\\lambda \\); then, \\( F \\) must be differentiable on \\( \\mathbb{R} \\) and for all \\( x \\in \\mathbb{R} \\), \\( F'(x) = f(x) \\).",
+      "choix": [
+        "A. True.",
+        "B. False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Dérivation presque partout, pas nécessairement partout."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "Which of the following functions represents a CDF associated to some distribution?",
+      "choix": [
+        "A. \\(\\forall x\\in \\mathbb{R},F(x) = \\left\\{ \\begin{array}{ll}0 & x <   0\\\\ \\frac{1}{2} & 0\\leq x <   1\\\\ 1 & x\\geq 1 \\end{array} \\right..\\)",
+        "B. \\(\\forall x\\in \\mathbb{R},F(x) = \\left\\{ \\begin{array}{ll}0 & x <   0\\\\ 1 - e^{-x} & x\\geq 0 \\end{array} \\right..\\)",
+        "C. \\(\\forall x\\in \\mathbb{R},F(x) = \\min \\{x,0\\} .\\)",
+        "D. \\(\\forall x\\in \\mathbb{R},F(x) = \\left\\{ \\begin{array}{ll}0 & x <   0\\\\ x^{2} & x\\in [0,\\sqrt{2} ].\\\\ 1 & x > \\sqrt{2} \\end{array} \\right..\\)"
+      ],
+      "reponse": [0, 1],
+      "explication": "A et B. A est une CDF avec sauts en 0 et 1; B est la CDF exponentielle de paramètre 1."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "(Complete the statement) Let \\(F\\) be the CDF associated to a probability measure \\(\\mathbb{P}\\) on \\((\\mathbb{R},\\mathcal{B}(\\mathbb{R}))\\). Then, for any \\(x\\in \\mathbb{R}\\) it holds",
+      "choix": [
+        "A. \\(\\mathbb{P}(\\{x\\}) = F(x_{+}) - F(x)\\)",
+        "B. \\(\\mathbb{P}(\\{x\\}) = F(x) - F(x_{-})\\)",
+        "C. \\(\\mathbb{P}(\\{x\\}) = F(x) - F(x_{+})\\)",
+        "D. \\(\\mathbb{P}(\\{x\\}) = F(x_{-}) - F(x)\\)"
+      ],
+      "reponse": 1,
+      "explication": "B. \\(\\mathbb{P}(\\{x\\})=F(x)-F(x_-)\\)."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\( f: \\mathbb{R} \\to \\mathbb{R} \\) be a probability density function on \\( \\mathbb{R} \\), then\n\\[\\forall x \\in \\mathbb {R}, \\quad 1 - f (x) \\geq 0.\\]",
+      "choix": [
+        "A. True.",
+        "B. False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Une densité peut dépasser 1 en certains points."
+    }
+  ]
+}

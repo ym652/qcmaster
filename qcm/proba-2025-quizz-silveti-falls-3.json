@@ -1,0 +1,106 @@
+{
+  "id": "proba-2025-quizz-silveti-falls-3",
+  "univers": "proba",
+  "nom": "Quizz 3 Silveti-Falls 2024-2025",
+  "source": "Silveti-Falls",
+  "ordre": 22,
+  "metadata": {
+    "source": "Quizz 3 Silveti-Falls, 2024-2025.pdf",
+    "corrections": [
+      "Q7 : question à réponses multiples (A et C) convertie en choix unique : les quatre propositions sont rappelées dans l'énoncé et les choix sont des combinaisons.",
+      "Q2 : « × » entre tribus corrigé en « ⊗ ».",
+      "Q3 : explication « Voir autonomous work » remplacée par le calcul.",
+      "Les lettres « A. », « B. »… ont été retirées des choix (le jeu les ajoute)."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Convergence dominée",
+      "enonce": "(True or False) Let $\\{f_n\\}_{n\\in \\mathbb{N}}$ be a sequence of real-valued functions on $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$ and assume that $f_{n}$ converges to $f$ almost everywhere. Then, for all $p\\in \\mathbb{N}^*$, $f_{n}$ converges to $f$ in $L^p$.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La convergence presque partout et la convergence dans $L^p$ ne sont pas équivalentes : aucune des deux n'implique nécessairement l'autre."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Fubini–Tonelli",
+      "enonce": "(True or False) Let $(E_1, \\mathcal{E}_1)$ and $(E_2, \\mathcal{E}_2)$ be measurable spaces and let $f: (E_1 \\times E_2, \\mathcal{E}_1 \\otimes \\mathcal{E}_2) \\to (G, \\mathcal{G})$ be measurable. Then, for any $x \\in E_1$, $f_x$ is $\\mathcal{E}_2$-measurable where $f_x$ is the $x$-slice of $f$.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Voir Lecture VII slides."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "What is the characteristic function $\\varphi_{X}$ of a real-valued random variable $X$ following an exponential distribution with parameter $\\lambda > 0$?",
+      "choix": [
+        "$\\varphi_{X}(t) = \\frac{\\lambda}{\\lambda - t}$.",
+        "$\\varphi_{X}(t) = \\frac{\\lambda}{\\lambda - it}$.",
+        "$\\varphi_{X}(t) = \\frac{\\lambda}{\\lambda + t}$.",
+        "$\\varphi_{X}(t) = \\frac{\\lambda}{\\lambda + it}$."
+      ],
+      "reponse": 1,
+      "explication": "B. $\\varphi_X(t)=\\int_0^{\\infty}\\lambda e^{-\\lambda x}e^{itx}\\,dx=\\dfrac{\\lambda}{\\lambda-it}$."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "(True or False) Let $X$ and $Y$ be $\\mathbb{R}^d$-valued random variables. Then $X$ and $Y$ have the same law, i.e. $\\mathbb{P}_X = \\mathbb{P}_Y$, if and only if $\\varphi_X = \\varphi_Y$ where $\\varphi_X$ and $\\varphi_Y$ are the characteristic functions of $X$ and $Y$, respectively.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Voir Lecture VIII slides."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Indépendance des VA",
+      "enonce": "(True or False) Let $d \\in \\mathbb{N}^*$ and let $X = (X_1, \\ldots, X_d)$ be a random vector. Then\n$$\n\\forall t \\in \\mathbb{R}^{d}, \\quad \\varphi_{X} (t) = \\prod_{k = 1}^{d} \\varphi_{X_{k}} (t_{k})\n$$\nwhere $t = (t_1, \\ldots, t_d)$ and $\\varphi_{X_k}$ is the characteristic function of $X_k$ for each $k \\in \\{1, \\ldots, d\\}$.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. This requires independence of $X_{1},\\ldots ,X_{d}$."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "(True or False) Let $\\mathcal{F}$ denote the Fourier transform and let $f\\in L^{2}(\\mathbb{R})$, then\n$$\n\\mathcal{F} (f) (y) = \\frac{1}{\\sqrt{2 \\pi}} \\int_{\\mathbb{R}} f (x) e^{- i x y} \\lambda (d x).\n$$",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. This formula is not guaranteed to hold on $L^2(\\mathbb{R})$ as the Fourier transformed is defined there using a density argument."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "Let $f \\in L^{1}(\\mathbb{R})$ with $x \\mapsto xf(x) \\in L^{1}(\\mathbb{R})$. Which statements are true? (A) $\\mathcal{F}(f)\\in C^1(\\mathbb{R})$ ; (B) $\\mathcal{F}(f)\\in L^{1}(\\mathbb{R})$ ; (C) $\\mathcal{F}(f)' = \\mathcal{F}(x \\mapsto -ixf(x))$ ; (D) $\\mathcal{F}(f)' = \\mathcal{F}(x \\mapsto xf(x))$. Select the correct combination.",
+      "choix": [
+        "B and C",
+        "A and D",
+        "B and D",
+        "A and C"
+      ],
+      "reponse": 3,
+      "explication": "A et C. Comme $f$ et $xf$ sont dans $L^1$, $\\mathcal{F}(f)$ est $C^1$ et $\\mathcal{F}(f)'=\\mathcal{F}(x\\mapsto -ixf(x))$ (dérivation sous l'intégrale). $\\mathcal{F}(f)$ n'est pas forcément dans $L^1$."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "mesure-2025-qcm-bouafia-1",
+  "univers": "mesure",
+  "nom": "2025 QCM Bouafia 1",
+  "source": "Bouafia",
+  "ordre": 19,
+  "metadata": {
+    "source": "2025 Quizz Bouafia 1.pdf",
+    "corrections": [
+      "Q3 : explication « ∅, X ∈ ∅ ; 6 est stable… » corrigée en « ∅, X ∈ 𝒢 ; 𝒢 est stable… ».",
+      "Q2 : « compacté » → « compacité » ; Q4 : « telle que » → « tel que » ; Q7 : « montrer que » → « il reste à montrer que », « borné » → « bornée ».",
+      "Q8 : figure (graphe de f_n) ajoutée à l'explication, recadrée depuis le PDF."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "On considère l'espace $C([0,1];\\mathbb{C})$ des fonctions continues à valeurs complexes définies sur [0,1]. L'application $\\langle \\cdot ,\\cdot \\rangle$ définie par\n$$\n\\langle f, g \\rangle = \\int_{0}^{1} f g \\qquad \\text{pour tous} f, g \\in C ([ 0, 1 ]; \\mathbb{C})\n$$\nest un produit scalaire hermitien sur $C([0,1];\\mathbb{C})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. L'application proposée $\\langle\\cdot,\\cdot\\rangle$ n'est pas antilinéaire à droite (ce n'est pas un produit scalaire hermitien).\nUne variante correcte est le produit scalaire hermitien défini par\n$$\n\\langle f, g \\rangle = \\int_{0}^{1} f \\bar{g} \\qquad \\text{pour tous} f, g \\in C ([ 0, 1 ]; \\mathbb{C})\n$$"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Soit $f \\colon X \\to Y$ une application continue entre deux espaces métriques. Alors pour toute partie compacte $K \\subseteq X$, l'image directe $f(K)$ est compacte.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. C'est une proposition de cours, dont nous rappelons la preuve. Soit $(u_{n})$ une suite à termes dans $f(K)$ . Par définition de l'image directe, il existe une suite $(x_{n})$ à termes dans K telle que $u_{n} = f(x_{n})$ pour tout n. Comme K est compact, il existe une sous-suite $(x_{\\varphi(n)})_{n}$ de $(x_{n})$ convergeant vers un point $x \\in K$ . Par continuité de f, on a $u_{\\varphi(n)} = f(x_{\\varphi(n)}) \\to f(x) \\in f(K)$ .\nPour les lecteurs intéressés, le résultat est également valable si X et Y sont seulement des espaces topologiques. En effet, pour montrer que $f(K)$ est compacte, considérons une famille d'ouverts $(U_{i})_{i\\in I}$ telle que\n$$\nf (K) \\subseteq \\bigcup_{i \\in I} U_{i}.\n$$\nOn a donc\n$$\nK \\subseteq f^{- 1} (f (K)) \\subseteq \\bigcup_{i \\in I} f^{- 1} (U_{i})\n$$\nPar continuité de $f$, les $f^{-1}(U_i)$ sont tous ouverts. On a donc un recouvrement ouvert de $K$. Par compacité de $K$, il existe une partie finie $J \\subseteq I$ telle que\n$$\nK \\subseteq \\bigcup_{i \\in J} f^{- 1} (U_{i})\n$$\nD'où\n$$\nf (K) \\subseteq \\bigcup_{i \\in J} f (f^{- 1} (U_{i})) \\subseteq \\bigcup_{i \\in J} U_{i}.\n$$\nCeci exhibe un sous-recouvrement fini de $(U_{i})_{i\\in I}$ pour $f(K)$ et établit la compacité de $f(K)$."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Ensemble ouvert",
+      "enonce": "On considère un ensemble $X = \\{a, b\\}$ à deux éléments. Alors $\\mathcal{G} = \\{\\emptyset, \\{a\\}, \\{a, b\\}\\}$ est une topologie de $X$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. On vérifie :\n— $\\emptyset, X \\in \\mathcal{G}$ ;\n— $\\mathcal{G}$ est stable par intersection finie ;\n— $\\mathcal{G}$ est stable par union quelconque."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Soient $E$ un sous-ensemble convexe non vide d'un espace de Hilbert $H$ et $x \\in H$. Alors il existe $y \\in E$ tel que la distance de $x$ à $y$ réalise le minimum des distances de $x$ aux éléments de $E$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Il manquerait l'hypothèse que $E$ soit fermé pour appliquer le théorème de projection sur un convexe fermé (non vide).\nPour un contre-exemple, on peut choisir $H = \\mathbb{R}$ et $E = ]0, \\infty[$, puis $x = 0$. On a bien sûr $d(x, E) = 0$ comme $x \\notin E$, l'infimum\n$$\nd (x, E) = \\inf \\{d (x, y): y \\in E \\}\n$$\nn'est pas réalisé."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Sur l'espace $C([0,1])$ des fonctions continues réelles sur $[0,1]$, les deux normes définies par\n$$\n\\| f \\|_{1} = \\int_{0}^{1} | f |, \\qquad \\| f \\|_{2} = \\left(\\int_{0}^{1} | f |^{2}\\right)^{1 / 2}, \\qquad \\text{pour tout} f \\in C ([ 0, 1 ])\n$$\nsont équivalentes.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si tel était le cas, il existerait $C > 0$ tel que\n$$\n\\forall f \\in C ([ 0, 1 ]), \\qquad \\frac{1}{C} \\| f \\|_{1} \\leqslant \\| f \\|_{2} \\leqslant C \\| f \\|_{1}.\n$$\nSi l'on définit pour tout $n \\in \\mathbb{N}$ la fonction $f_n: x \\mapsto x^n$, alors on calcule aisément $\\|f_n\\|_1 = (n + 1)^{-1}$ et $\\|f_n\\|_2 = (2n + 1)^{-1/2}$. Ainsi, on obtiendrait des inégalités précédentes\n$$\n\\| f_{n} \\|_{2} = O_{n \\to \\infty} (\\| f_{n} \\|_{1})\n$$\nce qui est faux."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "On considère un ensemble $X$ infini, muni de la distance $d$ définie par $d(x, y) = 1$ pour tous points distincts $x, y \\in X$ et $d(x, x) = 0$ pour tout $x \\in X$. Alors $X$ est compact.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Soit $(x_{n})$ une suite à termes dans X prenant des valeurs deux à deux distinctes. Une telle suite existe car X est infini. Pour tous n, m distincts, on a $d(x_{n}, x_{m}) = 1$ . Il suit qu'aucune sous-suite de $(x_{n})$ ne pourrait converger (aucune ne serait de Cauchy). Donc X n'est pas compact."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "On considère l'espace vectoriel $E$ constitué des fonctions bornées (non nécessairement continues) $[0,1] \\to \\mathbb{R}$, muni de la norme $\\| \\cdot \\|_{\\infty}$ définie par $\\| f \\|_{\\infty} = \\sup_{x \\in [0,1]} |f(x)|$. Alors $E$ est un espace de Banach.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Soit $(f_n)$ une suite de Cauchy dans $E$ et $x \\in [0,1]$. Pour $\\varepsilon > 0$ donné, on trouve $N$ (indépendant de $x$) tel que\n$$\n\\forall n, m \\geqslant N, \\qquad \\| f_{n} - f_{m} \\|_{\\infty} \\leqslant \\varepsilon .\n$$\nComme $|f_n(x) - f_m(x)| \\leqslant \\|f_n - f_m\\|_{\\infty}$, cela montre que la suite $(f_n(x))$ à termes dans $\\mathbb{R}$ est de Cauchy. Comme $\\mathbb{R}$ est complet, elle converge vers un réel que l'on note $f(x)$. On a ainsi défini une fonction $f$ et il reste à montrer que $f_n \\to f$ simplement.\nMontrons que $f$ est bornée. Comme la suite $(f_n)$ est de Cauchy, elle est bornée dans $E$, c'est-à-dire, qu'il existe $M \\geqslant 0$ tel que $\\|f_n\\|_\\infty \\leqslant M$ pour tout $n$. Ainsi,\n$$\n\\forall x \\in [ 0, 1 ], \\forall n, \\qquad | f_{n} (x) | \\leqslant M\n$$\nEn passant à la limite $n \\to \\infty$ pour $x$ fixé (mais arbitraire), on montre que $|f(x)| \\leqslant M$, pour tout $x \\in [0,1]$.\nMontrons maintenant que la convergence $f_{n}\\rightarrow f$ est uniforme. Pour $\\varepsilon >0$, il existe $N$ tel que\n$$\n\\forall n, m \\geqslant N, \\qquad \\| f_{n} - f_{m} \\|_{\\infty} \\leqslant \\varepsilon\n$$\nc'est-à-dire\n$$\n\\forall n, m \\geqslant N, \\forall x \\in [ 0, 1 ], \\qquad | f_{n} (x) - f_{m} (x) | \\leqslant \\varepsilon\n$$\nEn passant à la limite $m \\to \\infty$, on obtient\n$$\n\\forall n \\geqslant N, \\forall x \\in [ 0, 1 ], \\qquad | f_{n} (x) - f (x) | \\leqslant \\varepsilon\n$$\net en passant au suprémum sur x\n$$\n\\forall n \\geqslant N, \\qquad \\| f_{n} - f \\|_{\\infty} \\leqslant \\varepsilon\n$$\nce qui montre que $\\| f_n - f\\|_{\\infty}\\to 0$"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "On considère l'espace $C([0,1])$ des fonctions continues réelles sur $[0,1]$ muni du produit scalaire défini par $\\langle f,g\\rangle = \\int_0^1 fg$ pour tous $f,g\\in C([0,1])$. La forme linéaire $\\varphi \\colon C([0,1])\\to \\mathbb{R}$ définie par $\\varphi (f) = f(0)$ pour tout $f\\in C([0,1])$ est continue.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour tout entier $n \\geqslant 1$, définissons $f_n$ la fonction dont le graphe est représenté ci-dessous.\nAlors, pour la norme induite par le produit scalaire\n$$\n\\| f_{n} \\|^{2} = \\int_{0}^{1} f_{n} (x)^{2} \\mathrm{d} x \\leqslant \\int_{0}^{1 / n} \\mathrm{d} x = \\frac{1}{n}.\n$$\nDonc $f_n \\to 0$ dans notre espace. Or $\\varphi(f_n) = 1$ pour tout $n \\in \\mathbb{N}$, ce qui ne tend pas vers $\\varphi(0)$ lorsque $n \\to \\infty$. Comme $\\varphi$ ne préserve pas les passages à la limite, $\\varphi$ n'est pas continue.",
+      "explication_images": [
+        "mesure-2025-qcm-bouafia-1_image1"
+      ]
+    }
+  ]
+}

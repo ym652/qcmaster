@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "source": "Quizz 1 Silveti-Falls, 2024-2025.pdf",
+    "remarques": [
+      "Aucune correction n'est fournie dans le PDF; les réponses et explications ont été ajoutées.",
+      "Coquille possible Q8 D: R au lieu de \\mathbb{R}."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Let \\( E \\) be a real Banach space with norm \\( \\| \\cdot \\|_E \\) and the topology induced by the norm. Which one of the following statements is NOT necessarily true?",
+      "choix": [
+        "A. \\(\\forall \\lambda \\in \\mathbb{R},\\forall x\\in E,\\| \\lambda x\\| _E = |\\lambda ||x\\| _E.\\)",
+        "B. The mapping from \\(E\\to \\mathbb{R}\\) given by \\(x\\mapsto \\| x\\| _E\\) is continuous.",
+        "C. \\(\\| x\\| _E = 0\\iff x = 0.\\)",
+        "D. \\(\\forall x, y \\in E, \\|x - y\\|_E \\leq \\|x\\|_E - \\|y\\|_E.\\)"
+      ],
+      "reponse": 3,
+      "explication": "D. Cette inégalité n'est pas nécessairement vraie; l'inégalité triangulaire inversée donne \\(|\\|x\\|-\\|y\\|| \\leq \\|x-y\\|\\)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Let \\( u:(E,\\| \\cdot \\| _E)\\to (F,\\| \\cdot \\| _F) \\) be a linear mapping from a real Banach space \\( E \\) to a real Banach space \\( F \\). Which one of the following statements is NOT equivalent to the others?",
+      "choix": [
+        "A. \\(u\\) is bounded on the unit sphere \\(S = \\{x\\in E:\\| x\\| _E = 1\\}\\).",
+        "B. \\(u\\) is bounded on the closed unit ball \\(\\overline{B} = \\{x\\in E:\\| x\\| _E\\leq 1\\}\\).",
+        "C. There exists \\(C > 0\\) such that \\(\\forall x\\in E,\\| u(x)\\| _F\\leq C\\| x\\| _E.\\)",
+        "D. For any \\(x \\in E\\), \\(\\| u(x) \\|_F = \\| x \\|_E.\\)"
+      ],
+      "reponse": 3,
+      "explication": "D. L'égalité \\(\\|u(x)\\|_F=\\|x\\|_E\\) caractérise une isométrie, pas la continuité."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\( E \\) be a real Hilbert space with the topology induced by its norm. If \\( A \\subseteq E \\) is closed and bounded, then \\( A \\) must be a compact set.",
+      "choix": [
+        "A. False.",
+        "B. True."
+      ],
+      "reponse": 0,
+      "explication": "FAUX. En dimension infinie, la boule unité fermée n'est pas compacte."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Let \\(\\mathcal{H}\\) be a Hilbert space with inner product \\(\\langle \\cdot, \\cdot \\rangle\\) and let \\(F\\) be a closed subspace of \\(\\mathcal{H}\\). Which one of the following statements is true?",
+      "choix": [
+        "A. \\(\\mathcal{H} \\setminus F\\) is a subspace.",
+        "B. \\(\\mathcal{H} = F\\oplus F^{\\perp}\\)",
+        "C. \\(\\forall x\\in F,\\forall y\\in F^{\\perp},\\langle x,y\\rangle < 0.\\)",
+        "D. For any convergent sequence \\((x_{i})_{i\\in \\mathbb{N}}\\in \\mathcal{H}^{\\mathbb{N}},\\lim_{i\\to \\infty}x_{i}\\in F.\\)"
+      ],
+      "reponse": 1,
+      "explication": "B. Tout Hilbert se décompose en \\(F\\oplus F^{\\perp}\\) pour \\(F\\) fermé."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\(\\mathcal{H}\\) be a Hilbert space. If \\(C \\subseteq \\mathcal{H}\\) a closed set and \\(x \\in \\mathcal{H}\\), then there exists a unique point \\(x_0 \\in C\\) such that \\(d(x, C) = d(x, x_0)\\).",
+      "choix": [
+        "A. False.",
+        "B. True."
+      ],
+      "reponse": 0,
+      "explication": "FAUX. Sans convexité, l'unicité du point de meilleure approximation n'est pas garantie."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "(True or False) Let \\(E\\) be a set and let \\(\\mathcal{C}\\) and \\(\\mathcal{D}\\) be two collections of subsets of \\(E\\). If \\(\\mathcal{C} \\subseteq \\mathcal{D}\\) then \\(\\sigma(\\mathcal{D}) \\subseteq \\sigma(\\mathcal{C})\\).",
+      "choix": [
+        "A. True.",
+        "B. False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si \\(\\mathcal{C}\\subseteq\\mathcal{D}\\), alors \\(\\sigma(\\mathcal{C})\\subseteq\\sigma(\\mathcal{D})\\)."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "Let \\((E, \\mathcal{E}, \\mu)\\) be a measure space and let \\((A_n)_{n \\in \\mathbb{N}} \\in \\mathcal{E}^{\\mathbb{N}}\\) with \\(\\mu(A_0) < +\\infty\\). Which one of the following statements is true?",
+      "choix": [
+        "A. \\(\\mu \\left( \\bigcup_{n\\in \\mathbb{N}}A_n\\right) = \\sup_{n\\in \\mathbb{N}}\\mu (A_n).\\)",
+        "B. \\(\\mu \\left( \\bigcup_{n\\in \\mathbb{N}}A_n\\right) = \\sum_{n\\in \\mathbb{N}}\\mu (A_n).\\)",
+        "C. \\(\\mu \\left( \\bigcup_{n\\in \\mathbb{N}}A_n\\right) = \\inf_{n\\in \\mathbb{N}}\\mu (A_n).\\)",
+        "D. \\(\\mu \\left( \\bigcup_{n\\in \\mathbb{N}}A_n\\right)\\leq \\sum_{n\\in \\mathbb{N}}\\mu (A_n).\\)"
+      ],
+      "reponse": 3,
+      "explication": "D. La mesure est sous-additive."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "Let \\( f: \\mathbb{R} \\to \\mathbb{R} \\) be a continuous function with respect to the usual topologies. Which one of the following statements is true?",
+      "choix": [
+        "A. For each  \\(U \\in \\mathcal{P}(\\mathbb{R})\\) ,  \\(f^{-1}(U) \\in \\mathcal{B}(\\mathbb{R})\\) .",
+        "B.  \\(f^{-1}([0,1]) = [0,1]\\) .",
+        "C. For each  \\(U \\in \\mathcal{B}(\\mathbb{R})\\) ,  \\(f^{-1}(U) \\in \\mathcal{B}(\\mathbb{R})\\) .",
+        "D. For any  \\(x \\in R\\) ,  \\(\\exists a \\in R\\)  such that  \\(f(a) = x\\) ."
+      ],
+      "reponse": 2,
+      "explication": "C. Une fonction continue est mesurable pour les boréliens."
+    }
+  ]
+}

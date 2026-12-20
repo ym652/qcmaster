@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "source": "2025 Quizz Bouafia 1.pdf",
+    "remarques": [
+      "PDF de correction : les questions sont des VRAI/FAUX, encodées en question_fermee avec choix VRAI/FAUX.",
+      "Coquille Q3 : « ∅, X ∈ ∅ » et « 6 est stable... » recopiés tels quels ; « 6 » semble désigner \\(\\mathcal{G}\\).",
+      "Image dans la correction Q8 : graphe de \\(f_n\\)."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "On considère l'espace \\( C([0,1];\\mathbb{C}) \\) des fonctions continues à valeurs complexes définies sur [0,1]. L'application \\( \\langle \\cdot ,\\cdot \\rangle \\) définie par\n\\[\\langle f, g \\rangle = \\int_ {0} ^ {1} f g \\qquad \\text {pour tous} f, g \\in C ([ 0, 1 ]; \\mathbb {C})\\]\nest un produit scalaire hermitien sur \\(C([0,1];\\mathbb{C})\\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. L'application proposée \\(\\langle\\cdot,\\cdot\\rangle\\) n'est pas antilinéaire à droite.\nUne variante correcte est le produit scalaire hermitien défini par\n\\[\\langle f, g \\rangle = \\int_ {0} ^ {1} f \\bar {g} \\qquad \\text {pour tous} f, g \\in C ([ 0, 1 ]; \\mathbb {C})\\]"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Soit \\( f \\colon X \\to Y \\) une application continue entre deux espaces métriques. Alors pour toute partie compacte \\( K \\subseteq X \\), l'image directe \\( f(K) \\) est compacte.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. C'est une proposition de cours, dont nous rappelons la preuve. Soit  \\( (u_{n}) \\)  une suite à termes dans  \\( f(K) \\) . Par définition de l'image directe, il existe une suite  \\( (x_{n}) \\)  à termes dans K telle que  \\( u_{n} = f(x_{n}) \\)  pour tout n. Comme K est compact, il existe une sous-suite  \\( (x_{\\varphi(n)})_{n} \\)  de  \\( (x_{n}) \\)  convergeant vers un point  \\( x \\in K \\) . Par continuité de f, on a  \\( u_{\\varphi(n)} = f(x_{\\varphi(n)}) \\to f(x) \\in f(K) \\) .\nPour les lecteurs intéressés, le résultat est également valable si X et Y sont seulement des espaces topologiques. En effet, pour montrer que  \\( f(K) \\)  est compacte, considérons une famille d'ouverts  \\( (U_{i})_{i\\in I} \\)  telle que\n\\[f (K) \\subseteq \\bigcup_ {i \\in I} U _ {i}.\\]\nOn a donc\n\\[K \\subseteq f ^ {- 1} (f (K)) \\subseteq \\bigcup_ {i \\in I} f ^ {- 1} (U _ {i})\\]\nPar continuité de \\(f\\), les \\(f^{-1}(U_i)\\) sont tous ouverts. On a donc un recouvrement ouvert de \\(K\\). Par compacté de \\(K\\), il existe une partie finie \\(J \\subseteq I\\) telle que\n\\[K \\subseteq \\bigcup_ {i \\in J} f ^ {- 1} (U _ {i})\\]\nD'où\n\\[f (K) \\subseteq \\bigcup_ {i \\in J} f (f ^ {- 1} (U _ {i})) \\subseteq \\bigcup_ {i \\in J} U _ {i}.\\]\nCeci exhibe un sous-recouvrement fini de \\((U_{i})_{i\\in I}\\) pour \\(f(K)\\) et établit la compacité de \\(f(K)\\)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "On considère un ensemble \\( X = \\{a, b\\} \\) à deux éléments. Alors \\( \\mathcal{G} = \\{\\emptyset, \\{a\\}, \\{a, b\\}\\} \\) est une topologie de \\( X \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. On vérifie :\n— ∅, X ∈ ∅;\n— 6 est stable par intersection finie;\n— 6 est stable par union quelconque."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Soient \\( E \\) un sous-ensemble convexe non vide d'un espace de Hilbert \\( H \\) et \\( x \\in H \\). Alors il existe \\( y \\in E \\) telle que la distance de \\( x \\) à \\( y \\) réalise le minimum des distances de \\( x \\) aux éléments de \\( E \\).",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Il manquerait l'hypothèse que \\(E\\) soit fermé pour appliquer le théorème de projection sur un convexe fermé (non vide).\nPour un contre-exemple, on peut choisir \\( H = \\mathbb{R} \\) et \\( E = ]0, \\infty[ \\), puis \\( x = 0 \\). On a bien sûr \\( d(x, E) = 0 \\) comme \\( x \\notin E \\), l'infimum\n\\[d (x, E) = \\inf \\{d (x, y): y \\in E \\}\\]\nn'est pas réalisé."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Sur l'espace \\(C([0,1])\\) des fonctions continues réelles sur \\([0,1]\\), les deux normes définies par\n\\[\\| f \\| _ {1} = \\int_ {0} ^ {1} | f |, \\qquad \\| f \\| _ {2} = \\left(\\int_ {0} ^ {1} | f | ^ {2}\\right) ^ {1 / 2}, \\qquad \\text {pour tout} f \\in C ([ 0, 1 ])\\]\nsont équivalentes.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Si tel était le cas, il existerait \\(C > 0\\) tel que\n\\[\\forall f \\in C ([ 0, 1 ]), \\qquad \\frac {1}{C} \\| f \\| _ {1} \\leqslant \\| f \\| _ {2} \\leqslant C \\| f \\| _ {1}.\\]\nSi l'on définit pour tout \\(n \\in \\mathbb{N}\\) la fonction \\(f_n: x \\mapsto x^n\\), alors on calcule aisément \\(\\|f_n\\|_1 = (n + 1)^{-1}\\) et \\(\\|f_n\\|_2 = (2n + 1)^{-1/2}\\). Ainsi, on obtiendrait des inégalités précédentes\n\\[\\| f _ {n} \\| _ {2} = O _ {n \\to \\infty} (\\| f _ {n} \\| _ {1})\\]\nce qui est faux."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "enonce": "On considère un ensemble \\( X \\) infini, muni de la distance \\( d \\) définie par \\( d(x, y) = 1 \\) pour tous points distincts \\( x, y \\in X \\) et \\( d(x, x) = 0 \\) pour tout \\( x \\in X \\). Alors \\( X \\) est compact.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Soit  \\( (x_{n}) \\)  une suite à termes dans X prenant des valeurs deux à deux distinctes. Une telle suite existe car X est infini. Pour tous n, m distincts, on a  \\( d(x_{n}, x_{m}) = 1 \\) . Il suit qu'aucune sous-suite de  \\( (x_{n}) \\)  ne pourrait converger (aucune ne serait de Cauchy). Donc X n'est pas compact."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "enonce": "On considère l'espace vectoriel \\(E\\) constitué des fonctions bornées (non nécessairement continues) \\([0,1] \\to \\mathbb{R}\\), muni de la norme \\(\\| \\cdot \\|_{\\infty}\\) définie par \\(\\| f \\|_{\\infty} = \\sup_{x \\in [0,1]} |f(x)|\\). Alors \\(E\\) est un espace de Banach.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 0,
+      "explication": "VRAI. Soit \\((f_n)\\) une suite de Cauchy dans \\(E\\) et \\(x \\in [0,1]\\). Pour \\(\\varepsilon > 0\\) donné, on trouve \\(N\\) (indépendant de \\(x\\)) tel que\n\\[\\forall n, m \\geqslant N, \\qquad \\| f _ {n} - f _ {m} \\| _ {\\infty} \\leqslant \\varepsilon .\\]\nComme \\( |f_n(x) - f_m(x)| \\leqslant \\|f_n - f_m\\|_{\\infty} \\), cela montre que la suite \\( (f_n(x)) \\) à termes dans \\( \\mathbb{R} \\) est de Cauchy. Comme \\( \\mathbb{R} \\) est complet, elle converge vers un réel que l'on note \\( f(x) \\). On a ainsi défini une fonction \\( f \\) et montrer que \\( f_n \\to f \\) simplement.\nMontrons que \\(f\\) est borné. Comme la suite \\((f_n)\\) est de Cauchy, elle est bornée dans \\(E\\), c'est-à-dire, qu'il existe \\(M \\geqslant 0\\) tel que \\(\\|f_n\\|_\\infty \\leqslant M\\) pour tout \\(n\\). Ainsi,\n\\[\\forall x \\in [ 0, 1 ], \\forall n, \\qquad | f _ {n} (x) | \\leqslant M\\]\nEn passant à la limite \\(n \\to \\infty\\) pour \\(x\\) fixé (mais arbitraire), on montre que \\(|f(x)| \\leqslant M\\), pour tout \\(x \\in [0,1]\\).\nMontrons maintenant que la convergence \\(f_{n}\\rightarrow f\\) est uniforme. Pour \\(\\varepsilon >0\\), il existe \\(N\\) tel que\n\\[\\forall n, m \\geqslant N, \\qquad \\| f _ {n} - f _ {m} \\| _ {\\infty} \\leqslant \\varepsilon\\]\nc'est-à-dire\n\\[\\forall n, m \\geqslant N, \\forall x \\in [ 0, 1 ], \\qquad | f _ {n} (x) - f _ {m} (x) | \\leqslant \\varepsilon\\]\nEn passant à la limite \\(m \\to \\infty\\), on obtient\n\\[\\forall n \\geqslant N, \\forall x \\in [ 0, 1 ], \\qquad | f _ {n} (x) - f (x) | \\leqslant \\varepsilon\\]\net en passant au suprémum sur x\n\\[\\forall n \\geqslant N, \\qquad \\| f _ {n} - f \\| _ {\\infty} \\leqslant \\varepsilon\\]\nce qui montre que \\(\\| f_n - f\\|_{\\infty}\\to 0\\)"
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "enonce": "On considère l'espace \\( C([0,1]) \\) des fonctions continues réelles sur \\( [0,1] \\) muni du produit scalaire défini par \\( \\langle f,g\\rangle = \\int_0^1 fg \\) pour tous \\( f,g\\in C([0,1]) \\). La forme linéaire \\( \\varphi \\colon C([0,1])\\to \\mathbb{R} \\) définie par \\( \\varphi (f) = f(0) \\) pour tout \\( f\\in C([0,1]) \\) est continue.",
+      "choix": ["VRAI", "FAUX"],
+      "reponse": 1,
+      "explication": "FAUX. Pour tout entier \\(n \\geqslant 1\\), définissons \\(f_n\\) la fonction dont le graphe est représenté ci-dessous.\nAlors, pour la norme induite par le produit scalaire\n\\[\\| f _ {n} \\| ^ {2} = \\int_ {0} ^ {1} f _ {n} (x) ^ {2} \\mathrm{d} x \\leqslant \\int_ {0} ^ {1 / n} \\mathrm{d} x = \\frac {1}{n}.\\]\nDonc \\( f_n \\to 0 \\) dans notre espace. Or \\( \\varphi(f_n) = 1 \\) pour tout \\( n \\in \\mathbb{N} \\), ce qui ne tend pas vers \\( \\varphi(0) \\) lorsque \\( n \\to \\infty \\). Comme \\( \\varphi \\) ne préserve pas les passages à la limite, \\( \\varphi \\) n'est pas continue.",
+      "explication_images": ["2025 Quizz Bouafia 1_image1"]
+    }
+  ]
+}

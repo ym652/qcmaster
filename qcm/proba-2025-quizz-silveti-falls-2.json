@@ -1,0 +1,121 @@
+{
+  "id": "proba-2025-quizz-silveti-falls-2",
+  "univers": "proba",
+  "nom": "Quizz 2 Silveti-Falls 2024-2025",
+  "source": "Silveti-Falls",
+  "ordre": 21,
+  "metadata": {
+    "source": "Quizz 2 Silveti-Falls, 2024-2025.pdf",
+    "corrections": [
+      "Q6 : question à réponses multiples (A et B) convertie en choix unique : les quatre propositions sont rappelées dans l'énoncé et les choix sont des combinaisons.",
+      "Q6 : « \\right.. » corrigé en « \\right. » et « & » manquant dans la proposition D.",
+      "Les lettres « A. », « B. »… ont été retirées des choix (le jeu les ajoute)."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Moment d’une VA",
+      "enonce": "(True or False) If a real-valued random variable $X$ admits a moment of order 1, it must admit a moment of order 2.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Un moment d'ordre 1 n'implique pas un moment d'ordre 2."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Mesure de Lebesgue",
+      "enonce": "What is the Lebesgue measure of the set $(\\mathbb{R} \\setminus \\mathbb{Q}) \\cap [0,1]$?",
+      "choix": [
+        "$+\\infty$.",
+        "0",
+        "1",
+        "This set is not Lebesgue-measurable."
+      ],
+      "reponse": 2,
+      "explication": "C. Les irrationnels de [0,1] ont mesure 1."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Fonction mesurable",
+      "enonce": "(True or False) Let $A \\in \\mathcal{P}(\\mathbb{R})$, then $1_A$ is a Lebesgue-measurable function.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si $A$ n'est pas Lebesgue-mesurable, $\\mathbb{1}_A$ ne l'est pas."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Convergence monotone",
+      "enonce": "For all $n \\in \\mathbb{N}$, let $f_n: (E, \\mathcal{E}, \\mu) \\to (\\overline{\\mathbb{R}}, \\mathcal{B}(\\overline{\\mathbb{R}}))$ be a measurable function. Which one of the following statements is NOT a requirement of the monotone convergence theorem?",
+      "choix": [
+        "$\\forall n\\in \\mathbb{N},\\forall x\\in E,f_n(x)\\geq 0.$",
+        "$\\forall n\\in \\mathbb{N},\\forall x\\in E,f_{n + 1}(x) - f_n(x)\\geq 0.$",
+        "There exists a measurable function $f \\colon (E, \\mathcal{E}, \\mu) \\to (\\overline{\\mathbb{R}}, \\mathcal{B}(\\overline{\\mathbb{R}}))$ such that $\\forall x \\in E, f_n(x) \\to f(x)$.",
+        "$\\forall n\\in \\mathbb{N},\\forall x\\in E,f_n(x) < + \\infty .$"
+      ],
+      "reponse": 3,
+      "explication": "D. La convergence monotone n'exige pas que les $f_n$ soient finies."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
+      "enonce": "(True or False) Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a locally integrable function and define, for all $u \\in \\mathbb{R}$, the function $F(u) = \\int_{[a,u]} f d\\lambda$; then, $F$ must be differentiable on $\\mathbb{R}$ and for all $x \\in \\mathbb{R}$, $F'(x) = f(x)$.",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Dérivation presque partout, pas nécessairement partout."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Fonction de répartition",
+      "enonce": "Which of the following functions represent a CDF associated to some distribution? Statements: (A) $F(x)=\\left\\{\\begin{array}{ll}0 & x<0\\\\ \\frac12 & 0\\le x<1\\\\ 1 & x\\ge 1\\end{array}\\right.$ ; (B) $F(x)=\\left\\{\\begin{array}{ll}0 & x<0\\\\ 1-e^{-x} & x\\ge 0\\end{array}\\right.$ ; (C) $F(x)=\\min\\{x,0\\}$ ; (D) $F(x)=\\left\\{\\begin{array}{ll}0 & x<0\\\\ x^{2} & x\\in[0,\\sqrt2]\\\\ 1 & x>\\sqrt2\\end{array}\\right.$. Select the correct combination.",
+      "choix": [
+        "A and C",
+        "A and B",
+        "B and D",
+        "C and D"
+      ],
+      "reponse": 1,
+      "explication": "A et B. A est une fonction de répartition avec des sauts de 1/2 en 0 et en 1 ; B est celle de la loi exponentielle de paramètre 1. C ne tend pas vers 1 en $+\\infty$ (elle vaut 0 pour $x\\ge0$) ; D n'en est pas une car $F(\\sqrt2)=2>1$."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Fonction de répartition",
+      "enonce": "(Complete the statement) Let $F$ be the CDF associated to a probability measure $\\mathbb{P}$ on $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$. Then, for any $x\\in \\mathbb{R}$ it holds",
+      "choix": [
+        "$\\mathbb{P}(\\{x\\}) = F(x_{+}) - F(x)$",
+        "$\\mathbb{P}(\\{x\\}) = F(x) - F(x_{-})$",
+        "$\\mathbb{P}(\\{x\\}) = F(x) - F(x_{+})$",
+        "$\\mathbb{P}(\\{x\\}) = F(x_{-}) - F(x)$"
+      ],
+      "reponse": 1,
+      "explication": "B. $\\mathbb{P}(\\{x\\})=F(x)-F(x_-)$."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Densité",
+      "enonce": "(True or False) Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a probability density function on $\\mathbb{R}$, then\n$$\n\\forall x \\in \\mathbb{R}, \\quad 1 - f (x) \\geq 0.\n$$",
+      "choix": [
+        "True.",
+        "False."
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Une densité peut dépasser 1 en certains points."
+    }
+  ]
+}

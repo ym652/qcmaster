@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "source": "2025 - Quiz Renfo 1 [Soussen_Silveti-Falls].pdf",
+    "remarques": [
+      "PDF non QCM : les questions ouvertes sont encodées avec le type question_ouverte, sans choix ni reponse.",
+      "Coquille Q3 : « Does f_n converges » recopié tel quel.",
+      "Q5 : notation limsup recopiée telle quelle."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_ouverte",
+      "enonce": "Let \\((E, \\|.\\|)\\) be a normed vector space. Show that \\(\\forall x, y \\in E\\), \\(\\|x\\| - \\|y\\| \\leq \\|x - y\\|\\).",
+      "explication": "[ Let \\(x\\) and \\(y \\in E\\). Applying the triangle inequality, we get:\n\\[\\begin{array}{l} \\| x \\| = \\| x - y + y \\| \\\\ \\leq \\| x - y \\| + \\| y \\|. \\\\ \\end{array}\\]\nThus,\n\\[\\| x \\| - \\| y \\| \\leq \\| x - y \\| \\tag{1}\\]\nBy interchanging \\(x\\) and \\(y\\) in this equation, we get:\n\\[\\| y \\| - \\| x \\| \\leq \\| x - y \\| \\tag{2}\\]\nAccording to (1) and (2),\n\\[\\left| \\| x \\| - \\| y \\| \\right| = \\max (\\| x \\| - \\| y \\|, \\| y \\| - \\| x \\|) \\leq \\| x - y \\|\\]\n]"
+    },
+    {
+      "id": "2",
+      "type": "question_ouverte",
+      "enonce": "Define \\(q:\\mathbb{R}^3\\mapsto \\mathbb{R}_+\\) by \\(q(x_{1},x_{2},x_{3}) = |x_{1}| + 3|x_{1} + x_{2} - x_{3}| + |x_{3} - x_{2}|\\).\nIs \\(q\\) a norm on \\(\\mathbb{R}^3\\)? Justify.",
+      "explication": "[q is not a norm:  \\(q(0,1,1)=0\\) , so the positive definiteness property is not satisfied]"
+    },
+    {
+      "id": "3",
+      "type": "question_ouverte",
+      "enonce": "Let \\(a \\in ]0,1]\\). For \\(n \\in \\mathbb{N}\\) and \\(x \\in [0,a]\\), define \\(f_n(x) = x^n\\).\nRecall the definition of the infinity norm of a continuous function \\( f \\) on \\([0, a]\\).\nDoes \\( f_{n} \\) converges to \\( f = 0 \\) in infinity norm? (justify your answer)",
+      "explication": "[\n\\(\\| f\\|_{\\infty} = \\sup_{x\\in [0,a]}|f(x)|.\\)\n- For all \\( n \\), \\( \\| f_n - f \\|_{\\infty} = \\sup_{x \\in [0, a]} |x^n| = a^n \\). Since \\( a^n \\) converges towards 0 when \\( a < 1 \\) and to 1 when \\( a = 1 \\), uniform convergence holds only if \\( a < 1 \\).\n]"
+    },
+    {
+      "id": "4",
+      "type": "question_ouverte",
+      "enonce": "Determine whether the following sequences are Cauchy (briefly justify your answers).\n- \\( u_{n} = \\frac{\\sin n}{2^{n}} \\)\n- \\( v_{n} = (-1)^{n} + \\frac{1}{n} \\)\n- \\( w_{n} = \\sum_{k=1}^{n} \\frac{1}{k} \\)",
+      "explication": "[Since \\(\\mathbb{R}\\) is complete, a sequence satisfies the Cauchy property if and only if it is convergent]\n- \\( u_{n} = \\frac{\\sin n}{2^{n}} \\) [Yes, \\( u_{n} \\to 0 \\)]\n- \\( v_{n} = (-1)^{n} + \\frac{1}{n} \\) [No, \\( v_{n} \\) does not converge]\n- \\( w_{n} = \\sum_{k=1}^{n} \\frac{1}{k} \\) [No, \\( w_{n} \\to \\infty \\)]"
+    },
+    {
+      "id": "5",
+      "type": "question_ouverte",
+      "enonce": "Let \\((u_{n})_{n\\in \\mathbb{N}}\\in \\mathbb{R}^{\\mathbb{N}}\\) and \\(\\ell \\in \\mathbb{R}\\). Are the following statements true or false? (prove your answers)\n(a) \\(\\{\\exists n\\in \\mathbb{N}:\\forall k\\geq n,u_k <   \\ell \\} \\Rightarrow \\limsup_{n\\to \\infty}u_n\\leq \\ell\\)\n(b) \\(\\{\\exists n\\in \\mathbb{N}:\\forall k\\geq n,u_k <   \\ell \\} \\Rightarrow \\limsup_{n\\to \\infty}u_n <   \\ell\\)",
+      "explication": "[ Let \\( S_{n} = \\sup_{k \\geq n} u_{k} \\).\n(a) The claim is correct. Proof: Let \\( n \\) such that \\( \\forall k \\geq n, u_k < \\ell \\). Clearly, \\( S_n \\leq \\ell \\). Since \\( (S_p)_{p \\in \\mathbb{N}} \\) is non-increasing, we get \\( \\lim_{p \\to \\infty} S_p \\leq S_n \\leq \\ell \\), that is, \\( \\limsup_{n \\to \\infty} u_n \\leq \\ell \\).\n(b) The claim is wrong. Proof: Consider the following counter-example: \\( u_{n} = -\\frac{1}{n + 1} \\) with \\( \\ell = 0 \\). Since \\( u_{n} < 0 \\), the assumption in the claim is satisfied for \\( n = 0 \\) (\\( \\forall k \\geq 0 \\), \\( u_{k} < 0 \\)). But the result is not (\\( \\limsup_{n \\to \\infty} u_{n} = \\lim_{n \\to \\infty} u_{n} = 0 \\)) ]"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "source": "Corrigé quizz 3 Silveti-Falls 2025_2026_2025.pdf",
+    "remarques": [
+      "Aucune clé de réponses ni correction détaillée n'est fournie dans le PDF ; les réponses et explications ont été ajoutées.",
+      "Q3 : la formule recopiée telle quelle ne correspond à aucune des options ; réponse laissée vide et signalement.",
+      "Q5 : notations \\(\\iint_{F}E\\) et \\(\\iint_{E}F\\) recopiées telles quelles."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "enonce": "Which of the following measure spaces are \\(\\sigma\\)-finite measure spaces?",
+      "choix": [
+        "A. \\((\\mathbb{Z},\\mathcal{P}(\\mathbb{Z}),\\#)\\) where \\(\\#\\) is the counting measure.",
+        "B. \\((\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)\\) where \\(\\lambda\\) is the Lebesgue measure.",
+        "C. \\((\\Omega, \\mathcal{F}, \\mathbb{P})\\) where \\(\\mathbb{P}\\) is a probability measure.",
+        "D. \\((\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\#)\\) where \\(\\#\\) is the counting measure."
+      ],
+      "reponse": [0, 1, 2],
+      "explication": "A, B et C. \\(\\mathbb{Z}\\) est dénombrable et recouvert par des singletons de mesure finie ; \\(\\mathbb{R}\\) est recouvert par les \\([-n,n]\\) de mesure de Lebesgue finie ; une probabilité est une mesure finie. La mesure de comptage sur \\(\\mathbb{R}\\) n'est pas \\(\\sigma\\)-finie."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "enonce": "Let \\((\\Omega, \\mathcal{F}, \\mathbb{P})\\) be a probability space and \\(X\\) a real-valued random variable defined on \\(\\Omega\\). Let \\(F\\) be the cdf associated to \\(X\\). Which of the following must be true of \\(F\\)?",
+      "choix": [
+        "A. For all \\(x, y \\in \\mathbb{R}\\), \\(x \\leq y \\implies F(x) \\leq F(y)\\).",
+        "B. For all \\(x \\in \\mathbb{R}\\), \\(F: x \\mapsto \\mathbb{P}_X([x, +\\infty[)\\).",
+        "C. For all \\(a \\in \\mathbb{R}\\), \\(\\lim_{x \\to a^{-}} F(x) = F(a)\\).",
+        "D. \\(\\lim_{x\\to +\\infty}F(x) = 0\\) and \\(\\lim_{x\\to -\\infty}F(x) = 1\\)."
+      ],
+      "reponse": [0],
+      "explication": "A. Une fonction de répartition est croissante. B est faux (c'est \\(\\mathbb{P}_X(]-\\infty,x])\\)); C est faux (continuité à droite, pas à gauche); D est inversé."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "enonce": "A real-valued random variable \\(X\\) has a law which admits a density function \\(f\\colon \\mathbb{R}\\to \\mathbb{R}\\) that satisfies \\(f(x) = \\frac{1}{12\\sqrt{2\\pi}} e^{-(\\frac{2 - 8x + 16}{288})}\\). Which of the following are true?",
+      "choix": [
+        "A. \\(\\mathbb{E}(X) = 4\\) and \\(\\operatorname{Var}(X) = 12\\).",
+        "B. \\(\\mathbb{E}(X) = 6\\) and \\(\\operatorname{Var}(X) = 8\\).",
+        "C. \\(\\mathbb{E}(X) = 8\\) and \\(\\operatorname{Var}(X) = 6\\).",
+        "D. \\(\\mathbb{E}(X) = 12\\) and \\(\\operatorname{Var}(X) = 4\\)."
+      ],
+      "reponse": [],
+      "explication": "Aucune option ne correspond à la formule recopiée telle quelle : l'exposant n'est pas quadratique et la fonction proposée n'est pas une densité intégrable. Coquille probable dans le PDF ; signalé dans metadata.remarques."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "enonce": "Let \\(\\lambda > 0\\). A real-valued random variable \\(X\\) has a law which admits a density function \\(f: \\mathbb{R} \\to \\mathbb{R}\\) that satisfies \\(f(x) =\\)\n\\[\\left\\{ \\begin{array}{l l} \\lambda e ^ {- \\lambda x} & \\text {if} x \\geq 0, \\\\ 0 & \\text {if} x <   0. \\end{array} \\right.\\]\nWhich of the following are true?",
+      "choix": [
+        "A. \\(\\mathbb{E}(X) = \\frac{1}{\\lambda}\\) and \\(\\operatorname{Var}(X) = \\frac{1}{\\lambda^2}\\).",
+        "B. \\(\\mathbb{E}(X) = \\lambda\\) and \\(\\operatorname{Var}(X) = \\lambda^2\\).",
+        "C. \\(\\mathbb{E}(X) = \\frac{1}{\\lambda^2}\\) and \\(\\operatorname{Var}(X) = \\frac{1}{\\lambda}\\).",
+        "D. \\(\\mathbb{E}(X) = \\lambda^2\\) and \\(\\operatorname{Var}(X) = \\lambda\\)."
+      ],
+      "reponse": [0],
+      "explication": "A. Pour la loi exponentielle de paramètre \\(\\lambda\\), \\(\\mathbb{E}(X)=1/\\lambda\\) et \\(\\operatorname{Var}(X)=1/\\lambda^2\\)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "enonce": "Let \\((E, \\mathcal{E}, \\mu)\\) and \\((F, \\mathcal{F}, \\nu)\\) be two \\(\\sigma\\)-finite measure spaces. Let \\(f: E \\times F \\to \\mathbb{R}_+\\) be a measurable function. Which of the following statements are true?",
+      "choix": [
+        "A. The function \\( y \\mapsto \\int_{E} f(x, y) \\mu(dx) \\) is \\( \\mathcal{F} \\) measurable.",
+        "B. \\(\\int_{E\\times F}f(x,y)\\mu \\otimes \\nu (dx,dy) = \\iint_{F}E f(x,y)\\mu (dx)\\nu (dy).\\)",
+        "C. \\(\\int_{E\\times F}f(x,y)\\mu \\otimes \\nu (dx,dy) = \\iint_{E}F f(x,y)\\nu (dy)\\mu (dx).\\)",
+        "D. \\(\\int_{E\\times F}f(x,y)\\mu \\otimes \\nu (dx,dy) <   + \\infty .\\)"
+      ],
+      "reponse": [0, 1, 2],
+      "explication": "A, B et C. Ce sont les conclusions de Tonelli/Fubini pour une fonction mesurable positive sur des espaces \\(\\sigma\\)-finis. D n'est pas garanti : l'intégrale peut être infinie."
+    }
+  ]
+}
