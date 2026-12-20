@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>QCMaster – Cartes de maths</title>
 <meta name="color-scheme" content="dark light">
 <script>try { const t = localStorage.getItem("matheon:theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
@@ -373,8 +369,6 @@ nav { min-width:0; }
 </style>
 <script>window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, options: { enableMenu: false } };</script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
-</head>
-<body>
 <header>
   <a class="brand" href="#accueil"><i>Ω</i><span>QCMaster</span></a>
   <nav aria-label="Navigation principale">
@@ -501,7 +495,7 @@ nav { min-width:0; }
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
   <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline muted></video>
-  <audio id="walkSong" src="assets/walkout_song.mp3" preload="auto"></audio>
+  <audio id="walkSong" src="assets/walkout_song.wav" preload="auto"></audio>
   <div class="walk-info" id="walkInfo" aria-live="polite"></div>
   <div class="walk-card" id="walkCard"></div>
   <button class="btn ghost" id="walkSkip" type="button">Passer</button>
@@ -518,7 +512,7 @@ nav { min-width:0; }
       « Intégrale de Lebesgue », sans toucher à la progression.
    2. Bouton « ⚡ XP max (test) » dans l’aperçu de chaque carte (sideHTML, data-act="xpmax",
       fonction testXP) : met l’XP de la carte au maximum et la débloque, ou remet l’XP à 0 si elle y est déjà (sans la reverrouiller).
-   3. Walkout : une seule vidéo (assets/walkout.mp4) et une seule musique (assets/walkout_song.mp3)
+   3. Walkout : une seule vidéo (assets/walkout.mp4) et une seule musique (assets/walkout_song.wav)
       pour toutes les cartes (playWalkout).
    4. Page « Spin » cachée (onglet #spin, attribut hidden) et son bouton « Réinitialiser ma
       collection (test) » (#wipe) : seul moyen actuel de remettre la progression à zéro.
@@ -1441,29 +1435,26 @@ const videoPrete = () => new Promise(res => {
   const t = setTimeout(fin, 3000);   /* au pire on lance quand même après 3 s */
   evs.forEach(ev => walkVid.addEventListener(ev, f));
 });
-/* Musique du walkout : jouée en même temps que le son de la vidéo, calée sur l’horloge de la vidéo.
-   WALK_MUSIQUE_DEPART = position (s) de la musique quand la vidéo est à 0 s.
-   3.29 : le gros coup de la vidéo (4,69 s) tombe sur celui de la musique (7,98 s).
-   2.19 : le 2e coup de la vidéo (2,89 s) tomberait sur le 1er coup net de la musique (5,08 s). */
-const walkSong = $("#walkSong"), WALK_MUSIQUE_DEPART = 3.29, WALK_MUSIQUE_VOL = 0.8, WALK_MUSIQUE_LATENCE = 0.08;
-const WALK_MUSIQUE_ENTREE = 4.0;   /* la musique n’entre qu’à cet instant de la vidéo (s), déjà calée */
-let musiqueOn = false, fonduMusique = 0, dernierSync = 0;
+/* Musique du walkout (assets/walkout_song.wav) : lancée en même temps que la vidéo, volume par défaut (1), sans fondu à l’entrée ni à la sortie.
+   La vidéo est toujours muette : seule la musique porte le son (coupée si le son du site est coupé).
+   WALK_AUDIO_AVANCE = réglage de synchro, en secondes. 0 = l’audio démarre à 0 s quand la vidéo démarre à 0 s.
+     Valeur positive : l’audio est AVANCÉ (on joue plus loin dans l’audio, il sonne plus tôt par rapport à l’image).
+     Valeur négative : l’audio est RETARDÉ (il n’entre qu’après le début de la vidéo). */
+const walkSong = $("#walkSong"), WALK_AUDIO_AVANCE = 0;
+let musiqueOn = false, dernierSync = 0;
 function syncMusique() {   /* appelée à chaque image tant que la vidéo joue */
-  if (walkVid.paused || walkVid.currentTime < WALK_MUSIQUE_ENTREE) return;
-  walkSong.muted = !SND.on;   /* la vidéo est toujours muette : seule la musique porte le son (coupée si le son du site est coupé) */
-  const cible = WALK_MUSIQUE_DEPART + walkVid.currentTime;
+  if (walkVid.paused || walkVid.readyState < 3) return;
+  const cible = walkVid.currentTime + WALK_AUDIO_AVANCE;
+  if (cible < 0) return;   /* audio retardé : pas encore son tour */
+  walkSong.muted = !SND.on; walkSong.volume = 1;
   if (!musiqueOn) {
-    musiqueOn = true; clearInterval(fonduMusique); dernierSync = performance.now();
-    walkSong.currentTime = cible + WALK_MUSIQUE_LATENCE; walkSong.volume = WALK_MUSIQUE_VOL; walkSong.play().catch(() => {});
-  } else if (Math.abs(walkSong.currentTime - cible) > 0.12 && performance.now() - dernierSync > 600) {   /* rattrape un décalage */
-    dernierSync = performance.now(); walkSong.currentTime = cible + WALK_MUSIQUE_LATENCE;
+    musiqueOn = true; dernierSync = performance.now();
+    walkSong.currentTime = cible; walkSong.play().catch(() => {});
+  } else if (Math.abs(walkSong.currentTime - cible) > 0.15 && performance.now() - dernierSync > 600) {   /* rattrape une dérive */
+    dernierSync = performance.now(); walkSong.currentTime = cible;
   }
 }
-function arreterMusique() {
-  clearInterval(fonduMusique); musiqueOn = false;
-  if (walkSong.paused) return;
-  fonduMusique = setInterval(() => { walkSong.volume = Math.max(0, walkSong.volume - 0.1); if (walkSong.volume <= 0.01) { clearInterval(fonduMusique); walkSong.pause(); } }, 30);   /* fondu de 0,3 s */
-}
+function arreterMusique() { musiqueOn = false; walkSong.pause(); }
 const WALK_CRIS = [0.98, 2.88, 4.76];   /* secondes dans la vidéo : les trois coups de basse / cris des supporters (mesurés sur le son) */
 const WALK_SCENE = 7.2;   /* secondes : le flash blanc de la vidéo retombe et la scène du stade apparaît (écoute l’événement « walkscene » sur #walk) */
 const SYMB = { globales: "∞", mesure: "μ", proba: "ℙ", edo: "∂" };   /* symbole stylisé de chaque univers */
@@ -1866,5 +1857,5 @@ function route() {
 addEventListener("hashchange", () => { sfx("nav"); route(); });
 route(); refreshAll(); storage.connect();
 </script>
-</body>
-</html>
+
+</body></html>
