@@ -2,6 +2,7 @@
   "id": "mesure-mesurabilite-lebesgue",
   "univers": "mesure",
   "nom": "Fonctions mesurables et intégrale de Lebesgue",
+  "source": "IA",
   "ordre": 2,
   "questions": [
     {
