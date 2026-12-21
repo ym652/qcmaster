@@ -1,0 +1,114 @@
+{
+  "id": "proba-2023-qcm-bouafia-8",
+  "univers": "proba",
+  "nom": "2023 QCM Bouafia 8",
+  "source": "Bouafia",
+  "ordre": 9,
+  "metadata": {
+    "source": "Quizz Bouafia 8_2023.pdf",
+    "corrections": [
+      "Q1 : « t ∈ R » → ℝ ; « XZ à la même fonction » → « XZ a la même fonction ».",
+      "Q4 : énoncé incomplet, complété par « Alors (X,Y) est un vecteur gaussien. »",
+      "Q7 : « x ∈ R » corrigé en « x ∈ ℝⁿ ».",
+      "Q8 : μ = μ_{X+Y} − μ_X corrigé en μ_{X+Y} − μ_Y ; « 𝒩(μ,σ) » corrigé en « 𝒩(μ,σ²) » ; formulation de la borne sur φ_X allégée."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Covariance",
+      "enonce": "Soient $X$ et $Y$ deux variables aléatoires gaussiennes. Si $\\operatorname{Cov}(X, Y) = 0$, alors $X$ et $Y$ sont indépendants.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Il manque l'hypothèse que $(X,Y)$ soit gaussien pour conclure affirmativement. Pour un contre-exemple, on choisit X et Z indépendantes, avec X de loi $\\mathcal{N}(0,1)$ et Z de loi donnée par $\\mathbb{P}(Z=1)=\\mathbb{P}(Z=-1)=1/2$. On affirme que ZX est gaussien. En effet, on calcule la fonction caractéristique de ZX, donnée en $t\\in \\mathbb{R}$ par\n$$\n\\begin{array}{l} \\mathbb{E} (e^{i t X Z}) = \\mathbb{E} \\left(e^{i t X} \\mathbb{1}_{Z = 1} + e^{- i t X} \\mathbb{1}_{Z = - 1}\\right) \\\\ = \\mathbb{E} (e^{i t X}) \\mathbb{E} (\\mathbb{1}_{Z = 1}) + \\mathbb{E} (e^{- i t X}) \\mathbb{E} (\\mathbb{1}_{Z = - 1}) \\\\ \\end{array}\n$$\npar indépendance de X et Z. D'où\n$$\n\\mathbb{E} (e^{i t X Z}) = \\frac{\\varphi_{X} (t) + \\varphi_{X} (- t)}{2}\n$$\nOr $\\varphi_{X}$ est une fonction paire (car $\\varphi_{X}(t) = e^{-t^{2}/2}$), donc $XZ$ a la même fonction caractéristique que $X$, et suit donc la loi $\\mathcal{N}(0,1)$.\nOn pose donc $Y = XZ$, qui est gaussien par ce qui précède. On a\n$$\n\\mathrm{Cov} (X, Y) = \\mathbb{E} (X Y) = \\mathbb{E} (X^{2} Z) = \\mathbb{E} (X^{2}) \\mathbb{E} (Z) = 0.\n$$\nOr $X$ et $XZ$ ne sont pas indépendantes, par exemple\n$$\n\\mathbb{P} (| X | \\geqslant 1, | X Z | \\geqslant 1) = \\mathbb{P} (| X | \\geqslant 1) > \\mathbb{P} (| X | \\geqslant 1) \\mathbb{P} (| X Z | \\geqslant 1).\n$$"
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Covariance",
+      "enonce": "Soient $X$ et $Y$ deux variables aléatoires gaussiennes. Si $X$ et $Y$ sont indépendants, alors $\\operatorname{Cov}(X, Y) = 0$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Ce résultat est vrai même sans l'hypothèse gaussienne (mais il faut quand même que X, Y soient dans $L^{2}$ pour que la covariance ait un sens)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "Si $X = (X_{1}, X_{2})$ et $Y = (Y_{1}, Y_{2})$ sont deux vecteurs gaussiens, alors $X + Y = (X_{1} + Y_{1}, X_{2} + Y_{2})$ est gaussien.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Il manque l'hypothèse que $X$ et $Y$ soient conjointement gaussiens (c'est-à-dire que $(X_1, X_2, Y_1, Y_2)$ soit un vecteur gaussien).\nPour un contre-exemple, on reprend l'idée de la question 1. On sait qu'il existe deux variables aléatoires gaussiennes $U$ et $V$ qui sont décorrélées mais non indépendantes. Cela implique que $(U,V)$ ne soit pas un vecteur gaussien. Il existe donc $\\lambda,\\mu\\in\\mathbb{R}$ tels que $\\lambda U+\\mu V$ ne soit pas gaussien. Il suffit de poser $X=(\\lambda U,0)$ et $Y=(0,\\mu V)$."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "Soient $X$ et $Y$ deux variables aléatoires gaussiennes indépendantes. Alors $(X,Y)$ est un vecteur gaussien.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Toute combinaison linéaire de $X$ et $Y$ est gaussienne. Ainsi, par définition, $(X,Y)$ est un vecteur gaussien."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "La matrice de covariance d'un vecteur gaussien est symétrique et définie positive.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Elle peut être en général symétrique positive (et toutes les matrices symétriques positives sont les matrices de covariance d'un vecteur gaussien)."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "Si $(X,Y)$ est un couple gaussien, alors $\\max (X,Y)$ est une variable aléatoire gaussienne.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Si $X$ est une variable aléatoire gaussienne, alors $(X, -X)$ est un couple gaussien (pourquoi?). Si le résultat était vrai, alors $|X| = \\max(X, -X)$ serait gaussien. Or $|X|$ a une loi supportée sur $\\mathbb{R}^{+}$, et ce comportement n'est pas gaussien."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Densité",
+      "enonce": "Si $X = (X_{1},\\ldots ,X_{n})$ est un vecteur aléatoire gaussien centré, de matrice de covariance $D$, alors la densité de $X$ est donnée par\n$$\nf_{X} (x) = \\frac{1}{(2 \\pi)^{n / 2} \\sqrt{\\det D}} \\exp \\left(- \\frac{\\langle x , D x \\rangle}{2}\\right) \\quad \\text{pour } \\lambda\\text{-presque tout } x \\in \\mathbb{R}^{n}.\n$$",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Tout d'abord, un vecteur gaussien n'admet de densité que lorsque $\\det D > 0$. Dans ce cas, la matrice intervenant dans l'exponentielle est $D^{-1}$ au lieu de $D$."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "Si $X$ et $Y$ sont des variables aléatoires indépendantes, telles que $Y$ et $X + Y$ soient gaussiennes, alors $X$ est gaussienne.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Il s'agit de la question la plus difficile (mais la plus intéressante, et qui montre tout l'intérêt de raisonner en terme de fonctions caractéristiques). Notons $\\mu_{Y},\\sigma_{Y}^{2}$ d'une part, et $\\mu_{X + Y},\\sigma_{X + Y}^{2}$ d'autre part les paramètres des lois de $Y$ et $X + Y$. Comme $X$ et $Y$ sont indépendantes, on a\n$$\n\\varphi_{X + Y} (t) = \\varphi_{X} (t) \\varphi_{Y} (t)\n$$\npour tout $t \\in \\mathbb{R}$. Comme on connaît l'expression des fonctions caractéristiques de v.a gaussiennes, on déduit\n$$\n\\exp \\left(i \\mu_{X + Y} t - \\frac{\\sigma_{X + Y}^{2} t^{2}}{2}\\right) = \\varphi_{X} (t) \\exp \\left(i \\mu_{Y} t - \\frac{\\sigma_{Y}^{2} t^{2}}{2}\\right)\n$$\nD'où\n$$\n\\varphi_{X} (t) = \\exp \\left(i (\\mu_{X + Y} - \\mu_{Y}) t - \\frac{(\\sigma_{X + Y}^{2} - \\sigma_{Y}^{2}) t^{2}}{2}\\right)\n$$\nDe plus, $\\varphi_{X}$ est bornée ($|\\varphi_{X}(t)| \\leqslant 1$ pour tout $t$), ce qui impose ici que $\\sigma_{X+Y}^{2} - \\sigma_{Y}^{2} \\geqslant 0$, on peut donc poser\n$$\n\\mu = \\mu_{X + Y} - \\mu_{Y} \\qquad \\text{et} \\qquad \\sigma = \\sqrt{\\sigma_{X + Y}^{2} - \\sigma_{Y}^{2}}.\n$$\nOn reconnaît dans\n$$\n\\varphi_{X} (t) = \\exp \\left(i \\mu t - \\frac{\\sigma^{2} t^{2}}{2}\\right)\n$$\nque $X$ suit la loi gaussienne $\\mathcal{N}(\\mu, \\sigma^{2})$."
+    }
+  ]
+}

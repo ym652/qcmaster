@@ -1,0 +1,138 @@
+{
+  "id": "mesure-2023-qcm-bouafia-4",
+  "univers": "mesure",
+  "nom": "2023 QCM Bouafia 4",
+  "source": "Bouafia",
+  "ordre": 18,
+  "metadata": {
+    "source": "Quizz Bouafia 4_2023.pdf",
+    "corrections": [
+      "Q1 : « X → R » corrigé en « X → ℝ » ; dans l'explication, « tel que » → « telle que » et N = {|f| ≥ C} corrigé en N = {|f| > C} (sinon N n'est pas μ-négligeable pour f constante).",
+      "Q4 : φ(f) ≤ … corrigé en |φ(f)| ≤ …",
+      "Q6 : fonction f_n manquante après liminf dans l'énoncé.",
+      "Q7 : « Dans F est » corrigé en « Alors F est »."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Espace L∞",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré. Toute fonction mesurable essentiellement bornée $X \\to \\mathbb{R}$ coïncide $\\mu$-presque partout avec une fonction mesurable bornée.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Par définition d'une fonction $f$ mesurable essentiellement bornée, il existe une constante $C$ telle que l'ensemble\n$$\nN = \\{x \\in X: |f(x)| > C \\}\n$$\nsoit de $\\mu$-mesure nulle. La fonction $g = \\mathbb{1}_{X \\setminus N} f$ est bornée et coïncide $\\mu$-presque partout avec $f$."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Espace L²",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré. Si $f,g\\in L^{2}(X,\\mathcal{T},\\mu)$, alors $fg\\in L^{2}(X,\\mathcal{T},\\mu)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, on choisit $X = ]0,1]$, muni de sa tribu borélienne et de la mesure de Lebesgue, et on prend pour $f$ et $g$ la même fonction $x \\mapsto \\frac{1}{\\sqrt[3]{x}}$.\nNote : en toute généralité, le produit de deux fonctions $L^{2}$ est $L^{1}$, par l'inégalité de Hölder."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Espace L∞",
+      "enonce": "Si $(X,\\mathcal{T},\\mu)$ est un espace mesuré fini, alors $L^1 (X,\\mathcal{T},\\mu)\\subseteq L^{\\infty}(X,\\mathcal{T},\\mu)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Comme contre-exemple, on choisit $X = ]0,1]$ muni de sa tribu borélienne et de la mesure de Lebesgue, et on remarque que $x \\mapsto x^{-1/2}$ est $L^1$, mais pas $L^\\infty$."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Espace L²",
+      "enonce": "Soient $(X,\\mathcal{T},\\mu)$ un espace mesuré, $p,q\\in [1,\\infty ]$ des exposants de Hölder conjugués et $g\\in L^{q}(X,\\mathcal{T},\\mu)$. L'application $f\\mapsto \\int fg\\mathrm{d}\\mu$ est une forme linéaire continue sur $L^{p}(X,\\mathcal{T},\\mu)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Notons $\\varphi\\colon L^{p}(X,\\mathcal{T},\\mu)\\to\\mathbb{R}$ définie par\n$$\n\\forall f \\in L^{p} (X, \\mathcal{T}, \\mu), \\qquad \\varphi (f) = \\int f g \\mathrm{d} \\mu\n$$\nCette fonction est tout d'abord bien définie, par l'inégalité de Hölder, qui garantit l'intégrabilité de $fg$ dès lors que $f$ est $L^{p}$. Elle est linéaire, par linéarité de l'intégrale. Comme de plus $|\\varphi(f)| \\leqslant \\|g\\|_{q}\\|f\\|_{p}$ vaut pour tout $f$ (c'est justement l'inégalité de Hölder), on conclut que $\\varphi$ est continue (de norme $\\|\\varphi\\| \\leqslant \\|g\\|_{q}$)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
+      "enonce": "Toute fonction Riemann-intégrable $[a, b] \\to \\mathbb{R}$ est bornée.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Lorsque $f\\colon [a,b]\\to \\mathbb{R}$ est Riemann-intégrable, il existe des fonctions $h_1,h_2\\colon [a,b]\\to \\mathbb{R}$ en escalier telles que $h_1\\leqslant f\\leqslant h_2$. Comme $h_1,h_2$ sont bornées, $f$ l'est aussi."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Lemme de Fatou",
+      "enonce": "On considère un espace mesuré $(X, \\mathcal{T}, \\mu)$ et $(f_n)$ une suite de fonctions mesurables $X \\to [0, \\infty]$. Alors $\\int \\liminf_{n \\to \\infty} f_n \\, \\mathrm{d}\\mu \\leqslant \\liminf_{n \\to \\infty} \\int f_n \\mathrm{d}\\mu$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. C'est le lemme de Fatou."
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
+      "enonce": "Soit $f\\colon [0,1]\\to \\mathbb{R}$ une fonction intégrable (sur $([0,1],\\mathcal{B}([0,1]),\\lambda)$). La fonction $F\\colon [0,1]\\to \\mathbb{R}$ définie par $x\\mapsto \\int_{[0,x]}f\\mathrm{d}\\lambda$ est dérivable et $F^{\\prime}(x) = f(x)$ pour tout $x\\in [0,1]$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Prenons $f = \\mathbb{1}_{[0,1/2]}$. Alors $F$ est la fonction affine par morceaux\n$$\nF \\colon x \\mapsto \\left\\{ \\begin{array}{l l} x & \\text{si} x \\leqslant 1 / 2 \\\\ 1 / 2 & \\text{si} x \\geqslant 1 / 2 \\end{array} \\right.\n$$\nqui n'est pas dérivable en 1/2."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Pour toute suite $u = (u_n)_{n \\in \\mathbb{N}}$, on note $\\| u \\|_1 = \\sum_{n=0}^{\\infty} |u_n|$. On appelle $\\ell^1(\\mathbb{N})$ l'espace vectoriel des suites $u$ telles que $\\| u \\|_1 < \\infty$ (c'est-à-dire des suites qui sont le terme général d'une série absolument convergente). Alors $(\\ell^1(\\mathbb{N}), \\| \\cdot \\|_1)$ est un espace de Banach.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Il faut remarquer que $\\ell^1(\\mathbb{N})$ est un cas particulier d'espace $L^1$, sur l'espace mesuré $\\mathbb{N}$, avec la tribu $\\mathcal{P}(\\mathbb{N})$ et la mesure de comptage. Le résultat découle alors du théorème de Riesz-Fischer. La complétude de $\\ell^1(\\mathbb{N})$ peut être également établie de manière ad hoc, en suivant la méthode de l'exercice II.1 qui a conclu à la complétude de $\\ell^2(\\mathbb{N})$."
+    },
+    {
+      "id": "9",
+      "type": "question_fermee",
+      "card": "Tribu borélienne",
+      "enonce": "L'ensemble $\\mathbb{Z}$ est une partie borélienne de $\\mathbb{R}$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. L'ensemble $\\mathbb{Z}$ est dénombrable, donc c'est un borélien de $\\mathbb{R}$ (autre preuve : $\\mathbb{Z}$ est fermé, donc borélien)."
+    },
+    {
+      "id": "10",
+      "type": "question_fermee",
+      "card": "Mesure de Lebesgue",
+      "enonce": "La mesure de Lebesgue possède au moins un atome.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour tout $x \\in \\mathbb{R}$, on a $\\lambda(\\{x\\}) = \\lambda([x, x]) = x - x = 0$."
+    }
+  ]
+}

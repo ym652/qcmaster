@@ -1,0 +1,88 @@
+{
+  "id": "proba-2025-quizz-silveti-falls-2025-3",
+  "univers": "proba",
+  "nom": "Quizz 3 Silveti-Falls 2025-2026",
+  "source": "Silveti-Falls",
+  "ordre": 26,
+  "metadata": {
+    "source": "Corrigé quizz 3 Silveti-Falls 2025_2026_2025.pdf",
+    "corrections": [
+      "Q1 et Q5 : réponses multiples converties en choix unique (combinaisons).",
+      "Q3 : la formule recopiée (« e^{-(2 - 8x + 16)/288} ») est corrigée en e^{-(x²-8x+16)/288}, soit la loi N(4,144) ; la proposition A (« Var = 12 », en fait l'écart-type) est corrigée en Var(X)=144.",
+      "Q5 : notations ∬ de B et C remplacées par des intégrales itérées.",
+      "Les lettres « A. », « B. »… ont été retirées des choix."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Mesure σ-finie",
+      "enonce": "Which of the following measure spaces are $\\sigma$-finite? (A) $(\\mathbb{Z},\\mathcal{P}(\\mathbb{Z}),\\#)$ where $\\#$ is the counting measure ; (B) $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$ where $\\lambda$ is the Lebesgue measure ; (C) $(\\Omega, \\mathcal{F}, \\mathbb{P})$ where $\\mathbb{P}$ is a probability measure ; (D) $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\#)$ where $\\#$ is the counting measure. Select the correct combination.",
+      "choix": [
+        "A and D",
+        "A, B and C",
+        "B and D",
+        "A, B, C and D"
+      ],
+      "reponse": 1,
+      "explication": "A, B et C. $\\mathbb{Z}$ est dénombrable, recouvert par des singletons de mesure finie ; $\\mathbb{R}$ est recouvert par les $[-n,n]$ de mesure de Lebesgue finie ; une probabilité est une mesure finie. La mesure de comptage sur $\\mathbb{R}$ n'est pas $\\sigma$-finie."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Fonction de répartition",
+      "enonce": "Let $(\\Omega, \\mathcal{F}, \\mathbb{P})$ be a probability space and $X$ a real-valued random variable defined on $\\Omega$. Let $F$ be the cdf associated to $X$. Which of the following must be true of $F$?",
+      "choix": [
+        "For all $x \\in \\mathbb{R}$, $F: x \\mapsto \\mathbb{P}_X([x, +\\infty[)$.",
+        "For all $a \\in \\mathbb{R}$, $\\lim_{x \\to a^{-}} F(x) = F(a)$.",
+        "$\\lim_{x\\to +\\infty}F(x) = 0$ and $\\lim_{x\\to -\\infty}F(x) = 1$.",
+        "For all $x, y \\in \\mathbb{R}$, $x \\leq y \\implies F(x) \\leq F(y)$."
+      ],
+      "reponse": 3,
+      "explication": "A. Une fonction de répartition est croissante. B est faux (c'est $\\mathbb{P}_X(]-\\infty,x])$) ; C est faux (continuité à droite, pas à gauche) ; D est inversé."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Loi gaussienne",
+      "enonce": "A real-valued random variable $X$ has a law which admits a density function $f\\colon \\mathbb{R}\\to \\mathbb{R}$ that satisfies $f(x) = \\frac{1}{12\\sqrt{2\\pi}} e^{-\\frac{x^2 - 8x + 16}{288}}$. Which of the following is true?",
+      "choix": [
+        "E(X)=6 and Var(X)=8",
+        "E(X)=8 and Var(X)=6",
+        "E(X)=4 and Var(X)=144",
+        "E(X)=12 and Var(X)=4"
+      ],
+      "reponse": 2,
+      "explication": "E(X)=4 et Var(X)=144. L'exposant vaut $-\\frac{(x-4)^2}{2\\cdot 144}$ : c'est la densité de la loi $\\mathcal{N}(4,144)$, de moyenne 4 et d'écart-type 12."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Loi exponentielle",
+      "enonce": "Let $\\lambda > 0$. A real-valued random variable $X$ has a law which admits a density function $f: \\mathbb{R} \\to \\mathbb{R}$ that satisfies $f(x) =$\n$$\n\\left\\{ \\begin{array}{l l} \\lambda e^{- \\lambda x} & \\text{if} x \\geq 0, \\\\ 0 & \\text{if} x < 0. \\end{array} \\right.\n$$\nWhich of the following are true?",
+      "choix": [
+        "$\\mathbb{E}(X) = \\frac{1}{\\lambda}$ and $\\operatorname{Var}(X) = \\frac{1}{\\lambda^2}$.",
+        "$\\mathbb{E}(X) = \\lambda$ and $\\operatorname{Var}(X) = \\lambda^2$.",
+        "$\\mathbb{E}(X) = \\frac{1}{\\lambda^2}$ and $\\operatorname{Var}(X) = \\frac{1}{\\lambda}$.",
+        "$\\mathbb{E}(X) = \\lambda^2$ and $\\operatorname{Var}(X) = \\lambda$."
+      ],
+      "reponse": 0,
+      "explication": "A. Pour la loi exponentielle de paramètre $\\lambda$, $\\mathbb{E}(X)=1/\\lambda$ et $\\operatorname{Var}(X)=1/\\lambda^2$."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Fubini–Tonelli",
+      "enonce": "Let $(E, \\mathcal{E}, \\mu)$ and $(F, \\mathcal{F}, \\nu)$ be two $\\sigma$-finite measure spaces and $f: E \\times F \\to \\mathbb{R}_+$ a measurable function. Which of the following statements are true? (A) $y \\mapsto \\int_{E} f(x, y)\\, \\mu(dx)$ is $\\mathcal{F}$-measurable ; (B) $\\int_{E\\times F}f \\,d(\\mu \\otimes \\nu) = \\int_{F}\\left(\\int_{E} f(x,y)\\,\\mu(dx)\\right)\\nu(dy)$ ; (C) $\\int_{E\\times F}f \\,d(\\mu \\otimes \\nu) = \\int_{E}\\left(\\int_{F} f(x,y)\\,\\nu(dy)\\right)\\mu(dx)$ ; (D) $\\int_{E\\times F}f \\,d(\\mu \\otimes \\nu) < +\\infty$. Select the correct combination.",
+      "choix": [
+        "A and D",
+        "B and D",
+        "A, B and C",
+        "C and D"
+      ],
+      "reponse": 2,
+      "explication": "A, B et C. Ce sont les conclusions de Tonelli pour une fonction mesurable positive sur des espaces $\\sigma$-finis. D n'est pas garanti : l'intégrale peut être infinie."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "proba-2023-qcm-bouafia-7",
+  "univers": "proba",
+  "nom": "2023 QCM Bouafia 7",
+  "source": "Bouafia",
+  "ordre": 8,
+  "metadata": {
+    "source": "Quizz Bouafia 7_2023.pdf",
+    "corrections": [
+      "Q5 : fin de phrase manquante dans l'énoncé, complétée par « alors A, B, C sont indépendants ».",
+      "Q6 : dernière ligne du calcul P(B)P(A) corrigée en P(B)P(A^c).",
+      "Q7 : « t → ∞ » précisé en « |t| → ∞ »."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "La transformée de Fourier d'une fonction dans $L^{1}(\\mathbb{R})$ est dans $L^{1}(\\mathbb{R})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Voir livret d'exercices, chapitre VIII, partie B, question VIII.1.1(b)."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "La transformée de Fourier d'une fonction dans $L^2 (\\mathbb{R})$ est dans $L^2 (\\mathbb{R})$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Voir le cours (la transformée de Fourier est, mieux, une isométrie de $L^2(\\mathbb{R})$ dans lui-même)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "Si $X$ est une variable aléatoire réelle dont la fonction caractéristique est\n$$\n\\varphi_{X} \\colon t \\mapsto \\frac{1}{2} + \\frac{e^{i t}}{2}\n$$\nalors $X$ suit la loi de Bernoulli de paramètre $1/2$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Par le théorème de transfert, on a, pour tout $t \\in \\mathbb{R}$,\n$$\n\\varphi_{X} (t) = \\mathbb{P} (X = 0) + \\mathbb{P} (X = 1) e^{i t} = \\frac{1}{2} + \\frac{e^{i t}}{2}\n$$"
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Loi d’une VA",
+      "enonce": "Soient $X$ et $Y$ deux variables aléatoires réelles ayant la même fonction caractéristique. Alors $X = Y$ presque sûrement.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. On rappelle que $\\varphi_{X} = \\varphi_{Y} \\iff X$ et $Y$ ont la même loi. On obtiendra un contre-exemple en considérant deux variables aléatoires de même loi qui ne coïncident pas presque sûrement (prendre par exemple $X$ et $Y$ de même loi non constante, indépendantes)."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Indépendance des VA",
+      "enonce": "Soit $(\\Omega, \\mathcal{F}, \\mathbb{P})$ un espace de probabilité. Si $A, B, C \\in \\mathcal{F}$ sont trois événements tels que $\\mathbb{P}(A \\cap B \\cap C) = \\mathbb{P}(A)\\mathbb{P}(B)\\mathbb{P}(C)$, alors $A, B, C$ sont indépendants.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, choisir deux événements $A, B$ non indépendants ($\\mathbb{P}(A \\cap B) \\neq \\mathbb{P}(A)\\mathbb{P}(B)$) puis $C = \\emptyset$.\nImportant : on rappelle que\n$$\nA, B, C \\text{indépendants} \\iff \\left\\{ \\begin{array}{l} \\mathbb{P} (A \\cap B) = \\mathbb{P} (A) \\mathbb{P} (B) \\\\ \\mathbb{P} (B \\cap C) = \\mathbb{P} (B) \\mathbb{P} (C) \\\\ \\mathbb{P} (A \\cap C) = \\mathbb{P} (A) \\mathbb{P} (C) \\\\ \\mathbb{P} (A \\cap B \\cap C) = \\mathbb{P} (A) \\mathbb{P} (B) \\mathbb{P} (C) \\end{array} \\right.\n$$\nL'hypothèse de l'énoncé est donc beaucoup plus faible que l'indépendance de $A, B, C$."
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Indépendance des VA",
+      "enonce": "Soit $(\\Omega, \\mathcal{F}, \\mathbb{P})$ un espace de probabilité. Si $A, B \\in \\mathcal{F}$ sont deux événements tels que $\\mathbb{P}(A \\cap B) = \\mathbb{P}(A)\\mathbb{P}(B)$, alors $\\mathbb{P}(A^c \\cap B) = \\mathbb{P}(A^c)\\mathbb{P}(B)$, où $A^c$ désigne le complémentaire de $A$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Les événements $A, B$ sont indépendants, il en va de même pour $A^c$ et $B$. Pour une solution plus détaillée,\n$$\n\\begin{array}{l} \\mathbb{P} (A^{c} \\cap B) = \\mathbb{P} (B) - \\mathbb{P} (A \\cap B) \\\\ = \\mathbb{P} (B) - \\mathbb{P} (A) \\mathbb{P} (B) \\\\ = \\mathbb{P} (B) (1 - \\mathbb{P} (A)) \\\\ = \\mathbb{P} (B) \\mathbb{P} (A^{c}). \\\\ \\end{array}\n$$"
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Transformée de Fourier",
+      "enonce": "Si $X$ est une variable aléatoire réelle admettant une densité de probabilité, alors sa fonction caractéristique $\\varphi_{X}$ vérifie $\\varphi_{X}(t) \\to 0$ lorsque $|t| \\to \\infty$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Voir le cours."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Indépendance des VA",
+      "enonce": "Si une variable aléatoire $X$ est indépendante avec elle-même, alors $X = 0$ presque sûrement.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour un contre-exemple, prendre la variable aléatoire constante $X = 1$."
+    }
+  ]
+}

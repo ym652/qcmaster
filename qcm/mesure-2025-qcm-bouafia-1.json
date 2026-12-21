@@ -1,6 +1,6 @@
 {
   "id": "mesure-2025-qcm-bouafia-1",
-  "univers": "mesure",
+  "univers": "topologie",
   "nom": "2025 QCM Bouafia 1",
   "source": "Bouafia",
   "ordre": 19,
@@ -16,7 +16,7 @@
     {
       "id": "1",
       "type": "question_fermee",
-      "card": "Espaces de Banach",
+      "card": "Espace de Hilbert",
       "enonce": "On considère l'espace $C([0,1];\\mathbb{C})$ des fonctions continues à valeurs complexes définies sur [0,1]. L'application $\\langle \\cdot ,\\cdot \\rangle$ définie par\n$$\n\\langle f, g \\rangle = \\int_{0}^{1} f g \\qquad \\text{pour tous} f, g \\in C ([ 0, 1 ]; \\mathbb{C})\n$$\nest un produit scalaire hermitien sur $C([0,1];\\mathbb{C})$.",
       "choix": [
         "VRAI",
@@ -28,7 +28,7 @@
     {
       "id": "2",
       "type": "question_fermee",
-      "card": "Espaces de Banach",
+      "card": "Ensemble ouvert",
       "enonce": "Soit $f \\colon X \\to Y$ une application continue entre deux espaces métriques. Alors pour toute partie compacte $K \\subseteq X$, l'image directe $f(K)$ est compacte.",
       "choix": [
         "VRAI",
@@ -52,7 +52,7 @@
     {
       "id": "4",
       "type": "question_fermee",
-      "card": "Espaces de Banach",
+      "card": "Espace de Hilbert",
       "enonce": "Soient $E$ un sous-ensemble convexe non vide d'un espace de Hilbert $H$ et $x \\in H$. Alors il existe $y \\in E$ tel que la distance de $x$ à $y$ réalise le minimum des distances de $x$ aux éléments de $E$.",
       "choix": [
         "VRAI",
@@ -76,7 +76,7 @@
     {
       "id": "6",
       "type": "question_fermee",
-      "card": "Espaces de Banach",
+      "card": "Ensemble ouvert",
       "enonce": "On considère un ensemble $X$ infini, muni de la distance $d$ définie par $d(x, y) = 1$ pour tous points distincts $x, y \\in X$ et $d(x, x) = 0$ pour tout $x \\in X$. Alors $X$ est compact.",
       "choix": [
         "VRAI",
@@ -100,7 +100,7 @@
     {
       "id": "8",
       "type": "question_fermee",
-      "card": "Espaces de Banach",
+      "card": "Espace de Hilbert",
       "enonce": "On considère l'espace $C([0,1])$ des fonctions continues réelles sur $[0,1]$ muni du produit scalaire défini par $\\langle f,g\\rangle = \\int_0^1 fg$ pour tous $f,g\\in C([0,1])$. La forme linéaire $\\varphi \\colon C([0,1])\\to \\mathbb{R}$ définie par $\\varphi (f) = f(0)$ pour tout $f\\in C([0,1])$ est continue.",
       "choix": [
         "VRAI",

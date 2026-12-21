@@ -1,0 +1,88 @@
+{
+  "id": "mesure-2025-cip-quiz-1",
+  "univers": "mesure",
+  "nom": "2025 CIP Quiz 1 Silveti-Falls",
+  "source": "Silveti-Falls",
+  "ordre": 25,
+  "metadata": {
+    "source": "CIP Quiz 1 English_2025.pdf",
+    "corrections": [
+      "Q1 : réponses multiples (C et D) converties en choix unique ; dans A et D, les $V_n$ sont pris dans la topologie de l'espace d'arrivée ($\\mathcal{T}'$), conformément à la clé du PDF.",
+      "Q2 : la norme de $W$ est notée $\\|\\cdot\\|'$ dans l'énoncé.",
+      "Q4 : le PDF indique D seul, mais C est aussi vrai : la question est convertie en combinaison (C et D).",
+      "Les lettres « A. », « B. »… ont été retirées des choix."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Ensemble ouvert",
+      "enonce": "Let $(E, \\mathcal{T})$ and $(F, \\mathcal{T}')$ be two topological spaces and $f: E \\to F$ a continuous mapping. Which of the following statements are TRUE? (A) $\\forall (V_n)_{n\\in \\mathbb{N}}\\in \\mathcal{T}'^{\\mathbb{N}},\\ f^{-1}\\left(\\bigcap_{n\\in \\mathbb{N}}V_n\\right)\\in \\mathcal{T}$ ; (B) $\\forall U\\in \\mathcal{T},\\ f(U)\\in \\mathcal{T}'$ ; (C) $\\forall V\\in \\mathcal{T}',\\ f^{-1}(V)\\in \\mathcal{T}$ ; (D) $\\forall (V_n)_{n\\in \\mathbb{N}}\\in \\mathcal{T}'^{\\mathbb{N}},\\ f^{-1}\\left(\\bigcup_{n\\in \\mathbb{N}}V_n\\right)\\in \\mathcal{T}$. Select the correct combination.",
+      "choix": [
+        "A and B",
+        "B and C",
+        "C and D",
+        "A and D"
+      ],
+      "reponse": 2,
+      "explication": "C et D. La continuité donne $f^{-1}(V)\\in\\mathcal{T}$ pour tout ouvert $V$, et l'image réciproque d'une union d'ouverts est une union d'ouverts. A est faux car une intersection dénombrable d'ouverts n'est pas nécessairement ouverte ; B est faux car l'image d'un ouvert n'est pas nécessairement ouverte."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Let $(V, \\| \\cdot \\|)$ and $(W, \\| \\cdot \\|')$ be two real normed vector spaces and $L: V \\to W$ a surjective linear mapping. Which of the following statements are TRUE?",
+      "choix": [
+        "$\\exists C > 0: \\forall x \\in V, \\|L(x)\\|' \\leq C\\|x\\|$",
+        "$\\forall w\\in W,\\exists v\\in V:L(v) = w$",
+        "$\\forall x, y \\in V, \\quad \\|x - y\\| \\leq \\|x\\| - \\|y\\|$",
+        "$\\forall w\\in W,\\quad \\| L(w)\\|^{\\prime} = 0\\Rightarrow w = 0$"
+      ],
+      "reponse": 1,
+      "explication": "B. C'est la définition de la surjectivité. A n'est pas garanti sans continuité ; C est faux ; D est faux ($L(w)$ n'est pas défini pour $w\\in W$ en général)."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Espaces de Banach",
+      "enonce": "Let $H$ be a real Hilbert space with inner product $\\langle \\cdot ,\\cdot \\rangle$. Which of the following statements are TRUE?",
+      "choix": [
+        "For any continuous linear mapping $\\phi$ from $H$ to $\\mathbb{R}$, there exists $y \\in H$ such that, for all $x \\in H$, $\\phi(x) = \\langle x, y \\rangle$.",
+        "For any subspace $F$, for all $x \\in H$, $\\exists y \\in F$ such that $\\inf_{u \\in F} \\|x - u\\| = \\|x - y\\|$",
+        "The closed unit ball $\\overline{\\mathcal{B}} = \\{x\\in H:\\| x\\| \\leq 1\\}$ is compact",
+        "For any subspace $F\\subset H,H = F + F^{\\perp}$"
+      ],
+      "reponse": 0,
+      "explication": "A. C'est le théorème de représentation de Riesz. B est faux sans fermeture de $F$ ; C est faux en dimension infinie ; D est faux sans hypothèse de fermeture."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Fonction borélienne",
+      "enonce": "Let $(E, \\mathcal{T})$ and $(F, \\mathcal{T}')$ be two topological spaces and consider the measurable spaces $(E, \\mathcal{B}(\\mathcal{T}))$ and $(F, \\mathcal{B}(\\mathcal{T}'))$. Let $\\phi: E \\to F$ be a measurable mapping. Which of the following statements are true? (A) $\\phi$ is a continuous mapping between $(E, \\mathcal{T})$ and $(F, \\mathcal{T}')$ ; (B) $\\forall V\\in \\mathcal{B}(\\mathcal{T}'),\\ \\phi^{-1}(V)\\in \\mathcal{T}$ ; (C) $\\forall V\\in \\mathcal{T}',\\ \\phi^{-1}(V)\\in \\mathcal{B}(\\mathcal{T})$ ; (D) $\\phi$ is a Borel function. Select the correct combination.",
+      "choix": [
+        "A and B",
+        "A and D",
+        "B and C",
+        "C and D"
+      ],
+      "reponse": 3,
+      "explication": "C et D. Un ouvert est borélien, donc la mesurabilité donne $\\phi^{-1}(V)\\in\\mathcal{B}(\\mathcal{T})$ pour tout ouvert $V$ (C), et $\\phi$ est par définition une fonction borélienne (D). A et B sont faux : mesurable n'implique pas continue."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Mesure",
+      "enonce": "Let $(E, \\mathcal{E}, \\mu)$ be a measure space and let $(A_n)_{n \\in \\mathbb{N}} \\in E^{\\mathbb{N}}$ be a sequence of subsets of $E$ such that, for all $n \\in \\mathbb{N}$, $A_{n+1} \\subset A_n$. If, for all $n \\in \\mathbb{N}$, $\\mu(A_n) = 1 + 1/(n+1)$, what is the value of $\\mu\\left(\\bigcap_{n \\in \\mathbb{N}} A_n\\right)$?",
+      "choix": [
+        "$+\\infty$",
+        "0",
+        "1",
+        "2"
+      ],
+      "reponse": 2,
+      "explication": "B. Par continuité décroissante de la mesure ($\\mu(A_0)<\\infty$), $\\mu(\\bigcap_n A_n)=\\lim_n \\mu(A_n)=1$."
+    }
+  ]
+}

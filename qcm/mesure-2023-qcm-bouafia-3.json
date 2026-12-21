@@ -1,0 +1,137 @@
+{
+  "id": "mesure-2023-qcm-bouafia-3",
+  "univers": "mesure",
+  "nom": "2023 QCM Bouafia 3",
+  "source": "Bouafia",
+  "ordre": 17,
+  "metadata": {
+    "source": "Quizz Bouafia 3_2023.pdf",
+    "corrections": [
+      "Q8 : intégrale manquante devant f_n dans l'énoncé (lim ∫ f_n dμ).",
+      "Q10 : « d\\mu » mis en « \\mathrm{d}\\mu » pour homogénéité.",
+      "Q6 : la phrase de contexte « Dans les questions suivantes… » a été déplacée au début des énoncés Q7 à Q10."
+    ]
+  },
+  "questions": [
+    {
+      "id": "1",
+      "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
+      "enonce": "On note $f = \\infty \\mathbb{1}_{\\{0\\}}$ la fonction $\\mathbb{R} \\to \\mathbb{R}$ valant $\\infty$ sur 0 et nulle sur $\\mathbb{R} \\setminus \\{0\\}$. On a $\\int f \\, \\mathrm{d}\\lambda = \\infty$ (intégrale par rapport à la mesure de Lebesgue).",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La fonction $f$ est étagée positive (elle est mesurable et ne prend que les valeurs $\\infty$ et 0) donc son intégrale se calcule de la manière suivante\n$$\n\\int f \\mathrm{d} \\lambda = \\infty \\lambda (\\{0 \\}) + 0 \\lambda (\\mathbb{R} \\setminus \\{0 \\}) = \\infty \\cdot 0 + 0 \\cdot \\infty = 0\n$$\navec la règle de calcul $0 \\cdot \\infty = \\infty \\cdot 0 = 0$."
+    },
+    {
+      "id": "2",
+      "type": "question_fermee",
+      "card": "Tribu borélienne",
+      "enonce": "Tout sous-ensemble borélien de $\\mathbb{R}$ peut s'écrire comme une union dénombrable d'intervalles.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. L'ensemble des irrationnels $\\mathbb{R} \\setminus \\mathbb{Q}$ est borélien. Supposons par l'absurde qu'il puisse s'écrire\n$$\n\\mathbb{R} \\setminus \\mathbb{Q} = \\bigcup_{n = 0}^{\\infty} I_{n}\n$$\noù $I_n$ sont des intervalles. Comme $\\mathbb{Q}$ est dense dans $\\mathbb{R}$, tout intervalle d'intérieur non vide (c'est-à-dire qui n'est ni l'ensemble vide, ni un singleton) contient un rationnel. Ceci force tous les $I_n$ à avoir 0 ou 1 élément. Et donc $\\mathbb{R} \\setminus \\mathbb{Q}$ est dénombrable, ce qui est une contradiction."
+    },
+    {
+      "id": "3",
+      "type": "question_fermee",
+      "card": "Tribu borélienne",
+      "enonce": "Tout sous-ensemble dénombrable de $\\mathbb{R}$ est borélien.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Les singletons sont boréliens, car ils sont fermés (complémentaire d'un ouvert). Les parties dénombrables de $\\mathbb{R}$ s'écrivent comme union dénombrable de singletons, et sont donc boréliennes."
+    },
+    {
+      "id": "4",
+      "type": "question_fermee",
+      "card": "Mesure de probabilité",
+      "enonce": "Soit $(\\Omega, \\mathcal{F}, \\mathbb{P})$ un espace de probabilité et $(A_n)_{n \\in \\mathbb{N}}$ une suite d'événements tels que $\\mathbb{P}(A_n) = 1$ pour tout $n$. Alors $\\mathbb{P}\\left(\\bigcap_{n=0}^{\\infty} A_n\\right) = 1$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Voir Livret de TD, question B.IV.2.2."
+    },
+    {
+      "id": "5",
+      "type": "question_fermee",
+      "card": "Loi d’une VA",
+      "enonce": "Soit $(\\Omega, \\mathcal{F}, \\mathbb{P})$ un espace de probabilité et $X: \\Omega \\to \\mathbb{R}$ la variable aléatoire nulle ($X(\\omega) = 0$ pour tout $\\omega \\in \\Omega$). La loi de $X$ est la mesure nulle (qui envoie tous les événements sur 0).",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. La loi d'une variable aléatoire est toujours une mesure de probabilité, ce qui n'est pas le cas de la mesure nulle.\nEn réalité, la loi $P_{X}$ de $X$ est la masse de Dirac en 0, car pour tout borélien $A \\subseteq \\mathbb{R}$,\n$$\nP_{X} (A) = \\mathbb{P} (X \\in A) = \\mathbb{P} (X^{- 1} (A)) = \\left\\{ \\begin{array}{l l} 1 & \\text{si} 0 \\in A \\\\ 0 & \\text{sinon} \\end{array} \\right.\n$$"
+    },
+    {
+      "id": "6",
+      "type": "question_fermee",
+      "card": "Intégrale de Lebesgue",
+      "enonce": "Si $(X,\\mathcal{T},\\mu)$ est un espace mesuré et $A\\in \\mathcal{T}$ est un ensemble mesurable, alors $\\int_{A}\\mathrm{d}\\mu = \\mu (A)$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La fonction $\\mathbb{1}_A$ est étagée (mesurable, prenant seulement les valeurs 0 et 1) et positive. Par définition, son intégrale est\n$$\n\\int \\mathbb{1}_{A} \\mathrm{d} \\mu = 1 \\cdot \\mu (A) + 0 \\cdot \\mu (X \\setminus A) = \\mu (A)\n$$"
+    },
+    {
+      "id": "7",
+      "type": "question_fermee",
+      "card": "Fonction mesurable",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)_{n\\in \\mathbb{N}}$ une suite de fonctions mesurables $(X,\\mathcal{T})\\to (\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$. La fonction $f$ est mesurable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. Toute limite simple de fonctions mesurables est mesurable, voir amphi 3, Proposition 4."
+    },
+    {
+      "id": "8",
+      "type": "question_fermee",
+      "card": "Convergence dominée",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)_{n\\in \\mathbb{N}}$ une suite de fonctions mesurables $(X,\\mathcal{T})\\to (\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$. Si $\\mu(X) < \\infty$ et s'il existe une constante $C$ telle que $|f_n(x)| \\leqslant C$ pour tout $x \\in X$ et $n \\in \\mathbb{N}$, alors $\\int f \\, \\mathrm{d}\\mu = \\lim_{n \\to \\infty} \\int f_n \\, \\mathrm{d}\\mu$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. La fonction constante $C$ est intégrable, puis que $\\mu(X) < \\infty$. La conclusion découle alors du théorème de convergence dominée."
+    },
+    {
+      "id": "9",
+      "type": "question_fermee",
+      "card": "Lemme de Fatou",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)_{n\\in \\mathbb{N}}$ une suite de fonctions mesurables $(X,\\mathcal{T})\\to (\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$. S'il existe une constante $C$ telle que $\\int |f_n|\\mathrm{d}\\mu \\leqslant C$ pour tout $n\\in \\mathbb{N}$, alors $f$ est intégrable.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 0,
+      "explication": "VRAI. En effet, on remarque tout d'abord que $f$ est mesurable, puis on applique le lemme de Fatou à la suite des fonctions positives $|f_0|, |f_1|, \\ldots$, ce qui donne\n$$\n\\int | f | \\mathrm{d} \\mu = \\int \\lim | f_{n} | \\mathrm{d} \\mu = \\int \\liminf | f_{n} | \\mathrm{d} \\mu \\leqslant \\liminf \\int | f_{n} | \\mathrm{d} \\mu \\leqslant C < \\infty\n$$"
+    },
+    {
+      "id": "10",
+      "type": "question_fermee",
+      "card": "Convergence dominée",
+      "enonce": "Soit $(X,\\mathcal{T},\\mu)$ un espace mesuré et $(f_n)_{n\\in \\mathbb{N}}$ une suite de fonctions mesurables $(X,\\mathcal{T})\\to (\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$ convergeant simplement vers $f$. Si les fonctions $f_{n}$ sont toutes positives et $f_{0}(x) \\geqslant f_{1}(x) \\geqslant f_{2}(x) \\geqslant \\cdots$ pour tout $x \\in X$, alors $\\int f \\, \\mathrm{d}\\mu = \\lim_{n \\to \\infty} \\int f_{n} \\, \\mathrm{d}\\mu$.",
+      "choix": [
+        "VRAI",
+        "FAUX"
+      ],
+      "reponse": 1,
+      "explication": "FAUX. Pour trouver un contre-exemple, il faut que les fonctions $f_{n}$ soient non-intégrables (sinon on pourrait appliquer le théorème de convergence dominée).\nOn choisit $(X,\\mathcal{T},\\mu) = (\\mathbb{R},\\mathcal{B}(\\mathbb{R}),\\lambda)$ et on pose $f_{n} = \\mathbb{1}_{[n,\\infty[}$. Alors $(f_n)$ converge simplement vers 0. Or, pour tout $n$,\n$$\n\\int f_{n} \\mathrm{d} \\lambda = \\infty\n$$\nmais $\\int \\lim f_n\\mathrm{d}\\mu = 0$."
+    }
+  ]
+}
