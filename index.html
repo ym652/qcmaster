@@ -74,6 +74,7 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 
 /* Booster */
 .bar { position:sticky; top:calc(env(safe-area-inset-top,0px) + 62px); z-index:10; display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:16px 0; background:var(--bg); }
+#inventaire .bar { position:static; }
 .bar input,.bar select { height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); outline:none; transition:border-color .2s,box-shadow .2s; }
 .bar input:focus,.bar select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--glow); }
 .bar input { flex:1 1 240px; }
@@ -187,7 +188,9 @@ section.block { padding:40px 0; border-top:1px solid var(--line); }
 .ptop, .pbot { position:absolute; left:0; right:0; z-index:3; display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; padding:10px clamp(16px,4vw,48px); background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(10px); }
 .ptop { top:0; border-bottom:1px solid var(--line); } .pbot { bottom:0; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
 .ptop h2 { margin:0; font-size:1.35rem; } .ptop .lead { margin:0; font-size:.95rem; } .ptop .legend { margin:0; }
-.pbot .reset-bloc { margin:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .pbot .reset-bloc .mut { display:none; }
+.reset-bloc { margin:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .testzone { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+@media (max-width:700px) { .pbot { display:none; } }
+.testzone .reset-bloc { margin:0; padding:0; border:0; text-align:left; }
 .edge { fill:none; stroke:var(--line); stroke-width:2; stroke-dasharray:4 6; transition:opacity .25s; }
 .edge.on { stroke:var(--u); stroke-width:2.5; stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1s ease forwards; }
 @keyframes draw { to { stroke-dashoffset:0; } }
@@ -459,7 +462,7 @@ nav { min-width:0; }
       <div>
         <h1>Collectionne les <em>maths</em>, une notion à la fois.</h1>
         <p class="lead">Chaque carte représente une notion mathématique. Remplis ses prérequis et réussis 5 questions sans erreur pour la débloquer.<br>Mets à l'épreuve tes connaissances au travers des QCM et fais progresser ta collection&nbsp;!</p>
-        <a class="btn" href="#inventaire">Voir mon inventaire</a> <a class="btn ghost" href="#progression">Ma progression</a>
+        <a class="btn" href="#progression">Ma progression</a> <a class="btn ghost" href="#inventaire">Voir mon inventaire</a>
       </div>
       <div class="fan" id="fan" aria-hidden="true"></div>
     </div>
@@ -477,6 +480,14 @@ nav { min-width:0; }
       <h2>Les univers</h2>
       <div class="rar" id="uniList"></div>
     </section>
+    <section class="block testzone">
+      <button class="btn ghost" id="toggleTest" type="button"></button>
+    <!-- TEMPORAIRE (voir la liste en tête du script) -->
+      <div class="reset-bloc" id="resetProgBloc" hidden>
+        <button class="btn ghost" id="unlockAll" type="button">🔓 Débloquer toutes les cartes (test)</button>
+        <button class="btn ghost" id="resetProg" type="button">↺ Réinitialiser la progression (test)</button>
+        </div>
+    </section>
   </div>
 
   <div class="view" id="inventaire">
@@ -489,12 +500,6 @@ nav { min-width:0; }
     <div id="tree"></div>
     <div class="pbot">
     <span id="treeInfo"></span>
-    <!-- TEMPORAIRE (voir la liste en tête du script) -->
-    <div class="reset-bloc" id="resetProgBloc">
-      <button class="btn ghost" id="unlockAll" type="button">🔓 Débloquer toutes les cartes (test)</button>
-      <button class="btn ghost" id="resetProg" type="button">↺ Réinitialiser la progression (test)</button>
-      <p class="mut">Temporaire : efface les cartes débloquées, l’XP et les QCM complétés.</p>
-    </div>
     </div>
   </div>
 
@@ -563,8 +568,8 @@ nav { min-width:0; }
   <div class="qr-main" id="qrBody"></div>
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
-  <video id="walkVid" src="/_blob/557d4ef59e8b217b3a59831418ac5530" preload="auto" playsinline muted></video>
-  <audio id="walkSong" src="/_blob/b8af1b0e7e9a68418e8e1274ba1ba96d" preload="auto"></audio>
+  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline muted></video>
+  <audio id="walkSong" src="assets/walkout_song.wav" preload="auto"></audio>
   <div class="walk-info" id="walkInfo" aria-live="polite"></div>
   <div class="walk-card" id="walkCard"></div>
   <button class="btn ghost" id="walkSkip" type="button">Passer</button>
@@ -575,7 +580,7 @@ nav { min-width:0; }
 /* =====================================================================
    ÉLÉMENTS TEMPORAIRES (tests / provisoire) — à retirer ou à remplacer
    Dans le code, chacun est marqué « TEMPORAIRE » (Ctrl+F pour les retrouver).
-   Interrupteur : MODE_TEST = false cache d’un coup les boutons de test (1, 2, 7, 8 et 9).
+   Interrupteur : bouton en bas de la page d’accueil (MODE_TEST) qui montre/cache les boutons de test (1, 2, 7, 8 et 9).
 
    1. Bouton « ▶ Test walkout » (en-tête, #testWalk) + son bloc JS : joue le walkout puis ouvre
       « Intégrale de Lebesgue », sans toucher à la progression.
@@ -588,13 +593,15 @@ nav { min-width:0; }
    5. QCM_TEST : QCM de test intégré, affiché quand le dossier qcm/ est inaccessible (artefact Claude).
    6. Crochet window.QCM_IMAGES : images de QCM fournies directement par l’artefact Claude.
    7. Bouton « ⏭ Dernière question » (dans un QCM, #qrLast) + son bloc JS : saute à la dernière question.
-   8. Bouton « ↺ Réinitialiser la progression (test) » tout en bas de la page Progression (#resetProg,
+   8. Bouton « ↺ Réinitialiser la progression (test) » tout en bas de la page d’accueil (#resetProg,
       fonction reinitialiserProgression) : efface cartes débloquées, XP et QCM complétés (avec confirmation).
    9. Bouton « 🔓 Débloquer toutes les cartes (test) » à côté du 8 (#unlockAll) + son bloc JS : débloque
       toutes les cartes sans toucher à l’XP ni aux QCM complétés.
    ===================================================================== */
-const MODE_TEST = true;
-if (!MODE_TEST) { ["testWalk", "qrLast", "resetProgBloc"].forEach(id => { document.getElementById(id).hidden = true; }); }
+let MODE_TEST = false; try { MODE_TEST = localStorage.getItem("qcmaster-test") === "1"; } catch {}
+const appliquerTest = () => { ["testWalk", "qrLast", "resetProgBloc"].forEach(id => { document.getElementById(id).hidden = !MODE_TEST; }); const b = document.getElementById("toggleTest"); b.textContent = MODE_TEST ? "Masquer les boutons temporaires" : "Afficher les boutons temporaires"; };
+document.getElementById("toggleTest").addEventListener("click", () => { MODE_TEST = !MODE_TEST; try { localStorage.setItem("qcmaster-test", MODE_TEST ? "1" : "0"); } catch {} appliquerTest(); });
+appliquerTest();
 /* ---------- Données ---------- */
 const RARETES = {
   BASIQUE: { label: "BASIQUE", color: "#8b95a7", p: 50, info: "Les fondations. Faciles à obtenir." },
@@ -1947,24 +1954,14 @@ const layoutTree = () => {
   return { pos, bandes, W, H: top - 18 + PAD };
 };
 const STLAB = { open: "✓ débloquée", ready: "🔒 quiz disponible", locked: "🔒 verrouillée", none: "non découverte" };
-/* Zoom à la molette (ou pincement du pavé tactile) : 30 % à 200 %, centré sur le curseur */
-let zoom = 1;
-const ZMIN = 0.3, ZMAX = 2;
+/* Pas de zoom : la molette fait défiler le graphe de haut en bas */
+const zoomMobile = () => matchMedia("(max-width:700px)").matches ? 0.8 : 1;   /* PC : pas de zoom ; mobile : graphe un peu dézoomé */
+let zoom = zoomMobile();
 function appliquerZoom() {
+  zoom = zoomMobile();
   const svg = $("#tree svg"); if (!svg) return;
   svg.style.width = svg.getAttribute("width") * zoom + "px"; svg.style.height = svg.getAttribute("height") * zoom + "px";
 }
-$("#tree").addEventListener("wheel", e => {
-  e.preventDefault();
-  const t = $("#tree"), svg = t.querySelector("svg"); if (!svg) return;
-  const r = t.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY, z = Math.min(ZMAX, Math.max(ZMIN, zoom * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015))));
-  if (z === zoom) return;
-  const sr = svg.getBoundingClientRect(), ox = sr.left - r.left + t.scrollLeft, oy = sr.top - r.top + t.scrollTop;   /* origine du graphe dans la zone défilante */
-  const k = z / zoom, px = t.scrollLeft + mx, py = t.scrollTop + my;
-  zoom = z; appliquerZoom();
-  t.scrollLeft = (px - ox) * k + ox - mx; t.scrollTop = (py - oy) * k + oy - my;
-}, { passive: false });
 function padBandes() {   /* le graphe occupe toute la page ; les bandeaux fixes lui laissent la place en haut et en bas */
   const v = $("#progression");
   v.style.setProperty("--hh", $("header").offsetHeight + "px");
@@ -2611,7 +2608,7 @@ route(); refreshAll(); storage.connect();
 const EN = {
 "QCMaster":"QCMaster","QCMASTER":"QCMASTER","Accueil":"Home","Progression":"Progress","Inventaire":"Inventory","QCM":"MCQ","Univers":"Universe","Spin":"Spin","Booster":"Booster",
 "Navigation principale":"Main navigation","Activer ou couper le son":"Toggle sound","Son":"Sound","Passer en mode sombre":"Switch to dark mode","Passer en mode clair":"Switch to light mode",
-"▶ Test walkout":"▶ Walkout test","Voir mon inventaire":"View my inventory","Ma progression":"My progress",
+"▶ Test walkout":"▶ Walkout test","Afficher les boutons temporaires":"Show temporary buttons","Masquer les boutons temporaires":"Hide temporary buttons","Voir mon inventaire":"View my inventory","Ma progression":"My progress",
 "Collectionne les":"Collect","maths":"maths",", une notion à la fois.":", one concept at a time.",
 "Chaque carte représente une notion mathématique. Remplis ses prérequis et réussis 5 questions sans erreur pour la débloquer.":"Each card is a mathematical concept. Complete its prerequisites and answer 5 questions without a single mistake to unlock it.",
 "Mets à l’épreuve tes connaissances au travers des QCM et fais progresser ta collection !":"Put your knowledge to the test with the MCQs and grow your collection!",
@@ -2799,4 +2796,5 @@ if (b) b.addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; t
 appliquer();
 })();
 </script>
+
 </body></html>
