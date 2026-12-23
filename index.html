@@ -563,8 +563,8 @@ nav { min-width:0; }
   <div class="qr-main" id="qrBody"></div>
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
-  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline muted></video>
-  <audio id="walkSong" src="assets/walkout_song.wav" preload="auto"></audio>
+  <video id="walkVid" src="/_blob/557d4ef59e8b217b3a59831418ac5530" preload="auto" playsinline muted></video>
+  <audio id="walkSong" src="/_blob/b8af1b0e7e9a68418e8e1274ba1ba96d" preload="auto"></audio>
   <div class="walk-info" id="walkInfo" aria-live="polite"></div>
   <div class="walk-card" id="walkCard"></div>
   <button class="btn ghost" id="walkSkip" type="button">Passer</button>
@@ -1319,6 +1319,162 @@ QUIZ_RAW.split("\n").forEach(l => {
   if (l[0] === "#") { qcur = l.slice(1).trim(); QUIZ[qcur] = []; }
   else { const [t, ok, ...ko] = l.split(" ;; "); QUIZ[qcur].push({ t, ok, ko }); }
 });
+/* ---------- Quiz de cartes en anglais : même ordre que QUIZ_RAW ; « = » garde le texte français (formules) ----------
+   Cartes non listées ici : quiz en français. */
+const QUIZ_EN_RAW = String.raw`
+# Univers
+In measure theory, what does the universe $\Omega$ represent? ;; The ambient set whose subsets we measure ;; A particular measure ;; A real-valued function ;; A sequence of numbers
+For a roll of a six-sided die, a natural universe is: ;; = ;; = ;; = ;; =
+To measure lengths of subsets of the whole real line, which universe do we choose? ;; = ;; = ;; = ;; =
+In a triple $(\Omega,\mathcal{A},\mu)$, what does $\mathcal{A}$ contain? ;; Subsets of $\Omega$ ;; Complex numbers ;; Functions ;; Real sequences
+For an arbitrary universe $\Omega$, which of these statements is true? ;; $\Omega$ is a set ;; $\Omega$ is necessarily finite ;; $\Omega$ is necessarily countable ;; $\Omega$ is necessarily contained in $\mathbb{R}$
+# Tribu
+A σ-algebra $\mathcal{A}$ on $\Omega$ is closed under: ;; complement and countable union ;; finite intersection only ;; sum and product ;; taking inverses
+A σ-algebra always contains: ;; $\Omega$ and $\varnothing$ ;; only $\varnothing$ ;; all singletons ;; all intervals
+The smallest σ-algebra on $\Omega$ is: ;; = ;; = ;; = ;; $\mathcal{P}(\Omega)$ without $\varnothing$
+If $A,B\in\mathcal{A}$, then $A\cap B$: ;; is in $\mathcal{A}$ ;; is not necessarily in $\mathcal{A}$ ;; is always empty ;; is always a singleton
+How many σ-algebras are there on a two-element set $\{a,b\}$? ;; = ;; = ;; = ;; =
+# Mesure
+A measure $\mu$ satisfies $\mu(\varnothing)=$ ;; = ;; = ;; = ;; =
+$\sigma$-additivity means that for pairwise disjoint $A_n$: ;; = ;; = ;; = ;; =
+If $A\subset B$ are measurable, then: ;; = ;; = ;; = ;; =
+If $\mu$ is a measure, $B\subset A$ measurable and $\mu(A)\lt\infty$, then $\mu(A\setminus B)$ equals: ;; = ;; = ;; = ;; =
+A measure takes values in: ;; = ;; = ;; = ;; $\mathbb{N}$ only
+# Fonction mesurable
+Let $f:\Omega\to\mathbb{R}$ be measurable and $\varphi:\mathbb{R}\to\mathbb{R}$ continuous. Then $\varphi\circ f$ is: ;; measurable ;; continuous ;; bounded ;; constant
+Let $f:\Omega\to\mathbb{R}$ (Borel σ-algebra on the target). To show that $f$ is measurable, it suffices to check that $\{f>a\}\in\mathcal{A}$ for: ;; every real $a$ ;; $a=0$ only ;; every integer $a$ ;; no value of $a$
+The indicator $\mathbf{1}_A$ is measurable if and only if: ;; = ;; = ;; $A$ is finite ;; $A$ is open
+The sum of two real-valued measurable functions is: ;; measurable ;; always continuous ;; never measurable ;; always constant
+For the σ-algebra $\{\varnothing,\Omega\}$, the real-valued measurable functions are: ;; the constant functions ;; all functions ;; the increasing functions ;; only the zero function
+# Ensemble ouvert
+In $\mathbb{R}$, which of these sets is open? ;; = ;; = ;; = ;; =
+A set $U$ is open if: ;; every point of $U$ is the center of an open ball contained in $U$ ;; $U$ contains its bounds ;; $U$ is finite ;; $U$ is bounded
+An arbitrary union of open sets is: ;; open ;; closed ;; finite ;; empty
+An intersection of two open sets is: ;; open ;; necessarily closed ;; empty ;; a singleton
+The complement of an open set is: ;; a closed set ;; an open set ;; a singleton ;; always empty
+# Tribu borélienne
+The Borel σ-algebra of $\mathbb{R}$ is the smallest σ-algebra containing: ;; all open sets ;; all singletons ;; all finite subsets ;; all countable subsets
+Is a closed subset of $\mathbb{R}$ Borel? ;; Yes, since it is the complement of an open set ;; No, never ;; Only if it is bounded ;; Only if it is finite
+Which of these families generates the Borel σ-algebra of $\mathbb{R}$? ;; The intervals $]-\infty,a]$ with $a\in\mathbb{R}$ ;; The singletons ;; The finite subsets ;; The countable subsets
+Is $\mathbb{Q}$ a Borel subset of $\mathbb{R}$? ;; Yes, it is a countable union of singletons ;; No, it is neither open nor closed ;; No, it is dense ;; Only in $[0,1]$
+Are the Borel sets of $\mathbb{R}$ all subsets of $\mathbb{R}$? ;; No ;; Yes ;; Yes, except $\mathbb{Q}$ ;; Only the bounded subsets
+# Fonction borélienne
+A Borel function $f:\mathbb{R}\to\mathbb{R}$ satisfies: ;; $f^{-1}(B)$ is Borel for every Borel set $B$ ;; $f$ is differentiable ;; $f$ is bounded ;; $f$ is increasing
+Every continuous function from $\mathbb{R}$ to $\mathbb{R}$ is: ;; Borel ;; non-measurable ;; constant ;; an indicator
+The composition of two Borel functions is: ;; Borel ;; continuous ;; not necessarily measurable ;; constant
+A monotone function from $\mathbb{R}$ to $\mathbb{R}$ is: ;; Borel ;; continuous ;; differentiable ;; bounded
+The function $\mathbf{1}_{\mathbb{Q}}$ is: ;; Borel ;; continuous at every point ;; non-measurable ;; increasing
+# Fonctions étagées
+A simple function is: ;; a finite linear combination of indicators of measurable sets ;; a continuous function ;; a function taking infinitely many values ;; an increasing function
+How many values does a simple function take? ;; A finite number ;; Countably infinitely many ;; Uncountably infinitely many ;; Exactly two
+Let $f=3\,\mathbf{1}_A+5\,\mathbf{1}_B$ with $A,B$ measurable and disjoint. All values of $f$ lie in: ;; = ;; = ;; = ;; =
+The integral of $\sum_i a_i\,\mathbf{1}_{A_i}$ (with $a_i\ge 0$) equals: ;; = ;; = ;; = ;; =
+Every non-negative measurable function is the limit: ;; increasing, of non-negative simple functions ;; decreasing, of polynomials ;; of bounded continuous functions only ;; of constant sequences
+# Mesure de Lebesgue
+For $a\le b$, the Lebesgue measure $\lambda([a,b])$ equals: ;; = ;; = ;; = ;; =
+The Lebesgue measure of a singleton $\{x\}$ equals: ;; = ;; = ;; = ;; =
+The Lebesgue measure of $\mathbb{Q}$ equals: ;; = ;; = ;; = ;; =
+The Lebesgue measure is invariant under: ;; translation ;; dilation only ;; no transformation ;; taking complements
+The Lebesgue measure of $\mathbb{R}$ equals: ;; = ;; = ;; = ;; it is not defined
+# Intégrale de Lebesgue
+For measurable $f\ge 0$, $\int f\,d\mu$ is defined as: ;; the supremum of the integrals of simple functions $0\le s\le f$ ;; the limit of Riemann sums ;; the value of $f$ at $0$ ;; the derivative of $f$
+For measurable $f,g\ge 0$ and $a\ge 0$, which of these equalities is true? ;; = ;; = ;; = ;; =
+If $f=g$ almost everywhere, then: ;; = ;; = ;; $f$ and $g$ have the same supremum ;; $f=g$ everywhere
+What is $\int_{[0,2]} x\,d\lambda(x)$? ;; = ;; = ;; = ;; =
+If $f\ge 0$ is measurable and $\int f\,d\mu=0$, then: ;; $f=0$ almost everywhere ;; $f=0$ everywhere ;; $f$ is a non-zero constant ;; =
+# Espace L¹
+We say that $f\in L^1(\mu)$ if: ;; $f$ is measurable and $\int|f|\,d\mu\lt\infty$ ;; $f$ is continuous ;; $f$ is bounded ;; =
+The $L^1$ norm is: ;; = ;; = ;; = ;; =
+In $L^1$, two functions are identified when they are: ;; equal almost everywhere ;; equal at one point ;; have the same integral ;; of the same sign
+For $f,g\in L^1(\mu)$, the triangle inequality reads: ;; = ;; = ;; = ;; =
+If $f\in L^1(\mu)$ and $g$ is measurable with $|g|\le|f|$ almost everywhere, then: ;; = ;; $g$ is bounded ;; $g$ is continuous ;; $g=0$ almost everywhere
+# Espace L²
+The inner product of $L^2$ (real case) is: ;; = ;; = ;; = ;; =
+The Cauchy–Schwarz inequality reads: ;; = ;; = ;; = ;; =
+The space $L^2(\mu)$ is: ;; a Hilbert space ;; a non-complete normed space ;; of dimension $2$ ;; a finite set
+The $L^2$ norm is: ;; = ;; = ;; = ;; $\int f^2\,d\mu$ (no square root)
+On $[0,1]$ with the Lebesgue measure, the function $x\mapsto x^{-1/2}$ is: ;; in $L^1$ but not in $L^2$ ;; in $L^2$ but not in $L^1$ ;; in both $L^1$ and $L^2$ ;; in neither
+# Espace L∞
+The norm $\|f\|_\infty$ is: ;; the essential supremum of $|f|$ ;; = ;; the supremum of $|f|$ without ignoring null sets ;; the mean value of $f$
+A function of $L^\infty$ is bounded: ;; outside a set of measure zero ;; everywhere ;; only on $[0,1]$ ;; never
+For $f(x)=x$ on $[0,1]$ with the Lebesgue measure, what is $\|f\|_\infty$? ;; = ;; = ;; = ;; =
+Which of these functions belongs to $L^\infty(\mathbb{R})$? ;; = ;; = ;; = ;; =
+Hölder for $p=1$ and $q=\infty$ gives: ;; = ;; = ;; = ;; $\|f\|_1\le\|f\|_\infty$ always
+# Mesure produit
+Let $(\Omega_1,\mathcal{A}_1,\mu)$ and $(\Omega_2,\mathcal{A}_2,\nu)$ be two $\sigma$-finite measure spaces. For $A\in\mathcal{A}_1$ and $B\in\mathcal{A}_2$, the product measure satisfies: ;; = ;; = ;; = ;; =
+The product σ-algebra $\mathcal{A}_1\otimes\mathcal{A}_2$ is: ;; the smallest σ-algebra containing all rectangles $A\times B$ ;; the set of rectangles $A\times B$ ;; the intersection of $\mathcal{A}_1$ and $\mathcal{A}_2$ ;; the σ-algebra of subsets of $\Omega_1$
+With $\lambda$ the Lebesgue measure on $\mathbb{R}$, what is $(\lambda\otimes\lambda)([0,2]\times[0,3])$? ;; = ;; = ;; = ;; =
+For a real number $a$, what is $(\lambda\otimes\lambda)(\{a\}\times[0,1])$? ;; = ;; = ;; = ;; =
+If $\mu$ and $\nu$ are probability measures, then $\mu\otimes\nu$ is: ;; a probability measure ;; of total mass $2$ ;; of infinite total mass ;; the zero measure
+# Convergence dominée
+Let $(f_n)$ be a sequence of measurable functions such that $f_n\to f$ almost everywhere and $|f_n|\le g$ almost everywhere, with $g\in L^1(\mu)$. Then: ;; = ;; = ;; $\int f_n\,d\mu$ diverges ;; $f$ is not integrable
+Which assumption is essential in the dominated convergence theorem? ;; the existence of an integrable function $g$ with $|f_n|\le g$ ;; the sequence $(f_n)$ being increasing ;; the continuity of the $f_n$ ;; the finiteness of $\mu$
+On $\mathbb{R}$, let $f_n=\mathbf{1}_{[n,n+1]}$. We have $f_n\to 0$ pointwise and $\int f_n\,d\lambda=1$. Why does this not contradict the theorem? ;; No integrable function $g$ dominates all the $f_n$ ;; The $f_n$ are not measurable ;; $\lambda$ is not $\sigma$-finite ;; The sequence $(f_n)$ does not converge pointwise
+What is $\lim_{n\to\infty}\int_0^1 x^n\,dx$? ;; = ;; = ;; = ;; =
+Among these sequences on $[0,1]$, which one is dominated by the constant function $g=1$? ;; = ;; = ;; = ;; =
+# Fubini–Tonelli
+Tonelli’s theorem applies to a measurable function $f$ that is: ;; non-negative ;; bounded only ;; continuous only ;; integer-valued
+Fubini’s theorem requires $f$ to be: ;; integrable for the product measure ;; non-negative only ;; continuous ;; bounded
+Under the assumptions of Fubini, the double integral $\int\!\!\int f(x,y)\,d\mu(x)\,d\nu(y)$: ;; does not depend on the order of integration ;; always equals $0$ ;; depends on the order of integration ;; is always infinite
+For $f(x,y)=xy$ on $[0,1]^2$ (Lebesgue measure), what is $\int\!\!\int f$? ;; = ;; = ;; = ;; =
+Why do we check integrability before applying Fubini? ;; Without it, both iterated integrals may exist and differ ;; Without it, the function is no longer measurable ;; Without it, the integral is necessarily $+\infty$ ;; Because Fubini only makes sense on $[0,1]$
+# Ensemble de Vitali
+What does the Vitali construction show? ;; There exists a subset of $\mathbb{R}$ that is not Lebesgue measurable ;; Every subset of $\mathbb{R}$ is measurable ;; $\mathbb{Q}$ is not measurable ;; =
+Which axiom is used in the Vitali construction? ;; The axiom of choice ;; The axiom of infinity only ;; The principle of induction only ;; No additional axiom
+We choose one representative in each class of $[0,1]$ for the relation $x\sim y\iff x-y\in\mathbb{Q}$. We obtain: ;; the Vitali set $V$ ;; the Cantor set ;; the set $\mathbb{Q}$ ;; an interval
+The translates $V+q$ with $q\in\mathbb{Q}\cap[-1,1]$ are: ;; pairwise disjoint ;; all equal ;; all contained in $V$ ;; all equal to $\mathbb{Q}$
+If $V$ were measurable, we would show that $\lambda(V)$ cannot be: ;; neither zero nor strictly positive ;; finite ;; translation invariant ;; positive
+# Carathéodory
+Carathéodory’s theorem lets us build a measure from: ;; a $\sigma$-additive premeasure on an algebra ;; a continuous function ;; a sequence of functions ;; an open set
+The resulting measure is defined on: ;; the σ-algebra generated by the algebra ;; only the starting algebra ;; all subsets of $\Omega$ ;; only the open sets
+The extension is unique when the premeasure is: ;; $\sigma$-finite ;; strictly positive ;; translation invariant ;; defined on a finite set
+Which intermediate construction is used to extend a premeasure? ;; An outer measure $\mu^*(A)=\inf\sum_i\mu(A_i)$ over countable covers ;; A derivative ;; A limit of sequences of functions ;; A quotient by $\mathbb{Q}$
+In the construction of the Lebesgue measure, the starting premeasure is: ;; the length of intervals (and of their finite unions) ;; the counting measure ;; the Dirac mass at $0$ ;; the Riemann integral of a continuous function
+# Radon–Nikodym
+Saying that $\nu\ll\mu$ (absolute continuity) means: ;; = ;; = ;; = ;; $\nu(A)\le\mu(A)$ for every $A$
+For $\sigma$-finite $\mu,\nu$ with $\nu\ll\mu$, the theorem states that there exists a measurable $f\ge 0$ such that: ;; $\nu(A)=\int_A f\,d\mu$ for every $A$ ;; = ;; = ;; $\mu(A)=\int_A f\,d\nu$ for every $A$
+The function $f$ is called: ;; the density (or Radon–Nikodym derivative) $\frac{d\nu}{d\mu}$ ;; the distribution function of $\mu$ ;; the image measure of $\nu$ ;; the σ-algebra generated by $\nu$
+Let $\nu(A)=\int_A 2x\,d\lambda(x)$ on $[0,1]$. What is $\dfrac{d\nu}{d\lambda}$? ;; = ;; = ;; = ;; =
+Which of these measures on $\mathbb{R}$ is not absolutely continuous with respect to $\lambda$? ;; The Dirac measure $\delta_0$ ;; The measure $A\mapsto\int_A e^{-x^2}\,dx$ ;; The measure $2\lambda$ ;; The zero measure
+# Mesure de comptage
+For $A\subset\Omega$, the counting measure $\mu(A)$ equals: ;; the number of elements of $A$ (and $+\infty$ if $A$ is infinite) ;; $1$ if $A$ is non-empty, $0$ otherwise ;; the length of $A$ ;; the sum of the elements of $A$
+What is the counting measure of $\mathbb{N}$? ;; = ;; = ;; = ;; it is not defined
+Let $\mu$ be the counting measure on $\mathbb{N}$ and $f:\mathbb{N}\to[0,+\infty[$. Then $\int f\,d\mu$ equals: ;; = ;; = ;; = ;; =
+On $\mathbb{N}$, the counting measure is: ;; $\sigma$-finite but not finite ;; finite ;; not $\sigma$-finite ;; zero
+Is the counting measure on $\mathbb{R}$ $\sigma$-finite? ;; No, because $\mathbb{R}$ is not countable ;; Yes, because $\mathbb{R}=\bigcup_n[-n,n]$ ;; Yes, because it is translation invariant ;; Yes, because it is finite
+# Mesure σ-finie
+Saying that $\mu$ is $\sigma$-finite means: ;; $\Omega$ is a countable union of measurable sets of finite measure ;; = ;; $\mu$ only takes the value $0$ ;; $\Omega$ is countable
+Which of these measures is $\sigma$-finite? ;; the Lebesgue measure on $\mathbb{R}$ ;; the measure equal to $+\infty$ on every non-empty subset of $\mathbb{R}$ ;; the measure equal to $+\infty$ on every non-empty subset of $[0,1]$ ;; the measure equal to $+\infty$ on every set of strictly positive Lebesgue measure
+For the Lebesgue measure on $\mathbb{R}$, which sequence of sets of finite measure covers $\mathbb{R}$? ;; = ;; = ;; = ;; =
+Every finite measure is: ;; $\sigma$-finite ;; zero ;; translation invariant ;; a probability measure
+Why does the $\sigma$-finiteness assumption appear in Fubini–Tonelli and Radon–Nikodym? ;; Without it, the results can fail (counterexamples with the counting measure) ;; It makes all functions continuous ;; It forces translation invariance ;; It guarantees that the measure equals $1$
+# Équation différentielle
+Which of these equations is a differential equation with unknown $y$? ;; = ;; = ;; = ;; =
+Which function is a solution of $y'=y$ on $\mathbb{R}$? ;; = ;; = ;; = ;; =
+The order of a differential equation is: ;; the order of the highest derivative that appears ;; the number of solutions ;; the degree of $y$ ;; the number of terms of the equation
+What is the order of $y''+3y'-y=0$? ;; = ;; = ;; = ;; =
+What are the solutions of $y'=0$ on an interval? ;; the constant functions ;; only the zero function ;; the affine functions ;; there are none
+# Dérivée partielle
+For $f(x,y)=x^2y$, what is $\dfrac{\partial f}{\partial x}$? ;; = ;; = ;; = ;; =
+For $f(x,y)=\sin(xy)$, what is $\dfrac{\partial f}{\partial y}$? ;; = ;; = ;; = ;; =
+To compute $\dfrac{\partial f}{\partial x}$, we treat $y$ as: ;; a constant ;; a function of $x$ ;; a zero variable ;; a derivative
+For $f(x,y)=x^3+y^3$, what is $\dfrac{\partial^2 f}{\partial x\,\partial y}$? ;; = ;; = ;; = ;; =
+Geometrically, $\dfrac{\partial f}{\partial x}(a,b)$ is: ;; the slope of the curve obtained by cutting the graph with the plane $y=b$ ;; the area under the graph ;; the value of $f$ at $(a,b)$ ;; the slope of the graph in all directions
+# Problème de Cauchy
+A Cauchy problem pairs a differential equation with: ;; an initial condition ;; a boundary condition only ;; a change of variable ;; a family of solutions
+What is the solution of $y'=y$ with $y(0)=3$? ;; = ;; = ;; = ;; =
+For $y'=2x$ with $y(0)=1$, the solution is: ;; = ;; = ;; = ;; =
+Why do we impose an initial condition? ;; to select one solution among all those of the equation ;; to make the equation linear ;; to remove the derivative ;; so that the solution is defined on $\mathbb{R}$
+How many initial conditions are generally needed for an equation of order $2$? ;; two ;; one ;; three ;; none
+`;
+const QUIZ_EN = {}; let qcurEN;
+QUIZ_EN_RAW.split("\n").forEach(l => {
+  l = l.trim(); if (!l) return;
+  if (l[0] === "#") { qcurEN = l.slice(1).trim(); QUIZ_EN[qcurEN] = []; return; }
+  const i = QUIZ_EN[qcurEN].length, fr = QUIZ[qcurEN] && QUIZ[qcurEN][i]; if (!fr) return;
+  const [t, ok, ...ko] = l.split(" ;; "), f = (x, o) => !x || x === "=" ? o : x;
+  QUIZ_EN[qcurEN].push({ t: f(t, fr.t), ok: f(ok, fr.ok), ko: fr.ko.map((o, j) => f(ko[j], o)) });
+});
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); };
@@ -1607,7 +1763,7 @@ function openCard(nom) {
 const closeCard = () => { if (modal.classList.contains("on")) sfx("close"); quiz.tok++; modal.classList.remove("on", "go"); };
 
 function startQuiz(k) {
-  const pool = QUIZ[k.nom]; if (!pool) { $("#side").innerHTML = `<p class="mut">Quiz bientôt disponible.</p>`; return; }
+  const pool = (window.qLang && qLang() === "en" && QUIZ_EN[k.nom] && QUIZ_EN[k.nom].length === QUIZ[k.nom].length ? QUIZ_EN : QUIZ)[k.nom]; if (!pool) { $("#side").innerHTML = `<p class="mut">Quiz bientôt disponible.</p>`; return; }
   quiz.qs = shuffle(pool).slice(0, 5).map(q => { const o = shuffle([q.ok, ...q.ko]); return { t: q.t, o, a: o.indexOf(q.ok) }; });
   quiz.i = 0; quiz.good = 0; quiz.tok++; showQ();
 }
@@ -2149,7 +2305,7 @@ route(); refreshAll(); storage.connect();
 <script>
 /* ---------- Langue FR / EN ----------
    Traduit l’interface et les noms de cartes à la volée (textes exacts + quelques motifs).
-   NON TRADUIT pour l’instant : descriptions des cartes, questions des quiz et des QCM.
+   NON TRADUIT pour l’instant : questions des quiz et des QCM (les descriptions des cartes sont dans DESC_EN).
    Pour ajouter une phrase : une ligne « "texte français": "English text", » dans EN. */
 (() => {
 const EN = {
@@ -2183,6 +2339,8 @@ const EN = {
 "Par univers":"By universe","Par provenance":"By source","Classer les QCM":"Sort the MCQs","Toutes les séances":"All sessions","Aucun exercice pour l’instant.":"No exercises yet.",
 "Ce QCM n’a pas encore de questions.":"This MCQ has no questions yet.","Aucun QCM : active un univers dans l’onglet Univers.":"No MCQ: enable a universe in the Universe tab.",
 "QCM tirés des quizz de Bouafia.":"MCQs taken from Bouafia’s quizzes.","QCM tirés des quizz de Silveti-Falls.":"MCQs taken from Silveti-Falls’ quizzes.","QCM rédigés par IA.":"AI-written MCQs.","IA":"AI",
+"Choisis les univers à réviser. Les cartes d’un univers désactivé disparaissent de l’inventaire, de la progression, des QCM et des totaux ; tes cartes restent sauvegardées.":"Choose the universes to study. Cards from a disabled universe disappear from the inventory, the progress graph, the MCQs and the totals; your cards stay saved.",
+"EDO et EDP, de Cauchy–Lipschitz aux distributions":"ODEs and PDEs, from Cauchy–Lipschitz to distributions",
 "Choisis les univers à réviser. Les cartes d’un univers désactivé disparaissent de l’inventaire, de la progression et des QCM.":"Choose the universes to study. Cards from a disabled universe disappear from the inventory, the progress graph and the MCQs.",
 "Sauvegarde : ce navigateur uniquement":"Save: this browser only","Sauvegarde : ce navigateur + ton compte Claude":"Save: this browser + your Claude account",
 "Récupérer les 3 cartes":"Collect the 3 cards","Dernier sachet":"Last pack","Ouvrir le sachet":"Open the pack","Réinitialiser ma collection (test)":"Reset my collection (test)",
@@ -2211,6 +2369,92 @@ const EN = {
 "Cauchy–Lipschitz":"Cauchy–Lipschitz","Lemme de Grönwall":"Grönwall’s lemma","Principe du maximum":"Maximum principle","Séries de Fourier":"Fourier series","Produit de convolution":"Convolution product",
 "Transformée de Fourier inverse":"Inverse Fourier transform","Transformée de Fourier L²":"L² Fourier transform","Formulation faible":"Weak formulation","Espaces de Sobolev H¹":"Sobolev spaces H¹","Lax–Milgram":"Lax–Milgram","Distributions":"Distributions"
 };
+/* Descriptions des cartes : même ordre que CARTES (82 entrées) */
+const DESC_EN = [
+"A collection of distinct objects called elements. It is the basic building block: everything else is built on it.",
+"0, 1, 2, 3… The numbers used for counting and for numbering the terms of a sequence.",
+"A rule that assigns to each element of a starting set exactly one element of a target set.",
+"An infinite list of numbers indexed by the natural numbers: u₀, u₁, u₂… We mostly care about its limit.",
+"The set of all possible points under consideration. It is the stage on which σ-algebras and measures are defined.",
+"The continuous number line: integers, fractions and irrationals such as √2 or π, with no gaps at all.",
+"The smallest upper bound of a subset of ℝ. Every non-empty bounded-above subset has one: this is what sets ℝ apart from ℚ.",
+"Instantaneous rate of change of a function: the slope of its tangent. f′(x) is the limit of (f(x+h) − f(x)) / h as h tends to 0.",
+"A function F whose derivative is f. Two antiderivatives of f on an interval differ by a constant.",
+"A set in which every point has a small neighbourhood entirely contained in it. Example: the interval ]0, 1[.",
+"A family of subsets of the universe closed under complement and countable union: the sets we are allowed to measure.",
+"A function assigning a positive size (length, area, mass…) to the sets of a σ-algebra, additive over countable disjoint unions.",
+"The measure that counts elements: μ(A) is the number of elements of A (+∞ if infinite). Integrating against it amounts to summing a series.",
+"A measure for which the universe is a countable union of sets of finite measure. Key assumption of Fubini, Carathéodory and Radon–Nikodym.",
+"A function whose preimage of every measurable set is measurable: it respects the σ-algebra structure.",
+"The smallest σ-algebra containing all open sets of the universe. It is the default one on ℝ.",
+"A function that is measurable for the Borel σ-algebras. Every continuous function is one.",
+"Finite combinations of indicators of measurable sets: they take finitely many values and are used to approximate other functions.",
+"The measure that generalises length, area and volume to very irregular sets. It gives [a, b] the measure b − a.",
+"Measurable functions with finite absolute integral, identified when equal almost everywhere. It is a Banach space.",
+"Essentially bounded functions, i.e. bounded outside a set of measure zero. The norm is the essential supremum.",
+"We slice the range axis rather than the x-axis. It integrates far more functions than Riemann and behaves well under limits.",
+"Square-integrable functions. It is the only Hilbert space among the Lᵖ spaces: it has an inner product ⟨f, g⟩ = ∫ fg.",
+"If 0 ≤ fₙ ↑ f, then ∫fₙ ↑ ∫f: for an increasing sequence of non-negative functions, limit and integral can be swapped without any domination.",
+"For measurable fₙ ≥ 0: ∫ lim inf fₙ ≤ lim inf ∫fₙ. Used to prove dominated convergence; the inequality can be strict.",
+"For f in L¹: ℱ(f)(ξ) = ∫ f(x)·e^(−iξx) dx. It is continuous, tends to 0 at infinity (Riemann–Lebesgue) and turns convolution into a product.",
+"F(s) = ∫₀^∞ f(t)·e^(−st) dt. It turns differentiation into multiplication by s: a classical tool for solving differential equations.",
+"A complete normed vector space: every Cauchy sequence converges. The Lᵖ spaces are the fundamental examples.",
+"A Banach space equipped with an inner product ⟨·,·⟩, giving orthogonality and projections. Riesz theorem: every continuous linear form is ⟨·,y⟩. A Hilbert basis (eₙ) decomposes every x: x = Σ⟨x,eₙ⟩eₙ.",
+"On Ω₁×Ω₂, the measure giving μ(A)·ν(B) to each rectangle A×B. It generalises “area = base × height”.",
+"For measurable fₙ, if fₙ → f almost everywhere and |fₙ| ≤ g integrable, then ∫fₙ → ∫f. It lets us swap limit and integral.",
+"Computes a double integral as two successive integrals, in either order, if the function is non-negative (Tonelli) or integrable (Fubini).",
+"With the axiom of choice, one constructs a subset of ℝ that is not Lebesgue measurable: we cannot measure everything.",
+"A σ-additive premeasure on an algebra extends to a measure on the generated σ-algebra. This is how the Lebesgue measure is constructed.",
+"If ν is absolutely continuous with respect to μ (σ-finite), then ν has a density f: ν(A) is the integral of f over A with respect to μ.",
+"A measure P of total mass 1: P(Ω) = 1. P(A) is the probability of the event A, always between 0 and 1.",
+"A measurable function X from the probability space (Ω, A, P) to ℝ. It turns a random outcome into a number.",
+"The image measure of P under X: P_X(B) = P(X ∈ B). It summarises everything we can say about X without going back to Ω.",
+"A measure carried by a countable set of points: μ = Σ pᵢ·δ(xᵢ). Example: the law of a die roll.",
+"A measure without atoms: μ({x}) = 0 for every point x. Measures with a density with respect to Lebesgue are the typical example.",
+"A function f ≥ 0 with integral 1 such that P(a ≤ X ≤ b) is the integral of f over [a, b]. The law of X is then continuous, with density f.",
+"F(x) = P(X ≤ x). Increasing, right-continuous, with limits 0 at −∞ and 1 at +∞; it characterises the law of X.",
+"E[X] = ∫X dP: the mean of X under the probability P. Linear and monotone, defined when X is integrable.",
+"Var(X) = E[(X − E[X])²] = E[X²] − E[X]². Measures the mean squared deviation from the expectation; defined for X in L².",
+"Density λ·e^(−λx) on ℝ₊. A memoryless waiting time, with expectation 1/λ and variance 1/λ².",
+"Density e^(−(x−m)²/2σ²) / (σ√(2π)). Determined by m and σ²; it is the limit law of the central limit theorem.",
+"E[g(X)] = ∫ g dP_X: we compute the expectation of g(X) directly with the law of X, without going back to Ω.",
+"The k-th moment of X is E[Xᵏ], defined if E[|X|ᵏ] is finite. Moments of order 1 and 2 give expectation and variance.",
+"For X ≥ 0 and a > 0: P(X ≥ a) ≤ E[X] / a. Bounds the probability of a large value using only the expectation.",
+"Cov(X, Y) = E[XY] − E[X]E[Y]. Measures the linear dependence between X and Y; it is 0 if X and Y are independent (the converse is false).",
+"X and Y are independent if P(X ∈ A, Y ∈ B) = P(X ∈ A)·P(Y ∈ B): the law of the pair is the product measure of the two laws.",
+"P(|X − E[X]| ≥ a) ≤ Var(X)/a². Follows from Markov applied to (X − E[X])²; controls the deviation from the expectation.",
+"Bernoulli, binomial B(n,p), geometric, Poisson P(λ): the usual integer-valued laws, given by their mass function P(X = k).",
+"A measurable map X = (X₁,…,X_d) from Ω to ℝᵈ. Its law is a measure on ℝᵈ; the marginal laws are those of each coordinate, but do not suffice to recover the law of the vector.",
+"φ_X(t) = E[e^(itX)]: the Fourier transform of the law of X. It always exists, characterises the law, and turns the sum of independent variables into a product.",
+"A vector for which every linear combination of the coordinates is Gaussian. Its law is determined by its expectation m and covariance matrix Σ; uncorrelated coordinates are independent.",
+"Three ways to say that Xₙ tends to X: almost surely (P(Xₙ → X) = 1), in probability (P(|Xₙ − X| > ε) → 0) or in L² (E[|Xₙ − X|²] → 0). Almost sure and L² convergence imply convergence in probability.",
+"Xₙ converges in law to X if E[g(Xₙ)] → E[g(X)] for every bounded continuous g. It is the weakest convergence: convergence in probability implies it. Lévy’s theorem: it is equivalent to convergence of the characteristic functions.",
+"If the Xₙ are i.i.d. with E|X₁| < ∞, then (X₁ + … + Xₙ)/n → E[X₁] almost surely. The empirical mean converges to the expectation: the principle behind simulation estimates (Monte Carlo).",
+"The standardised mean of i.i.d. variables with finite variance converges in law to N(0,1): the Gaussian is the universal law of fluctuations.",
+"An equation whose unknown is a function y and which relates y to its derivatives, such as y′ = 2y. Its solution is a function, not a number.",
+"Derivative of a function of several variables with respect to one of them, the others being held fixed: ∂f/∂x.",
+"A differential equation together with an initial condition y(x₀) = y₀. Under good assumptions, exactly one solution fits.",
+"A partial differential equation: it relates an unknown function of several variables to its partial derivatives, such as ∂u/∂t = ∂²u/∂x².",
+"The equation y′ + a(x)y = b(x). Solved with an integrating factor; general solution = homogeneous solution + particular solution.",
+"The gradient ∇u collects the partial derivatives and points in the direction of steepest increase. The Laplacian Δu is the sum of the second derivatives.",
+"Values imposed on the boundary of the domain: Dirichlet (u fixed) or Neumann (normal derivative fixed). Without them, a PDE has too many solutions.",
+"uₜ + c·uₓ = 0: a profile travelling at speed c without changing shape. Solved with the method of characteristics.",
+"Δu = 0. Its solutions, the harmonic functions, describe for instance a thermal equilibrium. They are very regular.",
+"uₜ = Δu: temperature diffuses and smooths out over time. The typical example of a parabolic PDE.",
+"uₜₜ = c²Δu: describes a vibrating string or sound. Unlike heat, information propagates at finite speed.",
+"If f is locally Lipschitz in y, the Cauchy problem y′ = f(t, y), y(t₀) = y₀ has a unique maximal solution.",
+"If u′ ≤ a·u, then u(t) ≤ u(0)·e^(at). It controls the growth of solutions and proves uniqueness and stability.",
+"A harmonic function attains its maximum on the boundary of the domain. It gives uniqueness and stability of solutions.",
+"A 2π-periodic function decomposes as a sum of sines and cosines, or of exponentials e^(inx), which form a Hilbert basis of L²(0, 2π). The coefficients are its inner products with these functions.",
+"(f∗g)(x) = ∫ f(x−y)·g(y) dy. It smooths functions and gives the density of a sum of independent variables. If f and g are in L¹, so is f∗g and ‖f∗g‖₁ ≤ ‖f‖₁‖g‖₁.",
+"If f and ℱ(f) are in L¹, then f(x) = (1/2π) ∫ ℱ(f)(ξ)·e^(iξx) dξ almost everywhere: we recover f from its transform, which determines it entirely.",
+"Extension of ℱ to L²(ℝ) by density. With the 1/√(2π) normalisation, it is a bijective isometry: Parseval–Plancherel equality ‖ℱ(f)‖₂ = ‖f‖₂.",
+"We multiply the PDE by a test function v and integrate by parts: ∫∇u·∇v = ∫fv. We can then look for solutions that are not very regular.",
+"Functions of L² whose weak derivatives are also in L². H¹ is a Hilbert space, the natural framework for elliptic PDEs.",
+"On a Hilbert space, a continuous coercive bilinear form a(u,v) = ℓ(v) has a unique solution u. Guarantees existence for many PDEs.",
+"Generalised functions, defined by their action on test functions: the Dirac mass is one. They allow us to differentiate any function."
+];
+CARTES.forEach((k, i) => { if (DESC_EN[i]) EN[k.desc.replace(/'/g, "’")] = DESC_EN[i]; });
 const RE = [
  [/^(\d+) \/ (\d+) cartes débloquées$/,"$1 / $2 cards unlocked"],[/^(\d+) \/ (\d+) cartes débloquées · (\d+) quiz disponibles?$/,"$1 / $2 cards unlocked · $3 quiz(zes) available"],
  [/^(\d+) \/ (\d+) complétés?\.?$/,"$1 / $2 completed."],[/^(\d+) questions?$/,"$1 question(s)"],[/^(\d+) \/ (\d+) XP$/,"$1 / $2 XP"],
@@ -2226,7 +2470,7 @@ const tr = t => {
   if (r === undefined && mix(k)) { r = k; for (const [a, b] of MOTS) r = r.split(a).join(b); if (r === k) return t; }
   return r === undefined ? t : t.replace(k0, r);
 };
-let lang = "fr"; try { lang = localStorage.getItem("qcmaster-lang") || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "fr"); } catch (e) {}
+let lang = "fr"; window.qLang = () => lang; try { lang = localStorage.getItem("qcmaster-lang") || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "fr"); } catch (e) {}
 const mem = new WeakMap(), ATTR = ["aria-label", "title", "placeholder"]; let obs;
 const ecrire = f => { f(); obs && obs.takeRecords(); };   /* nos propres écritures ne relancent pas l’observateur */
 const noeud = n => {
