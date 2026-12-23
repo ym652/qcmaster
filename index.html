@@ -441,6 +441,7 @@ nav { min-width:0; }
 .jauge { display:block; height:6px; margin-top:12px; border-radius:9px; background:var(--bg2); overflow:hidden; } .jauge i { display:block; height:100%; background:var(--r); }
 @media (max-width:1000px) { #accueil .hero { padding-block:36px; } #accueil .fan { transform:scale(.85); } }
 @media (max-width:480px) { #accueil .fan { transform:scale(.68); height:300px; } }
+.credits { margin:48px 0 8px; text-align:center; font-size:.85rem; color:var(--muted); }
 </style>
 <script>window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, options: { enableMenu: false } };</script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
@@ -496,6 +497,7 @@ nav { min-width:0; }
         <button class="btn ghost" id="resetProg" type="button">↺ Réinitialiser la progression (test)</button>
         </div>
     </section>
+    <p class="credits">Fait pour le CS Gamelab 2026-2027.</p>
   </div>
 
   <div class="view" id="inventaire">
@@ -576,8 +578,8 @@ nav { min-width:0; }
   <div class="qr-main" id="qrBody"></div>
 </div>
 <div class="walk" id="walk" role="dialog" aria-modal="true" aria-label="Animation de déblocage">
-  <video id="walkVid" src="/_blob/557d4ef59e8b217b3a59831418ac5530" preload="auto" playsinline muted></video>
-  <audio id="walkSong" src="/_blob/b8af1b0e7e9a68418e8e1274ba1ba96d" preload="auto"></audio>
+  <video id="walkVid" src="assets/walkout.mp4" preload="auto" playsinline muted></video>
+  <audio id="walkSong" src="assets/walkout_song.wav" preload="auto"></audio>
   <div class="walk-info" id="walkInfo" aria-live="polite"></div>
   <div class="walk-card" id="walkCard"></div>
   <button class="btn ghost" id="walkSkip" type="button">Passer</button>
@@ -2621,7 +2623,7 @@ const EN = {
 "Collectionne les":"Collect","maths":"maths",", une notion à la fois.":", one concept at a time.",
 "Chaque carte représente une notion mathématique. Remplis ses prérequis et réussis 5 questions sans erreur pour la débloquer.":"Each card is a mathematical concept. Complete its prerequisites and answer 5 questions without a single mistake to unlock it.",
 "Mets à l’épreuve tes connaissances au travers des QCM et fais progresser ta collection !":"Put your knowledge to the test with the MCQs and grow your collection!",
-"Ta collection":"Your collection","QI total":"Total IQ","QI":"IQ","Quatre raretés":"Four rarities","Les univers":"The universes",
+"Ta collection":"Your collection","QI total":"Total IQ","QI":"IQ","Quatre raretés":"Four rarities","Fait pour le CS Gamelab 2026-2027.":"Made for the CS Gamelab 2026-2027.","Les univers":"The universes",
 "BASIQUE":"BASIC","AVANCÉ":"ADVANCED","EXPERT":"EXPERT","GÉNIE":"GENIUS","Rareté":"Rarity",
 "Les fondations. Faciles à obtenir.":"The foundations. Easy to get.","Les outils du métier.":"The tools of the trade.","Les résultats avancés. Aura animée.":"Advanced results. Animated aura.","Le sommet : les grands théorèmes de la théorie.":"The summit: the great theorems of the theory.",
 "Maths globales":"Core maths","Topologie":"Topology","Théorie de la mesure":"Measure theory","Fourier":"Fourier","Probabilités":"Probability","Équations différentielles":"Differential equations",
